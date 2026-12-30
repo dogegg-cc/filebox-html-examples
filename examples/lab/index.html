@@ -129,13 +129,12 @@
       <h1 data-en="Web lab">网页实验室</h1>
       <strong id="gateState"><span data-en="Reading local files…">正在读取配套文件…</span></strong>
       <p
-        data-en="This page loads local assets, an external script and two JSON endpoints on launch. Allow folder access for media and exports."
+        data-en="Startup tests request folder and internet access on demand. FileBox blocks remote scripts even with internet access. Compare the two JSON requests below."
       >
-        打开页面时会同时加载本地资源、外部脚本和两个 JSON
-        接口。允许访问项目文件夹后可以使用音视频和导出功能。
+        启动时按需申请读取和联网权限。允许联网后，罐头仍会拦截远程脚本。请对照下方两个 JSON 请求。
       </p>
       <div class="sites">
-        <span data-en="Script · cdn.jsdelivr.net">外部 JS · cdn.jsdelivr.net</span>
+        <span data-en="Script policy · cdn.jsdelivr.net">脚本策略 · cdn.jsdelivr.net</span>
         <p id="boot-js"><span data-en="Loading…">正在加载…</span></p>
         <span data-en="Package · cdn.jsdelivr.net">包信息 · cdn.jsdelivr.net</span>
         <p id="boot-json"><span data-en="Requesting…">正在请求…</span></p>
@@ -144,9 +143,9 @@
       </div>
       <p>
         <small
-          data-en="Review blocked access in the banner or under More → Web permissions. Granting access reloads this page."
+          data-en="Review access in the banner or under More → Web permissions. Granting internet or read access reloads this page."
         >
-          在顶部提示条或「更多 → 网页权限」中查看受限项目。更改权限后会自动重新加载。
+          在顶部提示条或「更多 → 网页权限」中查看权限。允许联网或读取后会重新加载页面。
         </small>
       </p>
       <noscript>浏览器未启用 JavaScript。 / JavaScript is disabled.</noscript>
@@ -243,9 +242,9 @@
         <div class="host">https://cdn.jsdelivr.net</div>
         <div class="case">
           <div>
-            <b data-en="External JS">外部 JS</b>
+            <b data-en="Remote script policy">远程脚本策略</b>
             <p id="jsOut">
-              <span data-en="Load Day.js and start the clock">引入 Day.js，运行本地时钟</span>
+              <span data-en="FileBox should block the remote Day.js script">罐头应拦截远程 Day.js</span>
             </p>
           </div>
           <button data-case="js"><span data-en="Load">加载</span></button>
@@ -268,9 +267,9 @@
           <button data-case="api"><span data-en="Request">请求</span></button>
         </div>
         <small
-          data-en="Only public resources load on startup. Day.js uses a fixed version and integrity check."
+          data-en="FileBox should block this script. JSON from the same host can load with internet access and CORS. Bundle required scripts locally."
         >
-          启动时仅加载公开资源。外部脚本固定版本并校验内容。
+          在罐头中，脚本被拦截符合预期。同一站点的 JSON 在允许联网且满足跨域策略时可正常加载。请随项目提供本地脚本。
         </small>
       </section>
       <section class="group" id="more">
@@ -342,16 +341,6 @@
         const cdn = new URL(packageURL).origin;
         const ms = (start) => Math.round(performance.now() - start) + ' ms';
 
-        const blocked = new Set();
-        // Only a policy event distinguishes a blocked origin from an offline connection.
-        document.addEventListener('securitypolicyviolation', (event) => {
-          try {
-            blocked.add(new URL(event.blockedURI).origin);
-          } catch {
-            /* Inline policies have no origin. */
-          }
-        });
-
         async function request(url) {
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), 12000);
@@ -401,8 +390,8 @@
               s.remove();
               reject(
                 failure(
-                  '加载失败，请检查授权、网络或脚本校验',
-                  'Check permissions, network and script integrity',
+                  '未确认策略拦截，请检查网络或脚本校验',
+                  'No confirmed CSP block. Check connectivity or script integrity.',
                 ),
               );
             };
@@ -413,11 +402,28 @@
         async function run(key) {
           const host = key === 'api' ? new URL(apiURL).origin : cdn;
           const start = performance.now();
+          // The script and package share an origin. Attribute each violation to this attempt only.
+          let blocked = false;
+          function onViolation(event) {
+            const directive = event.effectiveDirective || event.violatedDirective;
+            const matches = key === 'js'
+              ? ['script-src', 'script-src-elem'].includes(directive)
+              : directive === 'connect-src';
+            if (!matches || event.disposition === 'report') return;
+            try {
+              if (new URL(event.blockedURI).origin === host) blocked = true;
+            } catch {
+              // Inline violations have no remote origin.
+            }
+          }
+          document.addEventListener('securitypolicyviolation', onViolation);
           try {
             let message;
             if (key === 'js') {
               await loadDayjs();
-              message = () => t('脚本已执行', 'Script executed');
+              if (window.FileBox?.env)
+                throw failure('远程脚本意外执行', 'Remote script unexpectedly executed');
+              message = () => t('普通浏览器已执行脚本', 'Script ran in the browser');
             } else if (key === 'json') {
               const { data, status } = await request(packageURL + 'package.json');
               if (data.name !== 'dayjs' || data.version !== '1.11.13')
@@ -440,9 +446,20 @@
             };
           } catch (error) {
             await new Promise((done) => setTimeout(done, 120));
+            if (key === 'js' && blocked) {
+              return {
+                state: 'pass',
+                policyBlocked: true,
+                get message() {
+                  return t('符合预期 · 内容安全策略已拦截远程脚本', 'Expected · CSP blocked the remote script');
+                },
+                host,
+                elapsed: ms(start),
+              };
+            }
             const message = () =>
-              blocked.has(host)
-                ? t('站点访问受限', 'Access restricted')
+              blocked
+                ? t('联网受限，请检查网页权限', 'Connection blocked. Check web permissions.')
                 : error.name === 'AbortError'
                   ? t('请求超时，请检查网络', 'Request timed out. Check your connection.')
                   : error instanceof TypeError
@@ -459,6 +476,8 @@
               host,
               elapsed: ms(start),
             };
+          } finally {
+            document.removeEventListener('securitypolicyviolation', onViolation);
           }
         }
         // Start before loading local modules. Reuse these promises to avoid duplicate requests.

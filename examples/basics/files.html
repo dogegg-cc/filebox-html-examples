@@ -214,8 +214,8 @@
     <section>
       <label for="files" data-en="Choose files">选择文件</label>
       <input type="file" id="files" multiple />
-      <p data-en="This page lists names, types and sizes. It makes no network requests.">
-        本页仅列出名称、类型和大小，不发起网络请求。
+      <p data-en="File selection does not grant folder access. Only names, types and sizes are listed. No network requests are made.">
+        选择文件不会授予目录读取权限。本页仅列出名称、类型和大小，不发起网络请求。
       </p>
       <pre id="list"></pre>
       <div class="actions">
@@ -226,8 +226,8 @@
     </section>
     <section>
       <h2 data-en="Create a file">生成文件</h2>
-      <p data-en="FileBox asks for a destination if no automatic save folder is set.">
-        没有设置自动保存目录时，罐头会让你选择位置。
+      <p data-en="Choose a destination or allow automatic saving. After three automatic saves in a rolling 10-second window, FileBox asks again.">
+        选择目录或允许自动保存。连续 10 秒内已自动保存 3 次后，再次保存需确认。
       </p>
       <div class="actions">
         <button id="example"><span data-en="Save sample text">保存示例文本</span></button>

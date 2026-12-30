@@ -554,7 +554,7 @@
       }
       on('write', 'cache', () => {
         localStorage.setItem(key, $('note').value);
-        return t('已写入，请关闭并重开此入口。', 'Saved. Close and reopen this entry.');
+        return t('已写入网页存储，请关闭并重开此入口验证。', 'Written to localStorage. Reopen this entry to verify.');
       });
       on('read', 'cache', read);
       on('clear', 'cache', () => {
@@ -568,8 +568,8 @@
         await new Promise((done) => setTimeout(done, 800));
         localStorage.removeItem(testKey);
         return t(
-          'WebKit 接受了临时写入，请在控制台核对持久化限额提示。已移除临时项。',
-          'WebKit accepted the temporary item. Check the console for storage warnings. The temporary item was removed.',
+          'WebKit 接受了临时写入。超过持久化限额时，罐头可能只在应用内提示。已移除临时项。',
+          'WebKit accepted the write. Exceeding the persistence limit may only show an in-app warning. The temporary item was removed.',
         );
       });
       function updateNote() {

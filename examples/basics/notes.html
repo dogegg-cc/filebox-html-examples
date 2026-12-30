@@ -284,13 +284,18 @@
             await action();
           } catch (e) {
             if (e.name === 'AbortError') statusText('已取消。', 'Canceled.');
+            else if (e.name === 'QuotaExceededError')
+              statusText('网页存储空间不足。', 'Storage quota exceeded.', true);
             else statusText('操作未完成 · ' + e.name, 'Action failed · ' + e.name, true);
           }
         };
       }
       onTap('save', () => {
         localStorage.setItem(key, note.value);
-        statusText('草稿已保存。', 'Draft saved.');
+        statusText(
+          '已写入网页存储。关闭后重新打开原文件，可验证是否保留。',
+          'Written to localStorage. Reopen this file to check persistence.',
+        );
       });
       onTap('load', () => {
         const value = localStorage.getItem(key);
@@ -311,7 +316,9 @@
           note.focus();
           return statusText('请手动粘贴。', 'Paste manually.');
         }
-        note.value = await navigator.clipboard.readText();
+        const text = await navigator.clipboard.readText();
+        if (!text) return statusText('剪贴板中没有文本。', 'No text on the clipboard.');
+        note.value = text;
         statusText('已粘贴。', 'Pasted.');
       });
       onTap('copy', async () => {

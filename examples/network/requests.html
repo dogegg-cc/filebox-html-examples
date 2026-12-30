@@ -219,8 +219,14 @@
         <option value="anything" data-en="Echo parameters">参数回显</option>
         <option value="delay/5" data-en="5-second delay">延迟 5 秒</option>
         <option value="relative-redirect/1" data-en="Redirect">重定向</option>
+        <option value="html" data-en="HTML response">HTML 响应</option>
         <option value="status/404" data-en="HTTP 404">HTTP 404</option>
       </select>
+      <p
+        data-en="For HTML, try text first, then json. Invalid JSON raises SyntaxError before the caller receives the status. For HTTP 404, use text to inspect the response."
+      >
+        选择 HTML 响应，先用 text，再切换到 json。正文不是有效 JSON 时，调用方会在取得状态码前收到 SyntaxError。查看 HTTP 404 时请使用 text。
+      </p>
       <label for="method" data-en="Method">方法</label>
       <select id="method">
         <option>GET</option>
@@ -380,8 +386,8 @@
       }
       function refresh() {
         if (preset.value !== 'anything') method.value = 'GET';
-        // An intermediate redirect may contain HTML rather than JSON.
-        if (preset.value === 'relative-redirect/1' || method.value === 'OPTIONS')
+        // Check the status first for endpoints that may return HTML or an empty body.
+        if (['relative-redirect/1', 'html', 'status/404'].includes(preset.value) || method.value === 'OPTIONS')
           byId('responseType').value = 'text';
         preview();
       }
@@ -415,12 +421,18 @@
         statusText('请求中…', 'Sending…');
         try {
           const response = await FileBox.request({ ...options, signal: active.signal });
-          // A non-2xx response still contains useful headers and a body.
+          // HTTP errors reach this branch only after the response has been decoded.
           const status = 'HTTP ' + response.status;
           statusText(status, status, !response.ok);
           byId('response').textContent = format(response);
         } catch (error) {
           if (error.name === 'AbortError') statusText('已取消。', 'Canceled.');
+          else if (error.name === 'SyntaxError')
+            statusText(
+              'SyntaxError · 正文无法解析为 JSON。请切换为 text 后重试。',
+              'SyntaxError · Invalid JSON. Switch to text and try again.',
+              true,
+            );
           else if (error.code === 'PERMISSION_REQUIRED')
             statusText('允许联网后请重新发送。', 'Allow internet access and send again.', true);
           else {

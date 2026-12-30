@@ -214,6 +214,15 @@
       在 httpbin.org 上使用一个示例 Cookie，观察两次请求如何共享会话。
     </p>
     <section>
+      <h2 data-en="Internet access">联网预申请</h2>
+      <p
+        data-en="The declaration in head requests internet access before the first request. It does not grant access or limit connections to httpbin.org. Tap Get reference to send a request."
+      >
+        入口 head 中的声明用于提前申请联网。授权由用户决定，访问范围不限于 httpbin.org。点击「获取引用」才会发送请求。
+      </p>
+      <pre id="manifest"></pre>
+    </section>
+    <section>
       <h2>1 · Set-Cookie</h2>
       <p
         data-en="Stop at the redirect and keep the response URL and the temporary reference for the filebox cookie."
@@ -229,9 +238,9 @@
     <section>
       <h2>2 · Cookie + Referer</h2>
       <p
-        data-en="Pass the reference and the previous response URL to FileBox. Compare the result with a request without the reference. References are valid only in this document."
+        data-en="Pass the reference and the previous response URL to FileBox. Compare the result with a request without the reference. Only the last 32 ordinary responses in this document supply valid references."
       >
-        将引用和上次响应的 URL 交给罐头，比较携带与省略引用的结果。引用只在当前页面有效。
+        将引用和上次响应的 URL 交给罐头，比较携带与省略引用的结果。仅当前文档最近 32 次普通请求的响应引用有效。
       </p>
       <pre>GET /cookies</pre>
       <div class="actions">
@@ -285,6 +294,8 @@
         out.textContent = t(zh, en);
       }
 
+      // Display the actual declaration so the example stays in sync with the preflight.
+      byId('manifest').textContent = byId('filebox-permissions').outerHTML;
       const origin = 'https://httpbin.org';
       let previous;
       async function run(step) {
@@ -302,6 +313,11 @@
               url: origin + '/cookies/set/filebox/demo',
               redirect: 'manual',
             });
+            // This step expects a manual redirect, so a 3xx status is intentional.
+            if (![301, 302, 303, 307, 308].includes(first.status)) {
+              const message = 'HTTP ' + first.status;
+              return statusText(message, message, true);
+            }
             const cookies = first.cookies.filter((cookie) => cookie.name === 'filebox');
             byId('first').textContent = JSON.stringify(
               { status: first.status, url: first.url, cookies: cookies.map((c) => c.name) },
@@ -320,14 +336,24 @@
           } else {
             const response = await FileBox.request({
               url: origin + '/cookies',
-              responseType: 'json',
+              responseType: 'text',
               ...(step === 'reuse' ? previous : {}),
             });
-            byId('second').textContent = JSON.stringify(response.body, null, 2);
+            // Inspect HTTP status before parsing a possibly non-JSON error page.
+            byId('second').textContent =
+              response.ok && response.body
+                ? JSON.stringify(JSON.parse(response.body), null, 2)
+                : response.body;
             const summary = 'HTTP ' + response.status;
             statusText(summary, summary, !response.ok);
           }
         } catch (error) {
+          if (error.code === 'PERMISSION_REQUIRED')
+            return statusText('允许联网后请重新点击。', 'Allow internet access and tap again.', true);
+          if (error.code === 'INVALID_REQUEST' && step === 'reuse') {
+            previous = undefined;
+            return statusText('请重新获取引用。', 'Get a new reference.', true);
+          }
           const code = error.code || error.name;
           statusText('请求失败，请重试 · ' + code, 'Request failed. Try again · ' + code, true);
         } finally {

@@ -18,7 +18,7 @@ export function wireNetwork(report) {
       const result = await (initial ? first[key] : run(key));
       report[key] = result;
       output.dataset.state = result.state;
-      if (key === 'js' && result.state === 'pass') {
+      if (key === 'js' && result.state === 'pass' && !result.policyBlocked) {
         const tick = () => {
           output.textContent =
             t('执行成功 · ', 'Running · ') + window.dayjs().format('HH:mm:ss') + ' · ' + result.elapsed;
@@ -45,7 +45,7 @@ export function wireNetwork(report) {
         output.textContent = t('请求中…', 'Requesting…');
         continue;
       }
-      if (key !== 'js' || result.state !== 'pass')
+      if (key !== 'js' || result.state !== 'pass' || result.policyBlocked)
         output.textContent = result.message + ' · ' + result.elapsed;
       button.textContent = result.state === 'pass' ? t('重测', 'Retest') : t('重试', 'Retry');
     }

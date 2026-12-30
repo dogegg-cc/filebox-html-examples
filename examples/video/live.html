@@ -264,9 +264,9 @@
           placeholder="https://example.com/live.m3u8"
         />
         <p
-          data-en="Enter an HTTPS live URL. Multiple resolutions in the master playlist enable the quality menu."
+          data-en="Use an HTTPS live URL. A rolling playlist needs #EXT-X-TARGETDURATION and must not declare VOD. The menu requires at least two distinct RESOLUTION values in the master playlist."
         >
-          输入 HTTPS 直播地址。主清单包含多个视频档位时，播放器会显示画质菜单。
+          输入 HTTPS 直播地址。滚动清单须含 #EXT-X-TARGETDURATION，不能标为 VOD。主清单中至少有两个不同的 RESOLUTION 值才会出现画质菜单。
         </p>
         <footer>
           <label>
@@ -300,9 +300,9 @@
       </section>
     </main>
     <p
-      data-en="Watch live uses a single stream URL. Manual quality lets you switch between Auto and 720p."
+      data-en="Watch live groups variants with the same 1280 × 720 resolution. Manual quality uses sources to switch between Auto and 720p. Use the Apple clip to compare different resolutions."
     >
-      「观看直播」只传入一个直播地址。「手动直播」可在自动和固定 720P 之间切换。
+      「观看直播」中相同的 1280 × 720 分辨率会合并。「手动直播」通过 sources 提供自动和固定 720P。测试不同分辨率请使用 Apple 测试片。
     </p>
     <p
       data-en="In Live + VOD, choose Tidal coast to check seeking and speed, or the third item to test multiple resolutions. After pausing a live stream, tap Live to catch up. Test streams include audio."
@@ -451,6 +451,7 @@
               '请检查地址格式和 App 版本是否支持直播。',
               'Check the URL and app version.',
             ],
+            USER_GESTURE_REQUIRED: ['请重新点击播放。', 'Tap Play again.'],
             BUSY: ['已有弹窗，请稍后再试。', 'Close the current dialog and retry.'],
           };
           showStatus(...(note[e.code] || [e.code || '播放已取消。', e.code || 'Playback canceled.']));
