@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <title data-en="Upload checks">文件上传测试</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: #11323d;
+        --muted: #53717d;
+        --bg: #f0f5f5;
+        --paper: #fff;
+        --green: #006f60;
+        --line: #dce9e8;
+        --soft: #e3f5ef;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 660px;
+        margin: auto;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          'PingFang SC',
+          sans-serif;
+        padding: 24px 17px 124px;
+      }
+      header {
+        padding: 0 3px 4px;
+      }
+      small {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--green);
+        letter-spacing: 1.8px;
+      }
+      h1 {
+        font-size: 25px;
+        letter-spacing: -0.6px;
+        margin: 5px 0;
+      }
+      h2 {
+        font-size: 14px;
+        margin: 20px 5px 8px;
+        color: var(--muted);
+      }
+      p,
+      output {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 5px 0;
+        overflow-wrap: anywhere;
+      }
+      section {
+        background: var(--paper);
+        border-radius: 21px;
+        padding: 0 16px;
+      }
+      article {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        column-gap: 12px;
+        padding: 14px 0;
+      }
+      article + article {
+        border-top: 1px solid var(--line);
+      }
+      button {
+        color: var(--green);
+        background: var(--soft);
+        border: 0;
+        font-size: 14px;
+        min-height: 40px;
+        border-radius: 16px;
+        font-weight: 600;
+        padding: 0 14px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.45;
+      }
+      b {
+        font-size: 16px;
+      }
+      output {
+        display: block;
+        grid-column: 1/-1;
+        color: var(--green);
+        margin: 6px 0 0;
+      }
+      output:empty {
+        display: none;
+      }
+      #status {
+        margin: 8px 0 0;
+        font-weight: 500;
+        color: var(--green);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #e5f2f3;
+          --muted: #a8bcbe;
+          --bg: #101a1c;
+          --paper: #1a282a;
+          --line: #304245;
+          --green: #83e6cb;
+          --soft: #193e38;
+        }
+      }
+    </style>
+    <style>
+      .demo-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font:
+          600 13px/1.2 system-ui,
+          sans-serif;
+        letter-spacing: 0.015em;
+        margin-bottom: 16px;
+      }
+      .demo-bar b {
+        opacity: 0.4;
+        margin: 0 0.22em;
+      }
+      #language {
+        font:
+          500 14px system-ui,
+          sans-serif;
+        color: inherit;
+        cursor: pointer;
+        min-height: 36px;
+        padding: 5px 10px;
+        border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+        background: transparent;
+        border-radius: 20px;
+        max-width: 48%;
+      }
+      html {
+        overflow-wrap: anywhere;
+      }
+      article {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="demo-bar">
+      <span>
+        FileBox
+        <b>/</b>
+        <span data-en="Uploads">上传测试</span>
+      </span>
+      <select id="language" aria-label="Language / 语言">
+        <option value="auto" data-en="Automatic">自动</option>
+        <option value="zh">简体中文</option>
+        <option value="en">English</option>
+      </select>
+    </nav>
+
+    <header>
+      <h1 data-en="Upload checks">文件上传测试</h1>
+      <p
+        data-en="On startup this page reads a fixture and sends a GET to files.example. Only the buttons below initiate test submissions."
+      >
+        启动时读取测试文件，并向 files.example 发起普通 GET。只有点击下方按钮才会发送对应测试请求。
+      </p>
+      <p id="status"><span data-en="Reading local fixture…">正在读取本地样例…</span></p>
+    </header>
+    <h2 data-en="JSON bodies · 5 MiB threshold">JSON 请求体 · 5 MiB 分界</h2>
+    <section>
+      <article>
+        <div>
+          <b data-en="Exactly 5 MiB">刚好 5 MiB</b>
+          <p data-en="Plain JSON · no upload prompt expected">普通 JSON · 不应弹出上传确认</p>
+        </div>
+        <button data-id="exact"><span data-en="Test">测试</span></button>
+        <output></output>
+      </article>
+      <article>
+        <div>
+          <b data-en="5 MiB plus 1 byte">5 MiB 多 1 字节</b>
+          <p data-en="Plain text · expect a possible upload warning">
+            仅含普通文本 · 应提示疑似文件上传
+          </p>
+        </div>
+        <button data-id="over"><span data-en="Test">测试</span></button>
+        <output></output>
+      </article>
+      <article>
+        <div>
+          <b data-en="10 MiB as Base64">10 MiB 文件转 Base64</b>
+          <p data-en="About 13.33 MiB of JSON · expect a warning">
+            JSON 约 13.33 MiB · 应提示疑似文件上传
+          </p>
+        </div>
+        <button data-id="large"><span data-en="Test">测试</span></button>
+        <output></output>
+      </article>
+    </section>
+    <h2 data-en="Ordinary requests · no upload prompt">普通接口 · 无需确认上传</h2>
+    <section>
+      <article>
+        <div>
+          <b data-en="Plain JSON">普通 JSON</b>
+          <p data-en="Synthetic token, signature and encoded fields">模拟令牌、签名和普通编码字段</p>
+        </div>
+        <button data-id="plain"><span data-en="Request">请求</span></button>
+        <output></output>
+      </article>
+    </section>
+    <h2 data-en="File detection · confirm each time">常规识别 · 每次单独确认</h2>
+    <section>
+      <article>
+        <div>
+          <b data-en="FormData file">FormData 文件</b>
+          <p data-en="Attach demo.txt">直接附加 demo.txt</p>
+        </div>
+        <button data-id="file"><span data-en="Test">测试</span></button>
+        <output></output>
+      </article>
+      <article>
+        <div>
+          <b data-en="Base64 · MIME type">Base64 · 类型声明</b>
+          <p data-en="JSON with a text file as a data URL">JSON 包含文本文件的 Data URL</p>
+        </div>
+        <button data-id="url"><span data-en="Test">测试</span></button>
+        <output></output>
+      </article>
+      <article>
+        <div>
+          <b data-en="Base64 · file signature">Base64 · 文件头</b>
+          <p data-en="XHR with raw PNG data and no filename">通过 XHR 发送纯 PNG 编码，无文件名</p>
+        </div>
+        <button data-id="image"><span data-en="Test">测试</span></button>
+        <output></output>
+      </article>
+      <article>
+        <div>
+          <b data-en="Base64 · local match">Base64 · 本地文件匹配</b>
+          <p data-en="Expect upload-sample.txt in the prompt">
+            纯文本编码，确认框应显示 upload-sample.txt
+          </p>
+        </div>
+        <button data-id="match" disabled><span data-en="Test">测试</span></button>
+        <output></output>
+      </article>
+    </section>
+    <h2 data-en="Non-JSON form · chunk comparison">非 JSON 表单 · 大文件分块比对</h2>
+    <section>
+      <article>
+        <div>
+          <b data-en="Original 10 MiB file">10 MiB 原文件</b>
+          <p data-en="Base64 form field · expect large-sample.txt">
+            Base64 表单字段 · 应识别 large-sample.txt
+          </p>
+        </div>
+        <button data-id="form"><span data-en="Test">测试</span></button>
+        <output></output>
+      </article>
+      <article>
+        <div>
+          <b data-en="Control · last byte changed">对照 · 仅改末字节</b>
+          <p data-en="Same size and first chunk · no upload prompt expected">
+            大小和首块相同 · 不应弹出上传确认
+          </p>
+        </div>
+        <button data-id="different"><span data-en="Test">测试</span></button>
+        <output></output>
+      </article>
+    </section>
+    <h2 data-en="Interpreting results">怎么看结果</h2>
+    <p
+      data-en="Allow internet and folder access. Canceling should stop the request. Repeat after a one-time approval to check for a new prompt."
+    >
+      首次使用请允许联网和读取项目文件夹。点「取消」时应显示未发送。单次允许后再测试同一项，仍应再次确认。
+    </p>
+    <p
+      data-en="files.example is a reserved placeholder with no upload service. Even approved requests are expected to fail. Only synthetic data is used."
+    >
+      files.example
+      是保留的示例域名，没有上传服务。普通请求和允许后的上传都不会收到成功响应。这里只使用测试数据。
+    </p>
+    <script>
+      // Keep language selection available without loading a separate script.
+      const language = document.getElementById('language');
+      const languageKey = 'filebox.examples.language';
+      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
+      try {
+        const saved = localStorage.getItem(languageKey);
+        if (saved === 'en' || saved === 'zh') language.value = saved;
+      } catch {
+        /* Storage is optional. */
+      }
+      function applyLanguage() {
+        const locale =
+          language.value === 'auto'
+            ? window.FileBox?.env?.language || navigator.language
+            : language.value;
+        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+        for (const node of document.querySelectorAll('[data-en]')) {
+          node.dataset.zh ??= node.textContent;
+          node.textContent = t(node.dataset.zh, node.dataset.en);
+        }
+        window.dispatchEvent(new Event('demo:language'));
+      }
+      language.onchange = () => {
+        try {
+          localStorage.setItem(languageKey, language.value);
+        } catch {
+          /* Use the selection for this visit. */
+        }
+        applyLanguage();
+      };
+      window.addEventListener('filebox:envchange', applyLanguage);
+      applyLanguage();
+    </script>
+    <script>
+      const endpoint = 'https://files.example/';
+      const options = { credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer' };
+      fetch(endpoint + 'status', options).catch(() => {});
+      let sample;
+      const statusLine = document.getElementById('status');
+      function reportSample() {
+        statusLine.textContent = sample
+          ? t('本地样例已读取 · upload-sample.txt', 'Local file ready · upload-sample.txt')
+          : t(
+              '未读到原始测试文件，请检查文件夹权限和样例内容。',
+              'Check folder access and fixture contents.',
+            );
+      }
+      fetch('data/upload-sample.txt', { cache: 'no-store' })
+        .then(async (response) => {
+          if (!response.ok) throw new Error();
+          const text = await response.text();
+          if (
+            text !==
+            'FileBox local match test\nThis document contains only synthetic data for the HTML preview upload test.\n'
+          )
+            throw new Error();
+          sample = text;
+          reportSample();
+          document.querySelector('[data-id=match]').disabled = false;
+        })
+        .catch(reportSample)
+        .finally(() => window.addEventListener('demo:language', reportSample));
+      function pngUpload() {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 16;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#006f60';
+        ctx.fillRect(0, 0, 16, 16);
+        const payload = canvas.toDataURL('image/png').split(',')[1];
+        return new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open('POST', endpoint + 'sample');
+          xhr.setRequestHeader('Content-Type', 'application/json');
+          xhr.onload = resolve;
+          xhr.onabort = () => reject(new DOMException('cancelled', 'AbortError'));
+          xhr.onerror = () => reject(new Error('network'));
+          xhr.send(JSON.stringify({ values: [payload] }));
+        });
+      }
+      async function largeUpload(id, out) {
+        out.textContent = t('正在读取 10 MiB 测试文件…', 'Reading 10 MiB fixture…');
+        const response = await fetch('data/large-sample.txt', { cache: 'no-store' });
+        if (!response.ok) throw new Error('sample');
+        let text = await response.text();
+        // Reject substituted files so personal content cannot enter the test request.
+        const part = 'FileBox sample. '.repeat(4096);
+        const size = 10 * 1024 * 1024;
+        if (text.length !== size + 1 || text[size] !== 'Z') throw new Error('sample');
+        for (let i = 0; i < size; i += part.length) {
+          if (text.slice(i, i + part.length) !== part) throw new Error('sample');
+        }
+        if (id === 'different') text = text.slice(0, -1) + 'X';
+        out.textContent = t('已读取 10,485,761 字节，正在检测…', 'Read 10,485,761 bytes. Checking…');
+        // Compare the JSON size check with content matching in an ordinary form.
+        const value = btoa(text);
+        text = '';
+        const json = id === 'large';
+        const body = json ? JSON.stringify({ value }) : new URLSearchParams({ value });
+        const headers = json ? { 'Content-Type': 'application/json' } : {};
+        return fetch(endpoint + 'large', { ...options, method: 'POST', headers, body });
+      }
+      function run(id, out) {
+        if (['large', 'form', 'different'].includes(id)) return largeUpload(id, out);
+        if (id === 'exact' || id === 'over') {
+          const bytes = 5 * 1024 * 1024 + (id === 'over' ? 1 : 0);
+          const overhead = JSON.stringify({ value: '' }).length;
+          const body = JSON.stringify({ value: ' '.repeat(bytes - overhead) });
+          return fetch(endpoint + 'json', {
+            ...options,
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body,
+          });
+        }
+        let body;
+        const headers = {};
+        if (id === 'image') return pngUpload();
+        if (id === 'file') {
+          body = new FormData();
+          body.append('asset', new File(['Example data only'], 'demo.txt', { type: 'text/plain' }));
+        } else {
+          headers['Content-Type'] = 'application/json';
+          if (id === 'plain')
+            body = JSON.stringify({
+              page: 1,
+              token: btoa('demo credential'.repeat(22)),
+              signature: btoa('demo signature'.repeat(18)),
+              value: btoa('ordinary response field'.repeat(23)),
+            });
+          if (id === 'url')
+            body = JSON.stringify({
+              document: {
+                value: 'data:text/plain;base64,' + btoa('Generated text for consent testing.'),
+              },
+            });
+          if (id === 'match') body = JSON.stringify({ value: btoa(sample) });
+        }
+        return fetch(endpoint + 'sample', { ...options, method: 'POST', headers, body });
+      }
+      for (const button of document.querySelectorAll('button[data-id]')) {
+        button.onclick = async () => {
+          const out = button.parentElement.querySelector('output');
+          const locked = ['large', 'form', 'different', 'exact', 'over'].includes(button.dataset.id)
+            ? document.querySelectorAll(
+                '[data-id=large],[data-id=form],[data-id=different],[data-id=exact],[data-id=over]',
+              )
+            : [button];
+          locked.forEach((item) => (item.disabled = true));
+          out.textContent = t('等待请求结果…', 'Waiting for response…');
+          try {
+            await run(button.dataset.id, out);
+            out.textContent = t('收到响应', 'Response received');
+          } catch (error) {
+            out.textContent =
+              error.message === 'sample'
+                ? t(
+                    '无法读取原始大文件，请检查项目文件夹授权和测试包。',
+                    'Cannot read the original large fixture. Check the folder and its permissions.',
+                  )
+                : error.name === 'AbortError'
+                  ? t('已取消或被阻止，未发送数据。', 'Canceled or blocked. No data sent.')
+                  : t(
+                      '示例站点无响应，请核对是否出现预期弹窗。',
+                      'No response from the example host. Check whether the expected prompt appeared.',
+                    );
+          } finally {
+            locked.forEach((item) => (item.disabled = false));
+          }
+        };
+      }
+    </script>
+  </body>
+</html>

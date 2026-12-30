@@ -1,0 +1,2 @@
+FileBox local match test
+This document contains only synthetic data for the HTML preview upload test.

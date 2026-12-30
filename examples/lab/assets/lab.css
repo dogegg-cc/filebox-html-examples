@@ -1,0 +1,420 @@
+:root {
+  --css-ok: 1;
+  --ink: #0c2f3d;
+  --gray: #60727c;
+  --soft: #edf5f4;
+  --sea: #006e64;
+  --rule: #dfe8e8;
+  --bad: #b34a23;
+  --paper: #fff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  max-width: 630px;
+  padding: 0 18px 48px;
+  margin: 0 auto;
+}
+button,
+a,
+summary {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--sea);
+}
+button,
+a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  border: 0;
+  padding: 0 16px;
+  text-decoration: none;
+  background: var(--soft);
+  border-radius: 14px;
+  font-size: 14px;
+}
+button:active,
+a:active {
+  opacity: 0.62;
+}
+button:disabled {
+  opacity: 0.48;
+}
+.textbutton {
+  padding: 0 1px;
+  gap: 5px;
+  background: none;
+  font-size: 15px;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+header,
+.title,
+summary,
+.case,
+.caption,
+.trackname,
+.next,
+#items li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+header {
+  padding: 12px 0 16px;
+}
+h1 {
+  font-size: 23px;
+  letter-spacing: -0.8px;
+  margin-right: auto;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 21px;
+  letter-spacing: -0.45px;
+}
+#stage {
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #104352;
+}
+#cover,
+#watch,
+#lake,
+video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#watch {
+  background: linear-gradient(transparent 60%, #001d339c);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 15px;
+  color: white;
+  border-radius: 0;
+}
+#watch span {
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 36px;
+  padding: 0 14px 0 11px;
+  background: #fff;
+  color: #0b3847;
+}
+#watch svg,
+#listen svg {
+  stroke: none;
+  fill: currentColor;
+}
+#watch b {
+  line-height: 1.65;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.caption,
+.hint,
+small,
+#items,
+.case p {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.caption {
+  min-height: 40px;
+  font-size: 13px;
+}
+#poster {
+  min-height: 36px;
+  flex-shrink: 0;
+  padding: 0;
+  background: none;
+}
+.sound {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 5px 0 0;
+}
+.track {
+  flex: 1;
+  min-width: 0;
+}
+#listen {
+  padding: 0;
+  background: var(--sea);
+  color: white;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+#listen svg {
+  width: 24px;
+  height: 24px;
+}
+#listen:active {
+  transform: scale(0.97);
+}
+.trackname {
+  font-size: 15px;
+  gap: 9px;
+}
+#channel,
+#audioTime {
+  font-size: 12px;
+  color: var(--gray);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+#channel {
+  margin-right: auto;
+  color: var(--sea);
+}
+#wave {
+  position: relative;
+  height: 33px;
+}
+#bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  overflow: hidden;
+}
+#bars i {
+  flex: 1;
+  border-radius: 3px;
+  background: #8abbb9;
+}
+#bars .done {
+  background: var(--sea);
+}
+#seek {
+  opacity: 0;
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 100%;
+  height: 42px;
+  margin: 0;
+  cursor: pointer;
+}
+#soundInfo {
+  margin: 5px 0 17px;
+  font-size: 13px;
+}
+#checks {
+  padding: 0 14px;
+  border-radius: 15px;
+  background: var(--soft);
+}
+summary {
+  min-height: 51px;
+  list-style: none;
+  color: var(--ink);
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary svg {
+  color: var(--gray);
+}
+details[open] summary svg {
+  transform: rotate(180deg);
+}
+#counter {
+  font-size: 14px;
+  margin-left: auto;
+}
+#items {
+  list-style: none;
+  padding: 0 0 9px;
+}
+#items li {
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+  gap: 8px;
+}
+#items b {
+  font-weight: 550;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+#items span {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.group {
+  padding: 20px 0 4px;
+}
+.title {
+  margin-bottom: 1px;
+}
+#online {
+  padding-top: 17px;
+}
+.host {
+  font-size: 15px;
+  user-select: all;
+  -webkit-user-select: all;
+  overflow-wrap: anywhere;
+  color: var(--sea);
+  font-weight: 600;
+  margin: 20px 0 3px;
+}
+.case {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.case button {
+  flex-shrink: 0;
+  min-width: 65px;
+}
+.case p {
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.case:last-of-type {
+  border-bottom: 0;
+}
+#online small {
+  display: block;
+  font-size: 12px;
+}
+#more {
+  margin-top: 17px;
+  border-top: 1px solid var(--rule);
+}
+#more p {
+  margin: 7px 0 14px;
+}
+.links {
+  display: flex;
+  gap: 7px;
+}
+.links a {
+  flex: 1;
+  padding: 0 2px;
+}
+.next {
+  margin-top: 15px;
+  color: var(--ink);
+  padding: 0;
+  background: transparent;
+  font-size: 15px;
+}
+[data-state='pass'] {
+  color: var(--sea) !important;
+}
+[data-state='fail'] {
+  color: var(--bad) !important;
+}
+@media (max-width: 370px) {
+  main {
+    padding-inline: 13px;
+  }
+  h1 {
+    font-size: 20px;
+  }
+  .textbutton {
+    font-size: 14px;
+  }
+  .trackname {
+    font-size: 14px;
+    gap: 6px;
+  }
+  #channel,
+  #audioTime {
+    font-size: 11px;
+  }
+  #items {
+    font-size: 13px;
+  }
+}
+@media (min-width: 840px) and (orientation: landscape) {
+  main {
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 0 34px;
+    align-content: start;
+    align-items: start;
+  }
+  header,
+  #more {
+    grid-column: 1/-1;
+  }
+  #online {
+    grid-column: 2;
+    grid-row: 2/7;
+    padding-top: 0;
+  }
+  #stage,
+  .caption,
+  .sound,
+  #soundInfo,
+  #checks {
+    grid-column: 1;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f1f6f7;
+    --gray: #a6bcc5;
+    --soft: #19363d;
+    --sea: #7fe2cb;
+    --rule: #294148;
+    --bad: #ffa385;
+    --paper: #0c1c24;
+  }
+  #listen {
+    color: #0c303d;
+  }
+  #bars i {
+    background: #467a7c;
+  }
+  #gate .sites {
+    background: var(--soft);
+  }
+  #gate small,
+  #gate strong {
+    color: var(--sea);
+  }
+}

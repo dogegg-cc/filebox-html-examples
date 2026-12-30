@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <title data-en="Quick notes">随手记</title>
+
+    <style>
+      :root {
+        --paper: #f3f6f5;
+        --card: #fff;
+        --ink: #112f32;
+        --muted: #51696b;
+        --sea: #006e62;
+        --tint: #e2f2ed;
+        --line: #dce6e3;
+        --error: #ac341e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #10191b;
+          --card: #19272a;
+          --ink: #ecf6f4;
+          --muted: #adbfbe;
+          --sea: #7de0c6;
+          --tint: #1e403b;
+          --line: #334547;
+          --error: #ffa592;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        max-width: 690px;
+        background: var(--paper);
+        color: var(--ink);
+        padding: 18px 16px max(110px, env(safe-area-inset-bottom));
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      .demo-bar {
+        color: var(--sea);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 30px;
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+        margin-top: 24px;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.2px;
+      }
+      p {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 7px;
+      }
+      section {
+        padding: 18px;
+        background: var(--card);
+        border-radius: 18px;
+        margin-top: 16px;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea,
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+        accent-color: var(--sea);
+        max-width: 100%;
+      }
+      input,
+      textarea,
+      section select {
+        border: 1px solid var(--line);
+        color: var(--ink);
+        border-radius: 10px;
+        background: var(--paper);
+        padding: 10px;
+        width: 100%;
+        margin: 6px 0 10px;
+        min-height: 44px;
+        font-size: 16px;
+        font-weight: 400;
+      }
+      textarea {
+        display: block;
+        resize: vertical;
+      }
+      button,
+      a {
+        border: 0;
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--sea);
+        background: var(--tint);
+        border-radius: 12px;
+        min-height: 44px;
+        padding: 10px 14px;
+      }
+      button:active,
+      a:active {
+        opacity: 0.7;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.5;
+      }
+      .primary {
+        background: var(--sea);
+        color: var(--card);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .actions > * {
+        flex: auto;
+        text-align: center;
+      }
+      output {
+        display: block;
+        font-weight: 550;
+        color: var(--sea);
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      output:empty,
+      [hidden] {
+        display: none !important;
+      }
+      output.error {
+        color: var(--error);
+      }
+      pre {
+        white-space: pre-wrap;
+        font:
+          13px/1.6 ui-monospace,
+          monospace;
+        margin: 10px 0 0;
+      }
+      .demo-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font:
+          600 13px/1.2 system-ui,
+          sans-serif;
+        letter-spacing: 0.015em;
+        margin-bottom: 16px;
+      }
+      .demo-bar b {
+        opacity: 0.4;
+        margin: 0 0.22em;
+      }
+      #language {
+        font:
+          500 14px system-ui,
+          sans-serif;
+        color: inherit;
+        cursor: pointer;
+        min-height: 36px;
+        padding: 5px 10px;
+        border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+        background: transparent;
+        border-radius: 20px;
+        max-width: 48%;
+      }
+      html {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="demo-bar">
+      <span>
+        FileBox
+        <b>/</b>
+        <span data-en="Notes">手记</span>
+      </span>
+      <select id="language" aria-label="Language / 语言">
+        <option value="auto" data-en="Automatic">自动</option>
+        <option value="zh">简体中文</option>
+        <option value="en">English</option>
+      </select>
+    </nav>
+    <h1 data-en="Quick notes">随手记</h1>
+    <p data-en="Save a draft for this entry, use the clipboard or open the system share sheet.">
+      在同一入口保存草稿，或通过剪贴板和系统分享传递文字。
+    </p>
+    <section>
+      <label for="note" data-en="Note">内容</label>
+      <textarea id="note" maxlength="2048" rows="5">Hello, FileBox!</textarea>
+      <div class="actions">
+        <button id="save" class="primary"><span data-en="Save draft">保存草稿</span></button>
+        <button id="load"><span data-en="Load">读取</span></button>
+        <button id="clear"><span data-en="Delete draft">删除草稿</span></button>
+      </div>
+      <output id="status"></output>
+    </section>
+    <section>
+      <h2 data-en="Clipboard and sharing">剪贴板与分享</h2>
+      <p data-en="Paste replaces the editor contents. Copy and Share use only the current text.">
+        粘贴将替换编辑框中的文字。复制和分享只使用当前内容。
+      </p>
+      <div class="actions">
+        <button id="paste"><span data-en="Paste">粘贴</span></button>
+        <button id="copy"><span data-en="Copy">复制</span></button>
+        <button id="share"><span data-en="Share">分享</span></button>
+      </div>
+    </section>
+    <script>
+      // Keep language selection available without loading a separate script.
+      const language = document.getElementById('language');
+      const languageKey = 'filebox.examples.language';
+      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
+      try {
+        const saved = localStorage.getItem(languageKey);
+        if (saved === 'en' || saved === 'zh') language.value = saved;
+      } catch {
+        /* Storage is optional. */
+      }
+      function applyLanguage() {
+        const locale =
+          language.value === 'auto'
+            ? window.FileBox?.env?.language || navigator.language
+            : language.value;
+        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+        for (const node of document.querySelectorAll('[data-en]')) {
+          node.dataset.zh ??= node.textContent;
+          node.textContent = t(node.dataset.zh, node.dataset.en);
+        }
+        window.dispatchEvent(new Event('demo:language'));
+      }
+      language.onchange = () => {
+        try {
+          localStorage.setItem(languageKey, language.value);
+        } catch {
+          /* Use the selection for this visit. */
+        }
+        applyLanguage();
+      };
+      window.addEventListener('filebox:envchange', applyLanguage);
+      applyLanguage();
+    </script>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      function statusText(zh, en, error = false) {
+        const out = byId('status');
+        out.classList.toggle('error', error);
+        out.dataset.zh = zh;
+        out.dataset.en = en;
+        out.textContent = t(zh, en);
+      }
+
+      const note = byId('note');
+      const key = 'example.draft';
+      function onTap(id, action) {
+        byId(id).onclick = async () => {
+          try {
+            await action();
+          } catch (e) {
+            if (e.name === 'AbortError') statusText('已取消。', 'Canceled.');
+            else statusText('操作未完成 · ' + e.name, 'Action failed · ' + e.name, true);
+          }
+        };
+      }
+      onTap('save', () => {
+        localStorage.setItem(key, note.value);
+        statusText('草稿已保存。', 'Draft saved.');
+      });
+      onTap('load', () => {
+        const value = localStorage.getItem(key);
+        if (value === null) return statusText('没有已保存的草稿。', 'No saved draft.');
+        note.value = value;
+        statusText('已读取草稿。', 'Draft loaded.');
+      });
+      onTap('clear', () => {
+        // Leave unrelated keys, including the language preference, intact.
+        localStorage.removeItem(key);
+        statusText(
+          '已删除草稿，保留编辑框内容。',
+          'Draft deleted. The editor still contains your text.',
+        );
+      });
+      onTap('paste', async () => {
+        if (!navigator.clipboard?.readText) {
+          note.focus();
+          return statusText('请手动粘贴。', 'Paste manually.');
+        }
+        note.value = await navigator.clipboard.readText();
+        statusText('已粘贴。', 'Pasted.');
+      });
+      onTap('copy', async () => {
+        if (!navigator.clipboard?.writeText) {
+          note.select();
+          return statusText('请选择复制。', 'Use the Copy command.');
+        }
+        await navigator.clipboard.writeText(note.value);
+        statusText('已复制。', 'Copied.');
+      });
+      onTap('share', async () => {
+        if (!navigator.share)
+          return statusText('当前环境不支持系统分享。', 'System sharing is unavailable.', true);
+        if (!note.value.trim()) return statusText('请先输入内容。', 'Enter some text first.');
+        await navigator.share({ text: note.value });
+        statusText('已完成分享。', 'Share completed.');
+      });
+    </script>
+  </body>
+</html>

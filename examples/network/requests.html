@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <title data-en="Native HTTP requests">原生网络请求</title>
+
+    <style>
+      :root {
+        --paper: #f3f6f5;
+        --card: #fff;
+        --ink: #112f32;
+        --muted: #51696b;
+        --sea: #006e62;
+        --tint: #e2f2ed;
+        --line: #dce6e3;
+        --error: #ac341e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #10191b;
+          --card: #19272a;
+          --ink: #ecf6f4;
+          --muted: #adbfbe;
+          --sea: #7de0c6;
+          --tint: #1e403b;
+          --line: #334547;
+          --error: #ffa592;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        max-width: 690px;
+        background: var(--paper);
+        color: var(--ink);
+        padding: 18px 16px max(110px, env(safe-area-inset-bottom));
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      .demo-bar {
+        color: var(--sea);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 30px;
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+        margin-top: 24px;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.2px;
+      }
+      p {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 7px;
+      }
+      section {
+        padding: 18px;
+        background: var(--card);
+        border-radius: 18px;
+        margin-top: 16px;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea,
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+        accent-color: var(--sea);
+        max-width: 100%;
+      }
+      input,
+      textarea,
+      section select {
+        border: 1px solid var(--line);
+        color: var(--ink);
+        border-radius: 10px;
+        background: var(--paper);
+        padding: 10px;
+        width: 100%;
+        margin: 6px 0 10px;
+        min-height: 44px;
+        font-size: 16px;
+        font-weight: 400;
+      }
+      textarea {
+        display: block;
+        resize: vertical;
+      }
+      button,
+      a {
+        border: 0;
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--sea);
+        background: var(--tint);
+        border-radius: 12px;
+        min-height: 44px;
+        padding: 10px 14px;
+      }
+      button:active,
+      a:active {
+        opacity: 0.7;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.5;
+      }
+      .primary {
+        background: var(--sea);
+        color: var(--card);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .actions > * {
+        flex: auto;
+        text-align: center;
+      }
+      output {
+        display: block;
+        font-weight: 550;
+        color: var(--sea);
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      output:empty,
+      [hidden] {
+        display: none !important;
+      }
+      output.error {
+        color: var(--error);
+      }
+      pre {
+        white-space: pre-wrap;
+        font:
+          13px/1.6 ui-monospace,
+          monospace;
+        margin: 10px 0 0;
+      }
+      .demo-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font:
+          600 13px/1.2 system-ui,
+          sans-serif;
+        letter-spacing: 0.015em;
+        margin-bottom: 16px;
+      }
+      .demo-bar b {
+        opacity: 0.4;
+        margin: 0 0.22em;
+      }
+      #language {
+        font:
+          500 14px system-ui,
+          sans-serif;
+        color: inherit;
+        cursor: pointer;
+        min-height: 36px;
+        padding: 5px 10px;
+        border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+        background: transparent;
+        border-radius: 20px;
+        max-width: 48%;
+      }
+      html {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="demo-bar">
+      <span>
+        FileBox
+        <b>/</b>
+        <span data-en="HTTP">HTTP</span>
+      </span>
+      <select id="language" aria-label="Language / 语言">
+        <option value="auto" data-en="Automatic">自动</option>
+        <option value="zh">简体中文</option>
+        <option value="en">English</option>
+      </select>
+    </nav>
+    <h1 data-en="Native HTTP requests">原生网络请求</h1>
+    <p
+      data-en="Tap Send to test against httpbin.org. Use sample data only. Do not enter personal information or secrets."
+    >
+      点击发送后，示例会向 httpbin.org 发送测试数据。请勿输入个人信息或密钥。
+    </p>
+    <section>
+      <label for="preset" data-en="Example">请求示例</label>
+      <select id="preset">
+        <option value="anything" data-en="Echo parameters">参数回显</option>
+        <option value="delay/5" data-en="5-second delay">延迟 5 秒</option>
+        <option value="relative-redirect/1" data-en="Redirect">重定向</option>
+        <option value="status/404" data-en="HTTP 404">HTTP 404</option>
+      </select>
+      <label for="method" data-en="Method">方法</label>
+      <select id="method">
+        <option>GET</option>
+        <option>HEAD</option>
+        <option>POST</option>
+        <option>PUT</option>
+        <option>PATCH</option>
+        <option>DELETE</option>
+        <option>OPTIONS</option>
+      </select>
+      <div id="query">
+        <label for="sample" data-en="Sample text">测试文字</label>
+        <input type="text" id="sample" maxlength="120" autocomplete="off" value="Hello FileBox" />
+      </div>
+      <div id="payload" hidden>
+        <label for="encoding" data-en="Body">请求体</label>
+        <select id="encoding">
+          <option value="json">JSON</option>
+          <option value="text">Text</option>
+          <option value="form">URLSearchParams</option>
+          <option value="multipart">FormData · demo.txt</option>
+        </select>
+        <p id="uploadNote" hidden>
+          <span data-en="Only a generated demo.txt is attached. FileBox asks for upload approval.">
+            仅附加现场生成的 demo.txt。罐头会请求上传确认。
+          </span>
+        </p>
+      </div>
+      <details>
+        <summary data-en="Options">请求配置</summary>
+        <label for="timeout" data-en="Timeout (ms)">超时（毫秒）</label>
+        <input type="number" min="1000" max="30000" step="1" id="timeout" value="15000" />
+        <label for="redirect" data-en="Redirect">重定向</label>
+        <select id="redirect">
+          <option>follow</option>
+          <option>manual</option>
+          <option>error</option>
+        </select>
+        <label for="responseType" data-en="Response type">响应类型</label>
+        <select id="responseType">
+          <option>json</option>
+          <option>text</option>
+          <option>blob</option>
+          <option>arraybuffer</option>
+        </select>
+      </details>
+    </section>
+    <section>
+      <h2 data-en="Request options">请求参数</h2>
+      <pre id="args"></pre>
+      <div class="actions">
+        <button class="primary" id="send"><span data-en="Send">发送</span></button>
+        <button id="cancel" disabled><span data-en="Cancel">取消</span></button>
+      </div>
+      <output id="status"></output>
+    </section>
+    <section>
+      <h2 data-en="Response">响应</h2>
+      <pre id="response">—</pre>
+    </section>
+    <script>
+      // Keep language selection available without loading a separate script.
+      const language = document.getElementById('language');
+      const languageKey = 'filebox.examples.language';
+      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
+      try {
+        const saved = localStorage.getItem(languageKey);
+        if (saved === 'en' || saved === 'zh') language.value = saved;
+      } catch {
+        /* Storage is optional. */
+      }
+      function applyLanguage() {
+        const locale =
+          language.value === 'auto'
+            ? window.FileBox?.env?.language || navigator.language
+            : language.value;
+        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+        for (const node of document.querySelectorAll('[data-en]')) {
+          node.dataset.zh ??= node.textContent;
+          node.textContent = t(node.dataset.zh, node.dataset.en);
+        }
+        window.dispatchEvent(new Event('demo:language'));
+      }
+      language.onchange = () => {
+        try {
+          localStorage.setItem(languageKey, language.value);
+        } catch {
+          /* Use the selection for this visit. */
+        }
+        applyLanguage();
+      };
+      window.addEventListener('filebox:envchange', applyLanguage);
+      applyLanguage();
+    </script>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      function statusText(zh, en, error = false) {
+        const out = byId('status');
+        out.classList.toggle('error', error);
+        out.dataset.zh = zh;
+        out.dataset.en = en;
+        out.textContent = t(zh, en);
+      }
+
+      const preset = byId('preset'),
+        method = byId('method'),
+        encoding = byId('encoding');
+      let active;
+      function requestOptions() {
+        const echo = preset.value === 'anything';
+        const options = {
+          url: 'https://httpbin.org/' + preset.value,
+          method: echo ? method.value : 'GET',
+          responseType: byId('responseType').value,
+          headers: { 'X-Example': 'FileBox' },
+          redirect: byId('redirect').value,
+          timeout: byId('timeout').valueAsNumber,
+        };
+        if (echo) {
+          const text = byId('sample').value;
+          options.params = { tag: ['html', 'filebox'], page: 1 };
+          if (['GET', 'HEAD', 'OPTIONS'].includes(options.method)) options.params.q = text;
+          else if (encoding.value === 'json') options.body = { text };
+          else if (encoding.value === 'text') options.body = text;
+          else if (encoding.value === 'form') options.body = new URLSearchParams({ text });
+          else {
+            // The bridge supplies the multipart boundary. Never attach picker or clipboard data here.
+            const form = new FormData();
+            form.append('text', text);
+            form.append('file', new File(['Sample content'], 'demo.txt', { type: 'text/plain' }));
+            options.body = form;
+          }
+        }
+        return options;
+      }
+      function format(value) {
+        return JSON.stringify(
+          value,
+          (_, v) => {
+            if (v instanceof URLSearchParams) return v.toString();
+            if (v instanceof FormData) return Object.fromEntries(v);
+            if (v instanceof File) return { name: v.name, size: v.size, type: v.type };
+            if (v instanceof Blob) return { type: v.type, size: v.size };
+            if (v instanceof ArrayBuffer) return { byteLength: v.byteLength };
+            return v;
+          },
+          2,
+        );
+      }
+      function preview() {
+        const options = requestOptions();
+        byId('args').textContent = format(options);
+        byId('query').hidden = preset.value !== 'anything';
+        byId('payload').hidden = options.body === undefined;
+        byId('uploadNote').hidden = !(options.body instanceof FormData);
+        method.disabled = !!active || preset.value !== 'anything';
+      }
+      function refresh() {
+        if (preset.value !== 'anything') method.value = 'GET';
+        // An intermediate redirect may contain HTML rather than JSON.
+        if (preset.value === 'relative-redirect/1' || method.value === 'OPTIONS')
+          byId('responseType').value = 'text';
+        preview();
+      }
+      for (const input of document.querySelectorAll('section input,section select')) {
+        input.oninput = preview;
+      }
+      preset.onchange = method.onchange = refresh;
+      byId('cancel').onclick = () => active?.abort();
+      byId('send').onclick = async () => {
+        const options = requestOptions();
+        if (!byId('timeout').checkValidity() || !Number.isInteger(options.timeout))
+          return statusText(
+            '超时应为 1000 到 30000 的整数。',
+            'Use an integer from 1000 to 30000 ms.',
+            true,
+          );
+        if (
+          typeof window.FileBox?.request !== 'function' ||
+          (options.body !== undefined && !FileBox.request.supportsBody)
+        )
+          return statusText(
+            '请在支持原生请求的罐头中打开。',
+            'Open in FileBox with native HTTP support.',
+            true,
+          );
+        active = new AbortController();
+        const controls = document.querySelectorAll('section input,section select,#send');
+        controls.forEach((el) => (el.disabled = true));
+        byId('cancel').disabled = false;
+        byId('response').textContent = '—';
+        statusText('请求中…', 'Sending…');
+        try {
+          const response = await FileBox.request({ ...options, signal: active.signal });
+          // A non-2xx response still contains useful headers and a body.
+          const status = 'HTTP ' + response.status;
+          statusText(status, status, !response.ok);
+          byId('response').textContent = format(response);
+        } catch (error) {
+          if (error.name === 'AbortError') statusText('已取消。', 'Canceled.');
+          else if (error.code === 'PERMISSION_REQUIRED')
+            statusText('允许联网后请重新发送。', 'Allow internet access and send again.', true);
+          else {
+            const reason = error.code || error.name;
+            statusText('请求失败 · ' + reason, 'Request failed · ' + reason, true);
+          }
+        } finally {
+          active = null;
+          controls.forEach((el) => (el.disabled = false));
+          byId('cancel').disabled = true;
+          preview();
+        }
+      };
+      preview();
+    </script>
+  </body>
+</html>

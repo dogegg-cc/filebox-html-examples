@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.mp3 binary
+*.mp4 binary
+# Keep byte-level upload fixtures identical on every platform.
+examples/lab/data/large-sample.txt binary
+examples/lab/data/upload-sample.txt text eol=lf

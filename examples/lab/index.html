@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <title data-en="FileBox · Web lab">罐头 · 网页实验室</title>
+
+    <style>
+      /* Show permission instructions even if only the entry file can load. */
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0 auto;
+        color: #103242;
+        background: #fff;
+        font:
+          16px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          'PingFang SC',
+          sans-serif;
+      }
+      #gate {
+        max-width: 540px;
+        padding: 70px 22px 28px;
+        margin: auto;
+      }
+      #gate h1 {
+        font-size: 27px;
+        letter-spacing: -0.6px;
+        margin: 4px 0 16px;
+      }
+      #gate .sites p {
+        font-weight: 400;
+        font-size: 14px;
+        margin: 0 0 12px;
+      }
+      #gate .sites p:last-child {
+        margin: 0;
+      }
+      #gate p {
+        margin: 16px 0;
+      }
+      #gate strong {
+        color: #007669;
+      }
+      #gate .sites {
+        background: #eaf6f4;
+        border-radius: 14px;
+        line-height: 1.9;
+        padding: 14px 16px;
+        font-weight: 600;
+      }
+      #gate small {
+        color: #4f6571;
+      }
+    </style>
+    <link rel="stylesheet" href="assets/lab.css" />
+    <style>
+      .demo-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font:
+          600 13px/1.2 system-ui,
+          sans-serif;
+        letter-spacing: 0.015em;
+        margin-bottom: 16px;
+      }
+      .demo-bar b {
+        opacity: 0.4;
+        margin: 0 0.22em;
+      }
+      #language {
+        font:
+          500 14px system-ui,
+          sans-serif;
+        color: inherit;
+        cursor: pointer;
+        min-height: 36px;
+        padding: 5px 10px;
+        border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+        background: transparent;
+        border-radius: 20px;
+        max-width: 48%;
+      }
+      html {
+        overflow-wrap: anywhere;
+      }
+      .demo-bar {
+        max-width: 630px;
+        margin: 12px auto 0;
+        padding: 0 18px;
+      }
+      #gate {
+        padding-top: 28px;
+      }
+      #lab {
+        padding-bottom: 110px;
+      }
+      .links a {
+        text-align: center;
+      }
+      .trackname {
+        flex-wrap: wrap;
+      }
+      #audioTime {
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="demo-bar">
+      <span>
+        FileBox
+        <b>/</b>
+        <span data-en="Web lab">实验室</span>
+      </span>
+      <select id="language" aria-label="Language / 语言">
+        <option value="auto" data-en="Automatic">自动</option>
+        <option value="zh">简体中文</option>
+        <option value="en">English</option>
+      </select>
+    </nav>
+
+    <section id="gate">
+      <h1 data-en="Web lab">网页实验室</h1>
+      <strong id="gateState"><span data-en="Reading local files…">正在读取配套文件…</span></strong>
+      <p
+        data-en="This page loads local assets, an external script and two JSON endpoints on launch. Allow folder access for media and exports."
+      >
+        打开页面时会同时加载本地资源、外部脚本和两个 JSON
+        接口。允许访问项目文件夹后可以使用音视频和导出功能。
+      </p>
+      <div class="sites">
+        <span data-en="Script · cdn.jsdelivr.net">外部 JS · cdn.jsdelivr.net</span>
+        <p id="boot-js"><span data-en="Loading…">正在加载…</span></p>
+        <span data-en="Package · cdn.jsdelivr.net">包信息 · cdn.jsdelivr.net</span>
+        <p id="boot-json"><span data-en="Requesting…">正在请求…</span></p>
+        <span data-en="Repository · api.github.com">仓库数据 · api.github.com</span>
+        <p id="boot-api"><span data-en="Requesting…">正在请求…</span></p>
+      </div>
+      <p>
+        <small
+          data-en="Review blocked access in the banner or under More → Web permissions. Granting access reloads this page."
+        >
+          在顶部提示条或「更多 → 网页权限」中查看受限项目。更改权限后会自动重新加载。
+        </small>
+      </p>
+      <noscript>浏览器未启用 JavaScript。 / JavaScript is disabled.</noscript>
+    </section>
+    <main id="lab" hidden>
+      <header>
+        <img id="mark" src="./assets/peak.svg" width="36" height="36" alt="" />
+        <h1 data-en="Web lab">网页实验室</h1>
+        <button id="export" class="textbutton">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+          </svg>
+          <span data-en="Export JSON">导出报告</span>
+        </button>
+      </header>
+      <div class="links" style="margin: 0 0 16px">
+        <a href="tools.html" data-en="Tools &amp; storage">交互与存储测试</a>
+        <a href="upload.html" data-en="Upload checks">上传测试</a>
+      </div>
+      <section id="stage">
+        <video id="movie" src="media/valley.mp4" playsinline controls preload="metadata" hidden></video>
+        <div id="cover">
+          <img
+            id="lake"
+            src="./assets/lake.png"
+            width="1280"
+            height="720"
+            alt="红色缆车经过落日下的山湖"
+            data-en-alt="A red cable car above a lake at sunset"
+          />
+          <button id="watch">
+            <span>
+              <svg viewBox="0 0 20 20"><path d="M5 3v14l12-7z" /></svg>
+              <span data-en="Play clip">播放短片</span>
+            </span>
+            <b>0:12</b>
+          </button>
+        </div>
+      </section>
+      <div class="caption">
+        <span id="movieInfo"><span data-en="Checking image and video…">正在检查图片和视频…</span></span>
+        <button id="poster" hidden><span data-en="Show image">返回图片</span></button>
+      </div>
+      <div class="sound">
+        <audio id="audio" preload="metadata" src="media/stereo.mp3"></audio>
+        <button id="listen" aria-label="播放或暂停音频 / Play or pause">
+          <svg id="playicon" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>
+          <svg id="pauseicon" hidden viewBox="0 0 24 24"><path d="M5 5h5v14H5zM14 5h5v14h-5z" /></svg>
+        </button>
+        <div class="track">
+          <div class="trackname">
+            <b id="trackTitle"><span data-en="Stereo test">左右声道测试</span></b>
+            <span id="channel">MP3</span>
+            <time id="audioTime">0:00 / 0:08</time>
+          </div>
+          <div id="wave">
+            <div id="bars"></div>
+            <input
+              type="range"
+              min="0"
+              max="8"
+              step="0.01"
+              value="0"
+              id="seek"
+              aria-label="音频进度 / Seek"
+            />
+          </div>
+        </div>
+      </div>
+      <p class="hint" id="soundInfo">
+        <span data-en="Left and right alternate for four seconds, then play together.">
+          前 4 秒左右交替，后 4 秒双声道同时响。
+        </span>
+      </p>
+      <details id="checks">
+        <summary>
+          <span data-en="Local assets">本地资源</span>
+          <span id="counter"><span data-en="Checking">检查中</span></span>
+          <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" /></svg>
+        </summary>
+        <ul id="items"></ul>
+      </details>
+      <section class="group" id="online">
+        <div class="title">
+          <h2 data-en="Web requests">联网测试</h2>
+          <button class="textbutton" id="run"><span data-en="Retry all">全部重试</span></button>
+        </div>
+        <p
+          class="hint"
+          data-en="Requests start in parallel on launch. Retry one at a time or review sites in web permissions."
+        >
+          打开页面时自动并行请求。可单独重试，或在「网页权限」查看站点。
+        </p>
+        <div class="host">https://cdn.jsdelivr.net</div>
+        <div class="case">
+          <div>
+            <b data-en="External JS">外部 JS</b>
+            <p id="jsOut">
+              <span data-en="Load Day.js and start the clock">引入 Day.js，运行本地时钟</span>
+            </p>
+          </div>
+          <button data-case="js"><span data-en="Load">加载</span></button>
+        </div>
+        <div class="case">
+          <div>
+            <b data-en="Cross-origin JSON">跨域 JSON</b>
+            <p id="jsonOut"><span data-en="Check package and version">读取并验证包名和版本</span></p>
+          </div>
+          <button data-case="json"><span data-en="Request">请求</span></button>
+        </div>
+        <div class="host">https://api.github.com</div>
+        <div class="case">
+          <div>
+            <b data-en="GitHub API">GitHub 接口</b>
+            <p id="apiOut">
+              <span data-en="Get the current Day.js star count">获取 Day.js 的实时星标数</span>
+            </p>
+          </div>
+          <button data-case="api"><span data-en="Request">请求</span></button>
+        </div>
+        <small
+          data-en="Only public resources load on startup. Day.js uses a fixed version and integrity check."
+        >
+          启动时仅加载公开资源。外部脚本固定版本并校验内容。
+        </small>
+      </section>
+      <section class="group" id="more">
+        <h2 data-en="Downloads &amp; navigation">下载与跳转</h2>
+        <p class="hint" data-en="Tap a file to save it. Export JSON creates a report of this session.">
+          点文件名选择保存位置。顶部「导出报告」会生成一份本次测试的 JSON 文件。
+        </p>
+        <div class="links">
+          <a download="lake.png" href="assets/lake.png" data-en="Image PNG">图片 PNG</a>
+          <a download="stereo.mp3" href="media/stereo.mp3" data-en="Audio MP3">音频 MP3</a>
+          <a download="valley.mp4" href="media/valley.mp4" data-en="Video MP4">视频 MP4</a>
+        </div>
+        <a class="next" href="./next.html">
+          <span data-en="Test back and forward navigation">打开第二页测试前进与后退</span>
+          <svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5" /></svg>
+        </a>
+      </section>
+    </main>
+    <script>
+      // Keep language selection available without loading a separate script.
+      const language = document.getElementById('language');
+      const languageKey = 'filebox.examples.language';
+      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
+      try {
+        const saved = localStorage.getItem(languageKey);
+        if (saved === 'en' || saved === 'zh') language.value = saved;
+      } catch {
+        /* Storage is optional. */
+      }
+      function applyLanguage() {
+        const locale =
+          language.value === 'auto'
+            ? window.FileBox?.env?.language || navigator.language
+            : language.value;
+        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+        for (const node of document.querySelectorAll('[data-en]')) {
+          node.dataset.zh ??= node.textContent;
+          node.textContent = t(node.dataset.zh, node.dataset.en);
+        }
+        for (const node of document.querySelectorAll('[data-en-alt]')) {
+          node.dataset.zhAlt ??= node.alt;
+          node.alt = t(node.dataset.zhAlt, node.dataset.enAlt);
+        }
+        window.dispatchEvent(new Event('demo:language'));
+      }
+      language.onchange = () => {
+        try {
+          localStorage.setItem(languageKey, language.value);
+        } catch {
+          /* Use the selection for this visit. */
+        }
+        applyLanguage();
+      };
+      window.addEventListener('filebox:envchange', applyLanguage);
+      applyLanguage();
+    </script>
+    <script>
+      window.labNetwork = (() => {
+        // Keep result labels live without issuing the request again on a language change.
+        function failure(zh, en) {
+          return {
+            get message() {
+              return t(zh, en);
+            },
+          };
+        }
+        const packageURL = 'https://cdn.jsdelivr.net/npm/dayjs@1.11.13/';
+        const apiURL = 'https://api.github.com/repos/iamkun/dayjs';
+        const cdn = new URL(packageURL).origin;
+        const ms = (start) => Math.round(performance.now() - start) + ' ms';
+
+        const blocked = new Set();
+        // Only a policy event distinguishes a blocked origin from an offline connection.
+        document.addEventListener('securitypolicyviolation', (event) => {
+          try {
+            blocked.add(new URL(event.blockedURI).origin);
+          } catch {
+            /* Inline policies have no origin. */
+          }
+        });
+
+        async function request(url) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 12000);
+          try {
+            const r = await fetch(url, {
+              credentials: 'omit',
+              cache: 'no-store',
+              redirect: 'error',
+              referrerPolicy: 'no-referrer',
+              signal: controller.signal,
+            });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            const data = await r.json();
+            return { data, status: r.status };
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+
+        function loadDayjs() {
+          return new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.crossOrigin = 'anonymous';
+            s.referrerPolicy = 'no-referrer';
+            s.integrity = 'sha384-DpVxUeeBWjUvUV1czyIHJAjh+jYUZFu2lLakbdua5vbwOrBGi1UgaKCHjTC+x3Ky';
+            s.src = packageURL + 'dayjs.min.js';
+            const timer = setTimeout(() => {
+              s.remove();
+              reject(failure('请求超时', 'Request timed out'));
+            }, 12000);
+            s.onload = () => {
+              clearTimeout(timer);
+              s.remove();
+              if (
+                typeof window.dayjs !== 'function' ||
+                window.dayjs('2024-02-29').format('YYYYMMDD') !== '20240229'
+              ) {
+                reject(
+                  failure('脚本已加载，但日期格式化失败', 'Script loaded but date formatting failed'),
+                );
+                return;
+              }
+              resolve();
+            };
+            s.onerror = () => {
+              clearTimeout(timer);
+              s.remove();
+              reject(
+                failure(
+                  '加载失败，请检查授权、网络或脚本校验',
+                  'Check permissions, network and script integrity',
+                ),
+              );
+            };
+            document.head.append(s);
+          });
+        }
+
+        async function run(key) {
+          const host = key === 'api' ? new URL(apiURL).origin : cdn;
+          const start = performance.now();
+          try {
+            let message;
+            if (key === 'js') {
+              await loadDayjs();
+              message = () => t('脚本已执行', 'Script executed');
+            } else if (key === 'json') {
+              const { data, status } = await request(packageURL + 'package.json');
+              if (data.name !== 'dayjs' || data.version !== '1.11.13')
+                throw failure('包名或版本不匹配', 'Package name or version mismatch');
+              message = () => status + ' · ' + data.name + ' ' + data.version;
+            } else {
+              const { data, status } = await request(apiURL);
+              if (data.full_name !== 'iamkun/dayjs' || !Number.isInteger(data.stargazers_count))
+                throw failure('接口数据格式异常', 'Unexpected API response');
+              message = () =>
+                status + ' · ' + data.stargazers_count.toLocaleString() + t(' 颗星', ' stars');
+            }
+            return {
+              state: 'pass',
+              get message() {
+                return message();
+              },
+              host,
+              elapsed: ms(start),
+            };
+          } catch (error) {
+            await new Promise((done) => setTimeout(done, 120));
+            const message = () =>
+              blocked.has(host)
+                ? t('站点访问受限', 'Access restricted')
+                : error.name === 'AbortError'
+                  ? t('请求超时，请检查网络', 'Request timed out. Check your connection.')
+                  : error instanceof TypeError
+                    ? t(
+                        '未连接，请检查联网权限、网络或跨域限制',
+                        'Check permissions, connectivity and CORS.',
+                      )
+                    : error.message;
+            return {
+              state: 'fail',
+              get message() {
+                return message();
+              },
+              host,
+              elapsed: ms(start),
+            };
+          }
+        }
+        // Start before loading local modules. Reuse these promises to avoid duplicate requests.
+        const first = { js: run('js'), json: run('json'), api: run('api') };
+        return { run, first };
+      })();
+    </script>
+    <script>
+      for (const [key, job] of Object.entries(window.labNetwork.first)) {
+        job.then((result) => {
+          const draw = () => {
+            document.getElementById('boot-' + key).textContent =
+              result.message + ' · ' + result.elapsed;
+          };
+          draw();
+          window.addEventListener('demo:language', draw);
+        });
+      }
+      window.gateError = function () {
+        document.getElementById('gateState').textContent =
+          location.protocol === 'file:'
+            ? t(
+                '请在罐头内打开项目，或通过本地 HTTP 静态服务访问。',
+                'Open in FileBox or serve the folder over HTTP.',
+              )
+            : t(
+                '还没读到项目资源，请检查文件夹授权。',
+                'Local files unavailable. Check folder access.',
+              );
+      };
+      window.setTimeout(window.gateError, 3200);
+      window.addEventListener('demo:language', () => {
+        if (!document.getElementById('gateState').childElementCount) gateError();
+      });
+    </script>
+    <script src="./scripts/check.js" onerror="gateError()"></script>
+    <script type="module" src="./scripts/main.js" onerror="gateError()"></script>
+  </body>
+</html>

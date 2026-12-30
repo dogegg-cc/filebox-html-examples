@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <title data-en="Stream a file">流式读取</title>
+    <script type="application/json" id="filebox-permissions">
+      { "network": true }
+    </script>
+    <style>
+      :root {
+        --paper: #f3f6f5;
+        --card: #fff;
+        --ink: #112f32;
+        --muted: #51696b;
+        --sea: #006e62;
+        --tint: #e2f2ed;
+        --line: #dce6e3;
+        --error: #ac341e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #10191b;
+          --card: #19272a;
+          --ink: #ecf6f4;
+          --muted: #adbfbe;
+          --sea: #7de0c6;
+          --tint: #1e403b;
+          --line: #334547;
+          --error: #ffa592;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        max-width: 690px;
+        background: var(--paper);
+        color: var(--ink);
+        padding: 18px 16px max(110px, env(safe-area-inset-bottom));
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      .demo-bar {
+        color: var(--sea);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 30px;
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+        margin-top: 24px;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.2px;
+      }
+      p {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 7px;
+      }
+      section {
+        padding: 18px;
+        background: var(--card);
+        border-radius: 18px;
+        margin-top: 16px;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea,
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+        accent-color: var(--sea);
+        max-width: 100%;
+      }
+      input,
+      textarea,
+      section select {
+        border: 1px solid var(--line);
+        color: var(--ink);
+        border-radius: 10px;
+        background: var(--paper);
+        padding: 10px;
+        width: 100%;
+        margin: 6px 0 10px;
+        min-height: 44px;
+        font-size: 16px;
+        font-weight: 400;
+      }
+      textarea {
+        display: block;
+        resize: vertical;
+      }
+      button,
+      a {
+        border: 0;
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--sea);
+        background: var(--tint);
+        border-radius: 12px;
+        min-height: 44px;
+        padding: 10px 14px;
+      }
+      button:active,
+      a:active {
+        opacity: 0.7;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.5;
+      }
+      .primary {
+        background: var(--sea);
+        color: var(--card);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .actions > * {
+        flex: auto;
+        text-align: center;
+      }
+      output {
+        display: block;
+        font-weight: 550;
+        color: var(--sea);
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      output:empty,
+      [hidden] {
+        display: none !important;
+      }
+      output.error {
+        color: var(--error);
+      }
+      pre {
+        white-space: pre-wrap;
+        font:
+          13px/1.6 ui-monospace,
+          monospace;
+        margin: 10px 0 0;
+      }
+      .demo-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font:
+          600 13px/1.2 system-ui,
+          sans-serif;
+        letter-spacing: 0.015em;
+        margin-bottom: 16px;
+      }
+      .demo-bar b {
+        opacity: 0.4;
+        margin: 0 0.22em;
+      }
+      #language {
+        font:
+          500 14px system-ui,
+          sans-serif;
+        color: inherit;
+        cursor: pointer;
+        min-height: 36px;
+        padding: 5px 10px;
+        border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+        background: transparent;
+        border-radius: 20px;
+        max-width: 48%;
+      }
+      html {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="demo-bar">
+      <span>
+        FileBox
+        <b>/</b>
+        <span data-en="Stream">流式读取</span>
+      </span>
+      <select id="language" aria-label="Language / 语言">
+        <option value="auto" data-en="Automatic">自动</option>
+        <option value="zh">简体中文</option>
+        <option value="en">English</option>
+      </select>
+    </nav>
+    <h1 data-en="Stream a file">流式读取</h1>
+    <p
+      data-en="Create a temporary URL for a direct MP4 link. FileBox reads the remote content when you play or save it."
+    >
+      为 MP4 直链生成临时地址。点击播放或保存时，罐头才会读取远程内容。
+    </p>
+    <section>
+      <label for="url" data-en="Public HTTPS URL">公开 HTTPS 地址</label>
+      <input
+        type="url"
+        id="url"
+        autocomplete="off"
+        spellcheck="false"
+        value="https://videos.pexels.com/video-files/1409899/1409899-hd_1280_720_25fps.mp4"
+      />
+      <p
+        data-en="Use a direct link with a known content length and no redirects. The sample clip is from Pexels."
+      >
+        使用具有明确长度且不重定向的直链。默认素材来自 Pexels。
+      </p>
+      <div class="actions">
+        <button id="prepare" class="primary">
+          <span data-en="Create stream URL">生成临时地址</span>
+        </button>
+      </div>
+      <output id="status"></output>
+    </section>
+    <section id="player" hidden>
+      <h2 data-en="Play and save">播放与保存</h2>
+      <video
+        style="
+          display: block;
+          width: 100%;
+          aspect-ratio: 16/9;
+          margin-top: 14px;
+          border-radius: 12px;
+          background: black;
+        "
+        playsinline
+        controls
+        preload="none"
+        id="video"
+      ></video>
+      <div class="actions">
+        <a id="save" download="sample.mp4"><span data-en="Save MP4">保存 MP4</span></a>
+        <button id="release"><span data-en="Stop playback">停止播放</span></button>
+      </div>
+      <p data-en="Reloading or closing this preview invalidates the URL.">
+        刷新页面或关闭预览后临时地址失效。
+      </p>
+    </section>
+    <script>
+      // Keep language selection available without loading a separate script.
+      const language = document.getElementById('language');
+      const languageKey = 'filebox.examples.language';
+      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
+      try {
+        const saved = localStorage.getItem(languageKey);
+        if (saved === 'en' || saved === 'zh') language.value = saved;
+      } catch {
+        /* Storage is optional. */
+      }
+      function applyLanguage() {
+        const locale =
+          language.value === 'auto'
+            ? window.FileBox?.env?.language || navigator.language
+            : language.value;
+        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+        for (const node of document.querySelectorAll('[data-en]')) {
+          node.dataset.zh ??= node.textContent;
+          node.textContent = t(node.dataset.zh, node.dataset.en);
+        }
+        window.dispatchEvent(new Event('demo:language'));
+      }
+      language.onchange = () => {
+        try {
+          localStorage.setItem(languageKey, language.value);
+        } catch {
+          /* Use the selection for this visit. */
+        }
+        applyLanguage();
+      };
+      window.addEventListener('filebox:envchange', applyLanguage);
+      applyLanguage();
+    </script>
+    <script>
+      const byId = (id) => document.getElementById(id);
+      function statusText(zh, en, error = false) {
+        const out = byId('status');
+        out.classList.toggle('error', error);
+        out.dataset.zh = zh;
+        out.dataset.en = en;
+        out.textContent = t(zh, en);
+      }
+
+      const video = byId('video'),
+        link = byId('save'),
+        url = byId('url');
+      function resetPlayer() {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        link.removeAttribute('href');
+        byId('player').hidden = true;
+        statusText('', '');
+      }
+      url.oninput = byId('release').onclick = resetPlayer;
+      byId('prepare').onclick = async () => {
+        resetPlayer();
+        if (!window.FileBox?.request?.supportsStream)
+          return statusText(
+            '请在支持流式读取的罐头中打开。',
+            'Open in FileBox with streaming support.',
+            true,
+          );
+        if (!url.checkValidity() || !/^https:\/\//i.test(url.value))
+          return statusText('请输入 HTTPS 地址。', 'Enter an HTTPS URL.', true);
+        byId('prepare').disabled = url.disabled = true;
+        try {
+          // Stream mode returns a document-scoped URL, not a buffered response body.
+          const result = await FileBox.request({ url: url.value, responseType: 'stream' });
+          video.src = link.href = result.url;
+          byId('player').hidden = false;
+          statusText('地址已生成，请点击播放或保存。', 'URL ready. Play or save the clip.');
+        } catch (error) {
+          const code = error.code || error.name;
+          statusText('无法生成地址 · ' + code, 'Cannot create URL · ' + code, true);
+        } finally {
+          byId('prepare').disabled = url.disabled = false;
+        }
+      };
+      video.onerror = () => {
+        if (video.hasAttribute('src'))
+          statusText(
+            '播放失败，请检查直链或重新生成地址。',
+            'Playback failed. Check the source or create a new URL.',
+            true,
+          );
+      };
+    </script>
+  </body>
+</html>

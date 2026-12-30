@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title data-en="Lake notes · Interactions">山湖手记 · 网页交互测试</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f5ee;
+        --fg: #183d3c;
+        --muted: #55726e;
+        --line: #ccd7cf;
+        --plate: #e2ece5;
+        --accent: #0a7068;
+        --paper: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #102525;
+          --fg: #ecf5ed;
+          --muted: #aac2bd;
+          --line: #335350;
+          --plate: #1e413e;
+          --accent: #73d7c6;
+          --paper: #192f2d;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        padding: 24px 19px 135px;
+        background: var(--bg);
+        color: var(--fg);
+        max-width: 680px;
+        font:
+          15px/1.56 system-ui,
+          sans-serif;
+      }
+      small {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 2px;
+      }
+      h1 {
+        font:
+          700 31px/1.3 ui-serif,
+          serif;
+        letter-spacing: 1px;
+        margin: 5px 0;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 0 0 6px;
+      }
+      h2 b {
+        font-size: 14px;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+        margin-right: 12px;
+      }
+      p {
+        margin: 6px 0 12px;
+        color: var(--muted);
+      }
+      section {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      img,
+      canvas {
+        border-radius: 17px;
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+      }
+      div {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      button,
+      .pick,
+      input {
+        border-radius: 12px;
+        min-height: 46px;
+        padding: 10px 6px;
+        background: var(--plate);
+        color: var(--accent);
+        border: 0;
+        font: 600 15px system-ui;
+        text-align: center;
+      }
+      input {
+        width: 100%;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        color: var(--fg);
+        font-size: 16px;
+        padding: 12px;
+        margin-bottom: 10px;
+        text-align: left;
+      }
+      button:active,
+      .pick:active {
+        opacity: 0.6;
+      }
+      button.main {
+        background: var(--accent);
+        color: var(--bg);
+      }
+      output {
+        display: block;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        margin-top: 8px;
+        color: var(--muted);
+      }
+      output:empty {
+        display: none;
+      }
+      output[data-error] {
+        color: light-dark(#b23d24, #ffb09e);
+      }
+      .pick {
+        display: block;
+        margin-top: 10px;
+      }
+      figure {
+        margin: 16px 0 0;
+      }
+      figcaption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+    </style>
+    <style>
+      .demo-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font:
+          600 13px/1.2 system-ui,
+          sans-serif;
+        letter-spacing: 0.015em;
+        margin-bottom: 16px;
+      }
+      .demo-bar b {
+        opacity: 0.4;
+        margin: 0 0.22em;
+      }
+      #language {
+        font:
+          500 14px system-ui,
+          sans-serif;
+        color: inherit;
+        cursor: pointer;
+        min-height: 36px;
+        padding: 5px 10px;
+        border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+        background: transparent;
+        border-radius: 20px;
+        max-width: 48%;
+      }
+      html {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="demo-bar">
+      <span>
+        FileBox
+        <b>/</b>
+        <span data-en="Offline">离线工具</span>
+      </span>
+      <select id="language" aria-label="Language / 语言">
+        <option value="auto" data-en="Automatic">自动</option>
+        <option value="zh">简体中文</option>
+        <option value="en">English</option>
+      </select>
+    </nav>
+
+    <h1 data-en="Lake notes">山湖手记</h1>
+    <p data-en="Search for “Lake” under More, then try Previous and Next.">
+      从右上角「更多」查找“山湖”，试试上一处和下一处。
+    </p>
+    <figure>
+      <a id="picture" download="lake-postcard.png">
+        <img id="cover" width="900" height="374" alt="日落与湖畔" data-en-alt="Lakeside sunset" />
+      </a>
+      <figcaption>
+        <span data-en="Hold the picture to save, copy or download">长按上图可保存、复制或下载</span>
+        <a href="https://filebox.dogegg.cc/" data-en="Website ↗">官网链接 ↗</a>
+      </figcaption>
+    </figure>
+    <section>
+      <h2>
+        <b>01</b>
+        <span data-en="Clipboard">剪贴板</span>
+      </h2>
+      <p
+        data-en="Copy replaces the clipboard. Reading shows only the character count. Try denying access first."
+      >
+        写入会替换剪贴板内容。读取只显示字符数，先试取消，再允许。
+      </p>
+      <div>
+        <button id="copy"><span data-en="Copy sample">复制示例文字</span></button>
+        <button id="paste" class="main"><span data-en="Read clipboard">申请读取</span></button>
+      </div>
+      <output id="clip"></output>
+    </section>
+    <section>
+      <h2>
+        <b>02</b>
+        <span data-en="System sharing">系统分享</span>
+      </h2>
+      <p data-en="Open the share sheet. Check the preview and try canceling.">
+        点按调起系统分享面板，检查预览后可以直接取消。
+      </p>
+      <div>
+        <button id="share"><span data-en="Text and link">文字与链接</span></button>
+        <button id="shareFile"><span data-en="Share TXT">分享 TXT 文件</span></button>
+      </div>
+      <output id="shared"></output>
+    </section>
+    <section>
+      <h2>
+        <b>03</b>
+        <span data-en="Canvas &amp; downloads">画布与下载</span>
+      </h2>
+      <p data-en="Hold the canvas or tap to export. If no folder is set, choose where to save.">
+        长按下方画布，或点按按钮导出。未设下载目录时会提示选择位置。
+      </p>
+      <canvas id="art" width="900" height="374"></canvas>
+      <p>
+        <a href="./assets/lake.png" download="original-lake.png" data-en="Original image">本地原图</a>
+        　
+        <a href="./data/upload-sample.txt" download data-en="Local text">本地文本</a>
+      </p>
+      <div>
+        <button id="png"><span data-en="Canvas image">Canvas 图片</span></button>
+        <button id="data"><span data-en="Data URL text">Data URL 文本</span></button>
+        <button id="blob"><span data-en="Blob report">Blob 报告</span></button>
+        <button id="batch"><span data-en="Export 3 copies">连续导出三份</span></button>
+      </div>
+      <output id="saved"></output>
+    </section>
+    <section>
+      <h2>
+        <b>04</b>
+        <span data-en="Web storage">网页存储</span>
+      </h2>
+      <p
+        data-en="Save a note and reopen this entry to check persistence. Test limit tries writing 6 MiB of sample data."
+      >
+        保存后关闭并重开同一个入口，检查内容是否保留。超限测试会尝试写入 6 MiB 测试数据。
+      </p>
+      <input id="note" maxlength="150" value="" placeholder="写下测试文字" />
+      <div>
+        <button id="write"><span data-en="Save note">保存手记</span></button>
+        <button id="read"><span data-en="Read again">重新读取</span></button>
+        <button id="quota"><span data-en="Test limit">测试超限</span></button>
+        <button id="clear"><span data-en="Clear note">清除手记</span></button>
+      </div>
+      <output id="cache"></output>
+    </section>
+    <section>
+      <h2>
+        <b>05</b>
+        <span data-en="Web console">网页控制台</span>
+      </h2>
+      <p
+        data-en="Open the console under More. Errors are intentional. The 404 test uses the local server."
+      >
+        从「更多」打开控制台。以下错误是故意触发的，404 请求只访问本地服务。
+      </p>
+      <div>
+        <button id="log"><span data-en="Three log levels">三种日志</span></button>
+        <button id="errors"><span data-en="Two errors">两种脚本异常</span></button>
+        <button id="http"><span data-en="Simulate 404">模拟 404</span></button>
+        <button id="limit"><span data-en="Log 220 entries">写入 220 条</span></button>
+      </div>
+      <output id="logs"></output>
+    </section>
+    <section>
+      <h2>
+        <b>06</b>
+        <span data-en="Dialogs &amp; file picker">对话框与选文件</span>
+      </h2>
+      <p data-en="Only filenames appear here. No content is read or uploaded.">
+        只在本页显示所选文件名，不读取内容、不上传。
+      </p>
+      <div>
+        <button id="confirm"><span data-en="Confirm">确认对话框</span></button>
+        <button id="prompt"><span data-en="Text prompt">文字输入</span></button>
+      </div>
+      <label class="pick">
+        <span data-en="Select multiple files">选择多个文件</span>
+        <input type="file" multiple id="files" hidden />
+      </label>
+      <output id="selected"></output>
+    </section>
+    <p>
+      <span data-en="End of Lake notes.">山湖手记到此结束。</span>
+      <a href="./index.html" data-en="Network &amp; media">联网与媒体测试</a>
+      　
+      <a href="./upload.html" data-en="Upload checks">上传识别测试</a>
+    </p>
+    <script>
+      // Keep language selection available without loading a separate script.
+      const language = document.getElementById('language');
+      const languageKey = 'filebox.examples.language';
+      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
+      try {
+        const saved = localStorage.getItem(languageKey);
+        if (saved === 'en' || saved === 'zh') language.value = saved;
+      } catch {
+        /* Storage is optional. */
+      }
+      function applyLanguage() {
+        const locale =
+          language.value === 'auto'
+            ? window.FileBox?.env?.language || navigator.language
+            : language.value;
+        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+        for (const node of document.querySelectorAll('[data-en]')) {
+          node.dataset.zh ??= node.textContent;
+          node.textContent = t(node.dataset.zh, node.dataset.en);
+        }
+        for (const node of document.querySelectorAll('[data-en-alt]')) {
+          node.dataset.zhAlt ??= node.alt;
+          node.alt = t(node.dataset.zhAlt, node.dataset.enAlt);
+        }
+        window.dispatchEvent(new Event('demo:language'));
+      }
+      language.onchange = () => {
+        try {
+          localStorage.setItem(languageKey, language.value);
+        } catch {
+          /* Use the selection for this visit. */
+        }
+        applyLanguage();
+      };
+      window.addEventListener('filebox:envchange', applyLanguage);
+      applyLanguage();
+    </script>
+    <script>
+      'use strict';
+      const $ = (id) => document.getElementById(id),
+        words = () => t('FileBox · 山湖手记', 'FileBox · Lake notes'),
+        key = 'fb.lab.tools.note';
+      const c = $('art'),
+        g = c.getContext('2d');
+      function landscape(night) {
+        const sky = g.createLinearGradient(0, 0, 0, 374);
+        sky.addColorStop(0, night ? '#193d62' : '#70b8b6');
+        sky.addColorStop(0.57, night ? '#d99493' : '#ffcf8d');
+        sky.addColorStop(1, night ? '#193b56' : '#358d86');
+        g.fillStyle = sky;
+        g.fillRect(0, 0, 900, 374);
+        g.fillStyle = '#ffefb0';
+        g.beginPath();
+        g.arc(625, 120, 59, 0, 7);
+        g.fill();
+        function ridge(points, color) {
+          g.fillStyle = color;
+          g.beginPath();
+          for (const [x, y] of points) g.lineTo(x, y);
+          g.closePath();
+          g.fill();
+        }
+        ridge(
+          [
+            [0, 215],
+            [0, 123],
+            [116, 62],
+            [302, 171],
+            [400, 102],
+            [538, 184],
+            [739, 100],
+            [900, 138],
+            [900, 215],
+          ],
+          night ? '#645577' : '#568b88',
+        );
+        ridge(
+          [
+            [0, 216],
+            [0, 103],
+            [64, 124],
+            [148, 115],
+            [330, 207],
+            [440, 191],
+            [518, 206],
+            [700, 168],
+            [900, 69],
+            [900, 216],
+          ],
+          night ? '#2c3d57' : '#20585b',
+        );
+        for (let i = 0; i < 24; i++) {
+          g.fillStyle = '#ffefa3aa';
+          g.fillRect(622 + Math.cos(i * 11) * 32 - i * 2, 221 + i * 6, 12 + i * 3, 2);
+        }
+        ridge(
+          [
+            [0, 268],
+            [95, 282],
+            [292, 333],
+            [456, 374],
+            [0, 374],
+          ],
+          '#133e42',
+        );
+        for (let j = 0; j < 7; j++) {
+          const x = j * 44,
+            y = 285 + j * 10,
+            h = 62 + Math.cos(j * 4) * 24;
+          for (let i = 0; i < 3; i++) {
+            const z = y - i * h * 0.45;
+            ridge(
+              [
+                [x - 31 + i * 4, z],
+                [x, z - h],
+                [x + 31 - i * 4, z],
+              ],
+              '#133e42',
+            );
+          }
+        }
+        ridge(
+          [
+            [900, 269],
+            [783, 310],
+            [668, 320],
+            [530, 374],
+            [900, 374],
+          ],
+          '#113637',
+        );
+        g.fillStyle = '#f4bf76';
+        g.fillRect(756, 270, 62, 41);
+        ridge(
+          [
+            [745, 272],
+            [786, 238],
+            [830, 272],
+          ],
+          '#833f37',
+        );
+        g.fillStyle = '#663e34';
+        g.fillRect(769, 281, 12, 14);
+        g.fillRect(793, 281, 14, 30);
+      }
+      landscape(false);
+      $('cover').src = $('picture').href = c.toDataURL();
+      landscape(true);
+      function show(id, text, error = false) {
+        const out = $(id);
+        out.textContent = text;
+        out.toggleAttribute('data-error', error);
+      }
+      function on(id, out, work) {
+        $(id).addEventListener('click', async () => {
+          try {
+            const result = await work();
+            if (result) show(out, result);
+          } catch (e) {
+            const denied = {
+              AbortError: t('已取消', 'Canceled'),
+              NotAllowedError: t('未允许此次操作', 'Permission denied'),
+              QuotaExceededError: t(
+                '已触发存储上限，原手记仍可读取',
+                'Storage limit reached. Your note is still available.',
+              ),
+            };
+            show(out, (denied[e.name] || t('操作未完成', 'Action failed')) + ' · ' + e.name, true);
+          }
+        });
+      }
+      on('copy', 'clip', async () => {
+        await navigator.clipboard.writeText(words());
+        return t('已复制「', 'Copied “') + words() + t('」', '”');
+      });
+      on('paste', 'clip', async () => {
+        const value = await navigator.clipboard.readText();
+        return t('已读取 ', 'Read ') + Array.from(value).length + t(' 个字符', ' characters');
+      });
+      function share(payload) {
+        if (!navigator.share || navigator.canShare?.(payload) === false)
+          return t('系统不支持这类分享', 'Sharing this content is unavailable');
+        return navigator.share(payload).then(() => t('分享面板已完成', 'Share sheet completed'));
+      }
+      on('share', 'shared', () => share({ text: words(), url: 'https://filebox.dogegg.cc/' }));
+      on('shareFile', 'shared', () =>
+        share({ files: [new File([words()], 'lake-note.txt', { type: 'text/plain' })] }),
+      );
+      function save(name, url) {
+        const a = document.createElement('a');
+        a.download = name;
+        a.href = url;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        if (url.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(url), 120000);
+        return (
+          t('已请求保存 ', 'Requested ') +
+          name +
+          t('，请查看底部下载列表。', '. Check the downloads list.')
+        );
+      }
+      on('png', 'saved', () => save('sunset.png', c.toDataURL('image/png')));
+      on('data', 'saved', () =>
+        save('note.txt', 'data:text/plain;charset=utf-8,' + encodeURIComponent(words())),
+      );
+      function report() {
+        return save(
+          'lake.json',
+          URL.createObjectURL(
+            new Blob([JSON.stringify({ title: words(), time: Date.now() })], {
+              type: 'application/json',
+            }),
+          ),
+        );
+      }
+      on('blob', 'saved', report);
+      on('batch', 'saved', () => {
+        for (let i = 0; i < 3; i++) report();
+        return t(
+          '已发起 3 个同名下载，请查看下载列表。',
+          'Requested three downloads with the same name. Check downloads.',
+        );
+      });
+      function read() {
+        const v = localStorage.getItem(key);
+        if (v !== null) $('note').value = v;
+        return v === null
+          ? t('当前入口还没有手记。', 'No note saved for this entry.')
+          : t('已读到「', 'Read “') + v + t('」', '”');
+      }
+      on('write', 'cache', () => {
+        localStorage.setItem(key, $('note').value);
+        return t('已写入，请关闭并重开此入口。', 'Saved. Close and reopen this entry.');
+      });
+      on('read', 'cache', read);
+      on('clear', 'cache', () => {
+        localStorage.removeItem(key);
+        $('note').value = '';
+        return t('已移除此页的测试手记。', 'Note removed.');
+      });
+      on('quota', 'cache', async () => {
+        const testKey = key + '.test.' + Date.now();
+        localStorage.setItem(testKey, 'x'.repeat(6 * 1024 * 1024));
+        await new Promise((done) => setTimeout(done, 800));
+        localStorage.removeItem(testKey);
+        return t(
+          'WebKit 接受了临时写入，请在控制台核对持久化限额提示。已移除临时项。',
+          'WebKit accepted the temporary item. Check the console for storage warnings. The temporary item was removed.',
+        );
+      });
+      function updateNote() {
+        $('note').placeholder = t('写下测试文字', 'Enter a note');
+        $('note').defaultValue = t('山湖日落', 'Lake sunset');
+      }
+      updateNote();
+      window.addEventListener('demo:language', updateNote);
+      try {
+        if (localStorage.getItem(key) !== null) show('cache', read());
+      } catch (e) {
+        show('cache', e.name, true);
+      }
+      on('log', 'logs', () => {
+        console.log(t('交互测试 · 正常', 'Interaction test · Log'));
+        console.warn(t('测试警告', 'Test warning'));
+        console.error(t('测试错误', 'Test error'));
+        return t('已生成三种日志', 'Wrote three log levels');
+      });
+      on('errors', 'logs', () => {
+        setTimeout(() => {
+          throw new Error(t('演示异常', 'Example exception'));
+        }, 10);
+        Promise.reject(Error(t('演示 Promise 拒绝', 'Example rejected promise')));
+        return t('已生成两种异常', 'Triggered two errors');
+      });
+      on('http', 'logs', async () => {
+        const response = await fetch('/api/no-resource');
+        return t('本地 HTTP ', 'Local HTTP ') + response.status;
+      });
+      on('limit', 'logs', async () => {
+        for (let i = 0; i < 220; i++) {
+          if (i % 40 === 0) {
+            show('logs', t('正在输出第 ', 'Writing entry ') + (i + 1) + t(' 条', ''));
+            await new Promise((done) => setTimeout(done, 1100));
+          }
+          console.log(t('记录 #', 'Entry #') + (i + 1));
+        }
+        return t(
+          '已生成 220 条，控制台最多保留 200 条',
+          'Wrote 220 entries. The console keeps up to 200.',
+        );
+      });
+      on('confirm', 'selected', () =>
+        confirm(t('继续体验？', 'Continue?')) ? t('已确认', 'Confirmed') : t('已取消', 'Canceled'),
+      );
+      on(
+        'prompt',
+        'selected',
+        () =>
+          prompt(t('输入一段测试文字', 'Enter test text'), t('山湖', 'Lake')) ??
+          t('已取消', 'Canceled'),
+      );
+      $('files').onchange = (e) =>
+        show(
+          'selected',
+          Array.from(e.target.files, (f) => f.name).join(t('、', ', ')) ||
+            t('未选择文件', 'No files selected'),
+        );
+      console.info(t('离线体验页已就绪', 'Offline demo ready'));
+    </script>
+  </body>
+</html>
