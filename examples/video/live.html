@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -7,7 +7,7 @@
     <script type="application/json" id="filebox-permissions">
       { "network": true }
     </script>
-    <title data-en="Live streaming test">网络视频直播测试</title>
+    <title data-i18n>Live streaming test</title>
     <style>
       * {
         box-sizing: border-box;
@@ -224,17 +224,17 @@
       <span>
         FileBox
         <b>/</b>
-        <span data-en="Live">直播</span>
+        <span data-i18n>Live</span>
       </span>
-      <select id="language" aria-label="Language / 语言">
-        <option value="auto" data-en="Automatic">自动</option>
-        <option value="zh">简体中文</option>
+      <select id="language" aria-label="Language" data-i18n-label>
+        <option value="auto" data-i18n>Automatic</option>
         <option value="en">English</option>
+        <option value="zh" data-i18n>Simplified Chinese</option>
       </select>
     </nav>
 
     <header>
-      <h1 data-en="Live streams">直播测试</h1>
+      <h1 data-i18n>Live streams</h1>
       <small id="env"></small>
     </header>
     <main>
@@ -243,18 +243,16 @@
           <span class="tag">HLS · LIVE</span>
           <span id="clock"></span>
         </div>
-        <h2 data-en="Live test channel">实时测试信号</h2>
-        <p data-en="Unified Streaming · The two 720p variants share a single resolution in the player.">
-          Unified Streaming · 两条视频流均为 720P，播放器自动合并为一个分辨率。
-        </p>
-        <button id="test"><span data-en="▶ Watch live">▶ 观看直播</span></button>
+        <h2 data-i18n>Live test channel</h2>
+        <p data-i18n>Unified Streaming · The two 720p variants share a single resolution in the player.</p>
+        <button id="test"><span data-i18n>▶ Watch live</span></button>
         <div class="row">
-          <button id="manual"><span data-en="Manual quality">手动直播</span></button>
-          <button id="mixed"><span data-en="Live + VOD">直播与点播</span></button>
+          <button id="manual"><span data-i18n>Manual quality</span></button>
+          <button id="mixed"><span data-i18n>Live + VOD</span></button>
         </div>
       </section>
       <section>
-        <h2 data-en="Custom stream">自定义直播源</h2>
+        <h2 data-i18n>Custom stream</h2>
         <input
           id="url"
           type="url"
@@ -263,105 +261,118 @@
           spellcheck="false"
           placeholder="https://example.com/live.m3u8"
         />
-        <p
-          data-en="Use an HTTPS live URL. A rolling playlist needs #EXT-X-TARGETDURATION and must not declare VOD. The menu requires at least two distinct RESOLUTION values in the master playlist."
-        >
-          输入 HTTPS 直播地址。滚动清单须含 #EXT-X-TARGETDURATION，不能标为 VOD。主清单中至少有两个不同的 RESOLUTION 值才会出现画质菜单。
-        </p>
+        <p data-i18n>Use an HTTPS live URL. A rolling playlist needs #EXT-X-TARGETDURATION and must not declare VOD. The menu requires at least two distinct RESOLUTION values in the master playlist.</p>
         <footer>
           <label>
             <input type="checkbox" checked id="auto" />
-            <span data-en="Autoplay">自动播放</span>
+            <span data-i18n>Autoplay</span>
           </label>
-          <button id="custom"><span data-en="Play URL">播放此源</span></button>
+          <button id="custom"><span data-i18n>Play URL</span></button>
         </footer>
       </section>
       <section class="bottom">
-        <h2 data-en="Compare resolutions">多分辨率对照</h2>
-        <p
-          data-en="Compare automatic detection and manual configuration with the same Apple HLS clip. Tap the quality button in the player to switch."
-        >
-          同一段 Apple HLS
-          测试片，分别用主清单自动解析和网页手动配置。打开后点播放器底部的画质按钮切换。
-        </p>
+        <h2 data-i18n>Compare resolutions</h2>
+        <p data-i18n>Compare automatic detection and manual configuration with the same Apple HLS clip. Tap the quality button in the player to switch.</p>
         <div class="row" style="margin-top: 14px">
-          <button id="hls"><span data-en="Automatic">自动解析</span></button>
-          <button id="fixed"><span data-en="Manual">手动配置</span></button>
+          <button id="hls"><span data-i18n>Auto-detect</span></button>
+          <button id="fixed"><span data-i18n>Manual</span></button>
         </div>
       </section>
       <section class="bottom">
-        <h2 data-en="Player result">播放结果</h2>
+        <h2 data-i18n>Player result</h2>
         <p id="result">
-          <span data-en="Close the player to see its response.">
-            关闭播放器后，这里会显示本次播放的返回值。
-          </span>
+          <span data-i18n>Close the player to see its response.</span>
         </p>
         <pre id="raw"></pre>
       </section>
     </main>
-    <p
-      data-en="Watch live groups variants with the same 1280 × 720 resolution. Manual quality uses sources to switch between Auto and 720p. Use the Apple clip to compare different resolutions."
-    >
-      「观看直播」中相同的 1280 × 720 分辨率会合并。「手动直播」通过 sources 提供自动和固定 720P。测试不同分辨率请使用 Apple 测试片。
-    </p>
-    <p
-      data-en="In Live + VOD, choose Tidal coast to check seeking and speed, or the third item to test multiple resolutions. After pausing a live stream, tap Live to catch up. Test streams include audio."
-    >
-      「直播与点播」可切换到第二项「潮汐海岸」检查进度条和倍速，第三项可测试多分辨率点播。直播暂停后，点带刷新箭头的「直播」按钮可追上最新画面。内置测试源含音频。
-    </p>
+    <p data-i18n>Watch live groups variants with the same 1280 × 720 resolution. Manual quality uses sources to switch between Auto and 720p. Use the Apple clip to compare different resolutions.</p>
+    <p data-i18n>In Live + VOD, choose Tidal coast to check seeking and speed, or the third item to test multiple resolutions. After pausing a live stream, tap Live to catch up. Test streams include audio.</p>
+    <!-- locale:start -->
+    <!-- Generated from locales/zh-Hans.json and scripts/i18n.js. -->
+    <script type="application/json" id="messages-zh-Hans">
+      {"Automatic":"\u81ea\u52a8","Language":"\u8bed\u8a00","Simplified Chinese":"\u7b80\u4f53\u4e2d\u6587","Live streaming test":"\u7f51\u7edc\u89c6\u9891\u76f4\u64ad\u6d4b\u8bd5","Live":"\u76f4\u64ad","Live streams":"\u76f4\u64ad\u6d4b\u8bd5","Live test channel":"\u5b9e\u65f6\u6d4b\u8bd5\u4fe1\u53f7","Unified Streaming \u00b7 The two 720p variants share a single resolution in the player.":"Unified Streaming \u00b7 \u4e24\u6761\u89c6\u9891\u6d41\u5747\u4e3a 720P\uff0c\u64ad\u653e\u5668\u81ea\u52a8\u5408\u5e76\u4e3a\u4e00\u4e2a\u5206\u8fa8\u7387\u3002","\u25b6 Watch live":"\u25b6 \u89c2\u770b\u76f4\u64ad","Manual quality":"\u624b\u52a8\u76f4\u64ad","Live + VOD":"\u76f4\u64ad\u4e0e\u70b9\u64ad","Custom stream":"\u81ea\u5b9a\u4e49\u76f4\u64ad\u6e90","Use an HTTPS live URL. A rolling playlist needs #EXT-X-TARGETDURATION and must not declare VOD. The menu requires at least two distinct RESOLUTION values in the master playlist.":"\u8f93\u5165 HTTPS \u76f4\u64ad\u5730\u5740\u3002\u6eda\u52a8\u6e05\u5355\u987b\u542b #EXT-X-TARGETDURATION\uff0c\u4e0d\u80fd\u6807\u4e3a VOD\u3002\u4e3b\u6e05\u5355\u4e2d\u81f3\u5c11\u6709\u4e24\u4e2a\u4e0d\u540c\u7684 RESOLUTION \u503c\u624d\u4f1a\u51fa\u73b0\u753b\u8d28\u83dc\u5355\u3002","Autoplay":"\u81ea\u52a8\u64ad\u653e","Play URL":"\u64ad\u653e\u6b64\u6e90","Compare resolutions":"\u591a\u5206\u8fa8\u7387\u5bf9\u7167","Compare automatic detection and manual configuration with the same Apple HLS clip. Tap the quality button in the player to switch.":"\u540c\u4e00\u6bb5 Apple HLS \u6d4b\u8bd5\u7247\uff0c\u5206\u522b\u7528\u4e3b\u6e05\u5355\u81ea\u52a8\u89e3\u6790\u548c\u7f51\u9875\u624b\u52a8\u914d\u7f6e\u3002\u6253\u5f00\u540e\u70b9\u64ad\u653e\u5668\u5e95\u90e8\u7684\u753b\u8d28\u6309\u94ae\u5207\u6362\u3002","Manual":"\u624b\u52a8\u914d\u7f6e","Player result":"\u64ad\u653e\u7ed3\u679c","Close the player to see its response.":"\u5173\u95ed\u64ad\u653e\u5668\u540e\uff0c\u8fd9\u91cc\u4f1a\u663e\u793a\u672c\u6b21\u64ad\u653e\u7684\u8fd4\u56de\u503c\u3002","Watch live groups variants with the same 1280 \u00d7 720 resolution. Manual quality uses sources to switch between Auto and 720p. Use the Apple clip to compare different resolutions.":"\u300c\u89c2\u770b\u76f4\u64ad\u300d\u4e2d\u76f8\u540c\u7684 1280 \u00d7 720 \u5206\u8fa8\u7387\u4f1a\u5408\u5e76\u3002\u300c\u624b\u52a8\u76f4\u64ad\u300d\u901a\u8fc7 sources \u63d0\u4f9b\u81ea\u52a8\u548c\u56fa\u5b9a 720P\u3002\u6d4b\u8bd5\u4e0d\u540c\u5206\u8fa8\u7387\u8bf7\u4f7f\u7528 Apple \u6d4b\u8bd5\u7247\u3002","In Live + VOD, choose Tidal coast to check seeking and speed, or the third item to test multiple resolutions. After pausing a live stream, tap Live to catch up. Test streams include audio.":"\u300c\u76f4\u64ad\u4e0e\u70b9\u64ad\u300d\u53ef\u5207\u6362\u5230\u7b2c\u4e8c\u9879\u300c\u6f6e\u6c50\u6d77\u5cb8\u300d\u68c0\u67e5\u8fdb\u5ea6\u6761\u548c\u500d\u901f\uff0c\u7b2c\u4e09\u9879\u53ef\u6d4b\u8bd5\u591a\u5206\u8fa8\u7387\u70b9\u64ad\u3002\u76f4\u64ad\u6682\u505c\u540e\uff0c\u70b9\u5e26\u5237\u65b0\u7bad\u5934\u7684\u300c\u76f4\u64ad\u300d\u6309\u94ae\u53ef\u8ffd\u4e0a\u6700\u65b0\u753b\u9762\u3002\u5185\u7f6e\u6d4b\u8bd5\u6e90\u542b\u97f3\u9891\u3002","Playback canceled.":"\u64ad\u653e\u5df2\u53d6\u6d88\u3002","Live test channel \u00b7 Manual":"\u5b9e\u65f6\u6d4b\u8bd5\u4fe1\u53f7 \u00b7 \u624b\u52a8","Auto":"\u81ea\u52a8","Multiple resolutions \u00b7 Auto":"\u591a\u5206\u8fa8\u7387 \u00b7 \u81ea\u52a8\u89e3\u6790","Multiple resolutions \u00b7 Manual":"\u591a\u5206\u8fa8\u7387 \u00b7 \u624b\u52a8\u914d\u7f6e","Tidal coast":"\u6f6e\u6c50\u6d77\u5cb8","Open in FileBox":"\u8bf7\u5728\u6587\u4ef6\u7f50\u5934\u4e2d\u6253\u5f00","Open this file in a version of FileBox with live playback.":"\u8bf7\u7528\u652f\u6301\u76f4\u64ad\u7684\u6587\u4ef6\u7f50\u5934\u6253\u5f00\u6b64\u6587\u4ef6\u3002","Playback failed. Check the URL and network.":"\u64ad\u653e\u5931\u8d25\uff0c\u8bf7\u68c0\u67e5\u76f4\u64ad\u5730\u5740\u4e0e\u7f51\u7edc\u3002","Live stream closed. Resume position is unavailable.":"\u76f4\u64ad\u5df2\u5173\u95ed\uff0c\u4e0d\u8bb0\u5f55\u7eed\u64ad\u8fdb\u5ea6\u3002","Video closed.":"\u70b9\u64ad\u5df2\u5173\u95ed\u3002","Allow internet access and tap Play again.":"\u8bf7\u5148\u5141\u8bb8\u8054\u7f51\uff0c\u518d\u6b21\u70b9\u51fb\u64ad\u653e\u3002","Check the URL and app version.":"\u8bf7\u68c0\u67e5\u5730\u5740\u683c\u5f0f\u548c App \u7248\u672c\u662f\u5426\u652f\u6301\u76f4\u64ad\u3002","Tap Play again.":"\u8bf7\u91cd\u65b0\u70b9\u51fb\u64ad\u653e\u3002","Close the current dialog and retry.":"\u5df2\u6709\u5f39\u7a97\uff0c\u8bf7\u7a0d\u540e\u518d\u8bd5\u3002","Enter an HTTPS live URL.":"\u8bf7\u8f93\u5165 HTTPS \u76f4\u64ad\u5730\u5740\u3002","Custom live stream":"\u81ea\u5b9a\u4e49\u76f4\u64ad","Auto-detect":"\u81ea\u52a8\u89e3\u6790"}
+    </script>
     <script>
-      // Keep language selection available without loading a separate script.
-      const language = document.getElementById('language');
-      const languageKey = 'filebox.examples.language';
-      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
-      try {
-        const saved = localStorage.getItem(languageKey);
-        if (saved === 'en' || saved === 'zh') language.value = saved;
-      } catch {
-        /* Storage is optional. */
-      }
-      function applyLanguage() {
-        const locale =
-          language.value === 'auto'
+      // Embedded by scripts/sync-locales.mjs so even standalone pages can switch languages offline.
+      const { t, setMessage } = (() => {
+        const language = document.getElementById('language');
+        const preference = 'filebox.examples.language';
+        const translations = JSON.parse(document.getElementById('messages-zh-Hans').textContent);
+        const labels = new Map();
+        const attributes = [];
+
+        function t(english, values) {
+          const text = document.documentElement.lang === 'zh-CN' && Object.hasOwn(translations, english)
+            ? translations[english] : english;
+          if (!values) return text;
+          return text.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
+        }
+
+        // Retain the message and its arguments, never repeat the action to translate its result.
+        function setMessage(node, english, values) {
+          labels.set(node, { english, values });
+          node.textContent = t(english, values);
+        }
+
+        for (const node of document.querySelectorAll('[data-i18n]')) {
+          labels.set(node, { english: node.textContent.trim().replace(/\s+/g, ' ') });
+        }
+        for (const [name, attr] of [['alt', 'alt'], ['label', 'aria-label']]) {
+          for (const node of document.querySelectorAll('[data-i18n-' + name + ']')) {
+            attributes.push({ node, attr, english: node.getAttribute(attr) });
+          }
+        }
+
+        function applyLanguage() {
+          const locale = language.value === 'auto'
             ? window.FileBox?.env?.language || navigator.language
             : language.value;
-        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
-        for (const node of document.querySelectorAll('[data-en]')) {
-          node.dataset.zh ??= node.textContent;
-          node.textContent = t(node.dataset.zh, node.dataset.en);
+          document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+          for (const [node, { english, values }] of labels) node.textContent = t(english, values);
+          for (const { node, attr, english } of attributes) node.setAttribute(attr, t(english));
+          window.dispatchEvent(new Event('demo:language'));
         }
-        window.dispatchEvent(new Event('demo:language'));
-      }
-      language.onchange = () => {
+
         try {
-          localStorage.setItem(languageKey, language.value);
+          const saved = localStorage.getItem(preference);
+          if (saved === 'en' || saved === 'zh') language.value = saved;
         } catch {
-          /* Use the selection for this visit. */
+          // Keep following the environment when storage is unavailable.
         }
+        language.onchange = () => {
+          try {
+            localStorage.setItem(preference, language.value);
+          } catch {
+            // Apply the selection for this visit.
+          }
+          applyLanguage();
+        };
+        window.addEventListener('filebox:envchange', applyLanguage);
         applyLanguage();
-      };
-      window.addEventListener('filebox:envchange', applyLanguage);
-      applyLanguage();
+        return { t, setMessage };
+      })();
     </script>
+    <!-- locale:end -->
     <script>
       const el = (id) => document.getElementById(id);
       const base = 'https://demo.unified-streaming.com/k8s/live/stable/live.isml/';
       const channel = {
         get title() {
-          return t('实时测试信号', 'Live test channel');
+          return t('Live test channel');
         },
         type: 'live',
         url: base + '.m3u8',
       };
       const manual = {
         get title() {
-          return t('实时测试信号 · 手动', 'Live test channel · Manual');
+          return t('Live test channel · Manual');
         },
         sources: [
           {
             id: 'auto',
             get label() {
-              return t('自动', 'Auto');
+              return t('Auto');
             },
             type: 'live',
             url: channel.url,
@@ -377,13 +388,13 @@
       const vodBase = 'https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/';
       const hls = {
         get title() {
-          return t('多分辨率 · 自动解析', 'Multiple resolutions · Auto');
+          return t('Multiple resolutions · Auto');
         },
         url: vodBase + 'bipbop_16x9_variant.m3u8',
       };
       const fixed = {
         get title() {
-          return t('多分辨率 · 手动配置', 'Multiple resolutions · Manual');
+          return t('Multiple resolutions · Manual');
         },
         sources: [
           { id: '1080', label: '1080P', url: vodBase + 'gear5/prog_index.m3u8' },
@@ -393,14 +404,14 @@
       };
       const clip = {
         get title() {
-          return t('潮汐海岸', 'Tidal coast');
+          return t('Tidal coast');
         },
         url: 'https://videos.pexels.com/video-files/1409899/1409899-hd_1280_720_25fps.mp4',
       };
       function showApp() {
         el('env').textContent = window.FileBox?.env?.appVersion
           ? 'FileBox ' + FileBox.env.appVersion
-          : t('请在文件罐头中打开', 'Open in FileBox');
+          : t('Open in FileBox');
       }
       showApp();
       window.addEventListener('demo:language', showApp);
@@ -411,50 +422,33 @@
       };
       tick();
       setInterval(tick, 1000);
-      function showStatus(zh, en) {
+      function showStatus(message) {
         const result = el('result');
-        result.dataset.zh = zh;
-        result.dataset.en = en;
-        result.textContent = t(zh, en);
+        setMessage(result, message);
       }
       async function watch(media) {
         el('raw').textContent = '';
 
         if (!window.FileBox?.video?.open) {
-          showStatus(
-            '请用支持直播的文件罐头打开此文件。',
-            'Open this file in a version of FileBox with live playback.',
-          );
+          showStatus('Open this file in a version of FileBox with live playback.');
           return;
         }
         try {
           const r = await FileBox.video.open({ ...media, autoplay: el('auto').checked });
           if (r.reason === 'failed')
-            showStatus(
-              '播放失败，请检查直播地址与网络。',
-              'Playback failed. Check the URL and network.',
-            );
+            showStatus('Playback failed. Check the URL and network.');
           else if (r.live)
-            showStatus(
-              '直播已关闭，不记录续播进度。',
-              'Live stream closed. Resume position is unavailable.',
-            );
-          else showStatus('点播已关闭。', 'Video closed.');
+            showStatus('Live stream closed. Resume position is unavailable.');
+          else showStatus('Video closed.');
           el('raw').textContent = JSON.stringify(r, null, 2);
         } catch (e) {
           const note = {
-            PERMISSION_REQUIRED: [
-              '请先允许联网，再次点击播放。',
-              'Allow internet access and tap Play again.',
-            ],
-            INVALID_REQUEST: [
-              '请检查地址格式和 App 版本是否支持直播。',
-              'Check the URL and app version.',
-            ],
-            USER_GESTURE_REQUIRED: ['请重新点击播放。', 'Tap Play again.'],
-            BUSY: ['已有弹窗，请稍后再试。', 'Close the current dialog and retry.'],
+            PERMISSION_REQUIRED: 'Allow internet access and tap Play again.',
+            INVALID_REQUEST: 'Check the URL and app version.',
+            USER_GESTURE_REQUIRED: 'Tap Play again.',
+            BUSY: 'Close the current dialog and retry.',
           };
-          showStatus(...(note[e.code] || [e.code || '播放已取消。', e.code || 'Playback canceled.']));
+          showStatus(note[e.code] || e.code || 'Playback canceled.');
         }
       }
       el('test').onclick = () => watch(channel);
@@ -465,13 +459,13 @@
       el('custom').onclick = () => {
         const url = el('url').value.trim();
         if (!/^https:\/\//i.test(url)) {
-          showStatus('请输入 HTTPS 直播地址。', 'Enter an HTTPS live URL.');
+          showStatus('Enter an HTTPS live URL.');
           el('raw').textContent = '';
           return;
         }
         watch({
           get title() {
-            return t('自定义直播', 'Custom live stream');
+            return t('Custom live stream');
           },
           url,
           type: 'live',

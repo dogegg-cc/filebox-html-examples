@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-en="Page two · FileBox web lab">第二页 · 罐头网页实验室</title>
+    <title data-i18n>Page two · FileBox web lab</title>
     <link rel="stylesheet" href="./assets/lab.css" />
     <style>
       body {
@@ -76,65 +76,87 @@
       <span>
         FileBox
         <b>/</b>
-        <span data-en="Navigation">页面跳转</span>
+        <span data-i18n>Navigation</span>
       </span>
-      <select id="language" aria-label="Language / 语言">
-        <option value="auto" data-en="Automatic">自动</option>
-        <option value="zh">简体中文</option>
+      <select id="language" aria-label="Language" data-i18n-label>
+        <option value="auto" data-i18n>Automatic</option>
         <option value="en">English</option>
+        <option value="zh" data-i18n>Simplified Chinese</option>
       </select>
     </nav>
     <article id="second-page">
-      <h1 data-en="Page two">已到达第二页</h1>
-      <img src="./assets/lake.png" alt="缆车与山湖" data-en-alt="Cable car above a lake" />
-      <p
-        data-en="Tap Back in the toolbar to return to the lab, then Forward to see this picture again."
-      >
-        点底栏的后退箭头回到实验室，再点前进箭头，应该会再次看到这幅画。
-      </p>
-      <p data-en="Try More → View source. Returning should reload the HTML page.">
-        也可以点右上角的「更多」→「查看源码」。返回后应重新加载入口页。
-      </p>
-      <a href="./index.html" id="back"><span data-en="Back to lab">返回实验室</span></a>
+      <h1 data-i18n>Page two</h1>
+      <img src="./assets/lake.png" alt="Cable car above a lake" data-i18n-alt />
+      <p data-i18n>Tap Back in the toolbar to return to the lab, then Forward to see this picture again.</p>
+      <p data-i18n>Try More → View source. Returning should reload the HTML page.</p>
+      <a href="./index.html" id="back"><span data-i18n>Back to lab</span></a>
     </article>
+    <!-- locale:start -->
+    <!-- Generated from locales/zh-Hans.json and scripts/i18n.js. -->
+    <script type="application/json" id="messages-zh-Hans">
+      {"Automatic":"\u81ea\u52a8","Language":"\u8bed\u8a00","Simplified Chinese":"\u7b80\u4f53\u4e2d\u6587","Cable car above a lake":"\u7f06\u8f66\u4e0e\u5c71\u6e56","Page two \u00b7 FileBox web lab":"\u7b2c\u4e8c\u9875 \u00b7 \u7f50\u5934\u7f51\u9875\u5b9e\u9a8c\u5ba4","Navigation":"\u9875\u9762\u8df3\u8f6c","Page two":"\u5df2\u5230\u8fbe\u7b2c\u4e8c\u9875","Tap Back in the toolbar to return to the lab, then Forward to see this picture again.":"\u70b9\u5e95\u680f\u7684\u540e\u9000\u7bad\u5934\u56de\u5230\u5b9e\u9a8c\u5ba4\uff0c\u518d\u70b9\u524d\u8fdb\u7bad\u5934\uff0c\u5e94\u8be5\u4f1a\u518d\u6b21\u770b\u5230\u8fd9\u5e45\u753b\u3002","Try More \u2192 View source. Returning should reload the HTML page.":"\u4e5f\u53ef\u4ee5\u70b9\u53f3\u4e0a\u89d2\u7684\u300c\u66f4\u591a\u300d\u2192\u300c\u67e5\u770b\u6e90\u7801\u300d\u3002\u8fd4\u56de\u540e\u5e94\u91cd\u65b0\u52a0\u8f7d\u5165\u53e3\u9875\u3002","Back to lab":"\u8fd4\u56de\u5b9e\u9a8c\u5ba4"}
+    </script>
     <script>
-      // Keep language selection available without loading a separate script.
-      const language = document.getElementById('language');
-      const languageKey = 'filebox.examples.language';
-      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
-      try {
-        const saved = localStorage.getItem(languageKey);
-        if (saved === 'en' || saved === 'zh') language.value = saved;
-      } catch {
-        /* Storage is optional. */
-      }
-      function applyLanguage() {
-        const locale =
-          language.value === 'auto'
+      // Embedded by scripts/sync-locales.mjs so even standalone pages can switch languages offline.
+      const { t, setMessage } = (() => {
+        const language = document.getElementById('language');
+        const preference = 'filebox.examples.language';
+        const translations = JSON.parse(document.getElementById('messages-zh-Hans').textContent);
+        const labels = new Map();
+        const attributes = [];
+
+        function t(english, values) {
+          const text = document.documentElement.lang === 'zh-CN' && Object.hasOwn(translations, english)
+            ? translations[english] : english;
+          if (!values) return text;
+          return text.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
+        }
+
+        // Retain the message and its arguments, never repeat the action to translate its result.
+        function setMessage(node, english, values) {
+          labels.set(node, { english, values });
+          node.textContent = t(english, values);
+        }
+
+        for (const node of document.querySelectorAll('[data-i18n]')) {
+          labels.set(node, { english: node.textContent.trim().replace(/\s+/g, ' ') });
+        }
+        for (const [name, attr] of [['alt', 'alt'], ['label', 'aria-label']]) {
+          for (const node of document.querySelectorAll('[data-i18n-' + name + ']')) {
+            attributes.push({ node, attr, english: node.getAttribute(attr) });
+          }
+        }
+
+        function applyLanguage() {
+          const locale = language.value === 'auto'
             ? window.FileBox?.env?.language || navigator.language
             : language.value;
-        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
-        for (const node of document.querySelectorAll('[data-en]')) {
-          node.dataset.zh ??= node.textContent;
-          node.textContent = t(node.dataset.zh, node.dataset.en);
+          document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+          for (const [node, { english, values }] of labels) node.textContent = t(english, values);
+          for (const { node, attr, english } of attributes) node.setAttribute(attr, t(english));
+          window.dispatchEvent(new Event('demo:language'));
         }
-        for (const node of document.querySelectorAll('[data-en-alt]')) {
-          node.dataset.zhAlt ??= node.alt;
-          node.alt = t(node.dataset.zhAlt, node.dataset.enAlt);
-        }
-        window.dispatchEvent(new Event('demo:language'));
-      }
-      language.onchange = () => {
+
         try {
-          localStorage.setItem(languageKey, language.value);
+          const saved = localStorage.getItem(preference);
+          if (saved === 'en' || saved === 'zh') language.value = saved;
         } catch {
-          /* Use the selection for this visit. */
+          // Keep following the environment when storage is unavailable.
         }
+        language.onchange = () => {
+          try {
+            localStorage.setItem(preference, language.value);
+          } catch {
+            // Apply the selection for this visit.
+          }
+          applyLanguage();
+        };
+        window.addEventListener('filebox:envchange', applyLanguage);
         applyLanguage();
-      };
-      window.addEventListener('filebox:envchange', applyLanguage);
-      applyLanguage();
+        return { t, setMessage };
+      })();
     </script>
+    <!-- locale:end -->
     <script>
       document.getElementById('back').onclick = (e) => {
         if (history.length > 1) {

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="referrer" content="no-referrer" />
-    <title data-en="FileBox · Web lab">罐头 · 网页实验室</title>
+    <title data-i18n>FileBox · Web lab</title>
 
     <style>
       /* Show permission instructions even if only the entry file can load. */
@@ -116,54 +116,46 @@
       <span>
         FileBox
         <b>/</b>
-        <span data-en="Web lab">实验室</span>
+        <span data-i18n>Web lab</span>
       </span>
-      <select id="language" aria-label="Language / 语言">
-        <option value="auto" data-en="Automatic">自动</option>
-        <option value="zh">简体中文</option>
+      <select id="language" aria-label="Language" data-i18n-label>
+        <option value="auto" data-i18n>Automatic</option>
         <option value="en">English</option>
+        <option value="zh" data-i18n>Simplified Chinese</option>
       </select>
     </nav>
 
     <section id="gate">
-      <h1 data-en="Web lab">网页实验室</h1>
-      <strong id="gateState"><span data-en="Reading local files…">正在读取配套文件…</span></strong>
-      <p
-        data-en="Startup tests request folder and internet access on demand. FileBox blocks remote scripts even with internet access. Compare the two JSON requests below."
-      >
-        启动时按需申请读取和联网权限。允许联网后，罐头仍会拦截远程脚本。请对照下方两个 JSON 请求。
-      </p>
+      <h1 data-i18n>Web lab</h1>
+      <strong id="gateState"><span data-i18n>Reading local files…</span></strong>
+      <p data-i18n>Startup tests request folder and internet access on demand. FileBox blocks remote scripts even with internet access. Compare the two JSON requests below.</p>
       <div class="sites">
-        <span data-en="Script policy · cdn.jsdelivr.net">脚本策略 · cdn.jsdelivr.net</span>
-        <p id="boot-js"><span data-en="Loading…">正在加载…</span></p>
-        <span data-en="Package · cdn.jsdelivr.net">包信息 · cdn.jsdelivr.net</span>
-        <p id="boot-json"><span data-en="Requesting…">正在请求…</span></p>
-        <span data-en="Repository · api.github.com">仓库数据 · api.github.com</span>
-        <p id="boot-api"><span data-en="Requesting…">正在请求…</span></p>
+        <span data-i18n>Script policy · cdn.jsdelivr.net</span>
+        <p id="boot-js"><span data-i18n>Loading…</span></p>
+        <span data-i18n>Package · cdn.jsdelivr.net</span>
+        <p id="boot-json"><span data-i18n>Requesting…</span></p>
+        <span data-i18n>Repository · api.github.com</span>
+        <p id="boot-api"><span data-i18n>Requesting…</span></p>
       </div>
       <p>
-        <small
-          data-en="Review access in the banner or under More → Page Permissions. Changing internet or read access reloads this page and runs the startup requests again."
-        >
-          在顶部提示条或「更多 → 网页权限」中查看权限。更改联网或读取权限后，网页会重载并再次执行启动请求。
-        </small>
+        <small data-i18n>Review access in the banner or under More → Page Permissions. Changing internet or read access reloads this page and runs the startup requests again.</small>
       </p>
-      <noscript>浏览器未启用 JavaScript。 / JavaScript is disabled.</noscript>
+      <noscript>JavaScript is disabled.</noscript>
     </section>
     <main id="lab" hidden>
       <header>
         <img id="mark" src="./assets/peak.svg" width="36" height="36" alt="" />
-        <h1 data-en="Web lab">网页实验室</h1>
+        <h1 data-i18n>Web lab</h1>
         <button id="export" class="textbutton">
           <svg viewBox="0 0 24 24">
             <path d="M12 2v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
           </svg>
-          <span data-en="Export JSON">导出报告</span>
+          <span data-i18n>Export JSON</span>
         </button>
       </header>
       <div class="links" style="margin: 0 0 16px">
-        <a href="tools.html" data-en="Tools &amp; storage">交互与存储测试</a>
-        <a href="upload.html" data-en="Upload checks">上传测试</a>
+        <a href="tools.html" data-i18n>Tools &amp; storage</a>
+        <a href="upload.html" data-i18n>Upload checks</a>
       </div>
       <section id="stage">
         <video id="movie" src="media/valley.mp4" playsinline controls preload="metadata" hidden></video>
@@ -173,31 +165,30 @@
             src="./assets/lake.png"
             width="1280"
             height="720"
-            alt="红色缆车经过落日下的山湖"
-            data-en-alt="A red cable car above a lake at sunset"
+            alt="A red cable car above a lake at sunset" data-i18n-alt
           />
           <button id="watch">
             <span>
               <svg viewBox="0 0 20 20"><path d="M5 3v14l12-7z" /></svg>
-              <span data-en="Play clip">播放短片</span>
+              <span data-i18n>Play clip</span>
             </span>
             <b>0:12</b>
           </button>
         </div>
       </section>
       <div class="caption">
-        <span id="movieInfo"><span data-en="Checking image and video…">正在检查图片和视频…</span></span>
-        <button id="poster" hidden><span data-en="Show image">返回图片</span></button>
+        <span id="movieInfo"><span data-i18n>Checking image and video…</span></span>
+        <button id="poster" hidden><span data-i18n>Show image</span></button>
       </div>
       <div class="sound">
         <audio id="audio" preload="metadata" src="media/stereo.mp3"></audio>
-        <button id="listen" aria-label="播放或暂停音频 / Play or pause">
+        <button id="listen" aria-label="Play or pause" data-i18n-label>
           <svg id="playicon" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>
           <svg id="pauseicon" hidden viewBox="0 0 24 24"><path d="M5 5h5v14H5zM14 5h5v14h-5z" /></svg>
         </button>
         <div class="track">
           <div class="trackname">
-            <b id="trackTitle"><span data-en="Stereo test">左右声道测试</span></b>
+            <b id="trackTitle"><span data-i18n>Stereo test</span></b>
             <span id="channel">MP3</span>
             <time id="audioTime">0:00 / 0:08</time>
           </div>
@@ -210,129 +201,145 @@
               step="0.01"
               value="0"
               id="seek"
-              aria-label="音频进度 / Seek"
+              aria-label="Seek" data-i18n-label
             />
           </div>
         </div>
       </div>
       <p class="hint" id="soundInfo">
-        <span data-en="Left and right alternate for four seconds, then play together.">
-          前 4 秒左右交替，后 4 秒双声道同时响。
-        </span>
+        <span data-i18n>Left and right alternate for four seconds, then play together.</span>
       </p>
       <details id="checks">
         <summary>
-          <span data-en="Local assets">本地资源</span>
-          <span id="counter"><span data-en="Checking">检查中</span></span>
+          <span data-i18n>Local assets</span>
+          <span id="counter"><span data-i18n>Checking</span></span>
           <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5" /></svg>
         </summary>
         <ul id="items"></ul>
       </details>
       <section class="group" id="online">
         <div class="title">
-          <h2 data-en="Web requests">联网测试</h2>
-          <button class="textbutton" id="run"><span data-en="Retry all">全部重试</span></button>
+          <h2 data-i18n>Web requests</h2>
+          <button class="textbutton" id="run"><span data-i18n>Retry all</span></button>
         </div>
         <p
-          class="hint"
-          data-en="Requests start in parallel on launch. Retry one at a time or review sites in web permissions."
-        >
-          打开页面时自动并行请求。可单独重试，或在「网页权限」查看站点。
-        </p>
+          class="hint" data-i18n>Requests start in parallel on launch. Retry one at a time or review sites in web permissions.</p>
         <div class="host">https://cdn.jsdelivr.net</div>
         <div class="case">
           <div>
-            <b data-en="Remote script policy">远程脚本策略</b>
+            <b data-i18n>Remote script policy</b>
             <p id="jsOut">
-              <span data-en="FileBox should block the remote Day.js script">罐头应拦截远程 Day.js</span>
+              <span data-i18n>FileBox should block the remote Day.js script</span>
             </p>
           </div>
-          <button data-case="js"><span data-en="Load">加载</span></button>
+          <button data-case="js"><span data-i18n>Load</span></button>
         </div>
         <div class="case">
           <div>
-            <b data-en="Cross-origin JSON">跨域 JSON</b>
-            <p id="jsonOut"><span data-en="Check package and version">读取并验证包名和版本</span></p>
+            <b data-i18n>Cross-origin JSON</b>
+            <p id="jsonOut"><span data-i18n>Check package and version</span></p>
           </div>
-          <button data-case="json"><span data-en="Request">请求</span></button>
+          <button data-case="json"><span data-i18n>Request</span></button>
         </div>
         <div class="host">https://api.github.com</div>
         <div class="case">
           <div>
-            <b data-en="GitHub API">GitHub 接口</b>
+            <b data-i18n>GitHub API</b>
             <p id="apiOut">
-              <span data-en="Get the current Day.js star count">获取 Day.js 的实时星标数</span>
+              <span data-i18n>Get the current Day.js star count</span>
             </p>
           </div>
-          <button data-case="api"><span data-en="Request">请求</span></button>
+          <button data-case="api"><span data-i18n>Request</span></button>
         </div>
-        <small
-          data-en="FileBox should block this script. JSON from the same host can load with internet access and CORS. Bundle required scripts locally."
-        >
-          在罐头中，脚本被拦截符合预期。同一站点的 JSON 在允许联网且满足跨域策略时可正常加载。请随项目提供本地脚本。
-        </small>
+        <small data-i18n>FileBox should block this script. JSON from the same host can load with internet access and CORS. Bundle required scripts locally.</small>
       </section>
       <section class="group" id="more">
-        <h2 data-en="Downloads &amp; navigation">下载与跳转</h2>
-        <p class="hint" data-en="Tap a file to save it. Export JSON creates a report of this session.">
-          点文件名选择保存位置。顶部「导出报告」会生成一份本次测试的 JSON 文件。
-        </p>
+        <h2 data-i18n>Downloads &amp; navigation</h2>
+        <p class="hint" data-i18n>Tap a file to save it. Export JSON creates a report of this session.</p>
         <div class="links">
-          <a download="lake.png" href="assets/lake.png" data-en="Image PNG">图片 PNG</a>
-          <a download="stereo.mp3" href="media/stereo.mp3" data-en="Audio MP3">音频 MP3</a>
-          <a download="valley.mp4" href="media/valley.mp4" data-en="Video MP4">视频 MP4</a>
+          <a download="lake.png" href="assets/lake.png" data-i18n>Image PNG</a>
+          <a download="stereo.mp3" href="media/stereo.mp3" data-i18n>Audio MP3</a>
+          <a download="valley.mp4" href="media/valley.mp4" data-i18n>Video MP4</a>
         </div>
         <a class="next" href="./next.html">
-          <span data-en="Test back and forward navigation">打开第二页测试前进与后退</span>
+          <span data-i18n>Test back and forward navigation</span>
           <svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5" /></svg>
         </a>
       </section>
     </main>
+    <!-- locale:start -->
+    <!-- Generated from locales/zh-Hans.json and scripts/i18n.js. -->
+    <script type="application/json" id="messages-zh-Hans">
+      {"Automatic":"\u81ea\u52a8","Language":"\u8bed\u8a00","Simplified Chinese":"\u7b80\u4f53\u4e2d\u6587","Play or pause":"\u64ad\u653e\u6216\u6682\u505c\u97f3\u9891","Seek":"\u97f3\u9891\u8fdb\u5ea6","A red cable car above a lake at sunset":"\u7ea2\u8272\u7f06\u8f66\u7ecf\u8fc7\u843d\u65e5\u4e0b\u7684\u5c71\u6e56","FileBox \u00b7 Web lab":"\u7f50\u5934 \u00b7 \u7f51\u9875\u5b9e\u9a8c\u5ba4","Web lab":"\u7f51\u9875\u5b9e\u9a8c\u5ba4","Reading local files\u2026":"\u6b63\u5728\u8bfb\u53d6\u914d\u5957\u6587\u4ef6\u2026","Startup tests request folder and internet access on demand. FileBox blocks remote scripts even with internet access. Compare the two JSON requests below.":"\u542f\u52a8\u65f6\u6309\u9700\u7533\u8bf7\u8bfb\u53d6\u548c\u8054\u7f51\u6743\u9650\u3002\u5141\u8bb8\u8054\u7f51\u540e\uff0c\u7f50\u5934\u4ecd\u4f1a\u62e6\u622a\u8fdc\u7a0b\u811a\u672c\u3002\u8bf7\u5bf9\u7167\u4e0b\u65b9\u4e24\u4e2a JSON \u8bf7\u6c42\u3002","Script policy \u00b7 cdn.jsdelivr.net":"\u811a\u672c\u7b56\u7565 \u00b7 cdn.jsdelivr.net","Loading\u2026":"\u6b63\u5728\u52a0\u8f7d\u2026","Package \u00b7 cdn.jsdelivr.net":"\u5305\u4fe1\u606f \u00b7 cdn.jsdelivr.net","Requesting\u2026":"\u8bf7\u6c42\u4e2d\u2026","Repository \u00b7 api.github.com":"\u4ed3\u5e93\u6570\u636e \u00b7 api.github.com","Review access in the banner or under More \u2192 Page Permissions. Changing internet or read access reloads this page and runs the startup requests again.":"\u5728\u9876\u90e8\u63d0\u793a\u6761\u6216\u300c\u66f4\u591a \u2192 \u7f51\u9875\u6743\u9650\u300d\u4e2d\u67e5\u770b\u6743\u9650\u3002\u66f4\u6539\u8054\u7f51\u6216\u8bfb\u53d6\u6743\u9650\u540e\uff0c\u7f51\u9875\u4f1a\u91cd\u8f7d\u5e76\u518d\u6b21\u6267\u884c\u542f\u52a8\u8bf7\u6c42\u3002","Export JSON":"\u5bfc\u51fa\u62a5\u544a","Tools \u0026 storage":"\u4ea4\u4e92\u4e0e\u5b58\u50a8\u6d4b\u8bd5","Upload checks":"\u4e0a\u4f20\u6d4b\u8bd5","Play clip":"\u64ad\u653e\u77ed\u7247","Checking image and video\u2026":"\u6b63\u5728\u68c0\u67e5\u56fe\u7247\u548c\u89c6\u9891\u2026","Show image":"\u8fd4\u56de\u56fe\u7247","Stereo test":"\u5de6\u53f3\u58f0\u9053\u6d4b\u8bd5","Left and right alternate for four seconds, then play together.":"\u524d 4 \u79d2\u5de6\u53f3\u4ea4\u66ff\uff0c\u540e 4 \u79d2\u53cc\u58f0\u9053\u540c\u65f6\u54cd\u3002","Local assets":"\u672c\u5730\u8d44\u6e90","Checking":"\u68c0\u67e5\u4e2d","Web requests":"\u8054\u7f51\u6d4b\u8bd5","Retry all":"\u5168\u90e8\u91cd\u8bd5","Requests start in parallel on launch. Retry one at a time or review sites in web permissions.":"\u6253\u5f00\u9875\u9762\u65f6\u81ea\u52a8\u5e76\u884c\u8bf7\u6c42\u3002\u53ef\u5355\u72ec\u91cd\u8bd5\uff0c\u6216\u5728\u300c\u7f51\u9875\u6743\u9650\u300d\u67e5\u770b\u7ad9\u70b9\u3002","Remote script policy":"\u8fdc\u7a0b\u811a\u672c\u7b56\u7565","FileBox should block the remote Day.js script":"\u7f50\u5934\u5e94\u62e6\u622a\u8fdc\u7a0b Day.js","Load":"\u52a0\u8f7d","Cross-origin JSON":"\u8de8\u57df JSON","Check package and version":"\u8bfb\u53d6\u5e76\u9a8c\u8bc1\u5305\u540d\u548c\u7248\u672c","Request":"\u8bf7\u6c42","GitHub API":"GitHub \u63a5\u53e3","Get the current Day.js star count":"\u83b7\u53d6 Day.js \u7684\u5b9e\u65f6\u661f\u6807\u6570","FileBox should block this script. JSON from the same host can load with internet access and CORS. Bundle required scripts locally.":"\u5728\u7f50\u5934\u4e2d\uff0c\u811a\u672c\u88ab\u62e6\u622a\u7b26\u5408\u9884\u671f\u3002\u540c\u4e00\u7ad9\u70b9\u7684 JSON \u5728\u5141\u8bb8\u8054\u7f51\u4e14\u6ee1\u8db3\u8de8\u57df\u7b56\u7565\u65f6\u53ef\u6b63\u5e38\u52a0\u8f7d\u3002\u8bf7\u968f\u9879\u76ee\u63d0\u4f9b\u672c\u5730\u811a\u672c\u3002","Downloads \u0026 navigation":"\u4e0b\u8f7d\u4e0e\u8df3\u8f6c","Tap a file to save it. Export JSON creates a report of this session.":"\u70b9\u6587\u4ef6\u540d\u9009\u62e9\u4fdd\u5b58\u4f4d\u7f6e\u3002\u9876\u90e8\u300c\u5bfc\u51fa\u62a5\u544a\u300d\u4f1a\u751f\u6210\u4e00\u4efd\u672c\u6b21\u6d4b\u8bd5\u7684 JSON \u6587\u4ef6\u3002","Image PNG":"\u56fe\u7247 PNG","Audio MP3":"\u97f3\u9891 MP3","Video MP4":"\u89c6\u9891 MP4","Test back and forward navigation":"\u6253\u5f00\u7b2c\u4e8c\u9875\u6d4b\u8bd5\u524d\u8fdb\u4e0e\u540e\u9000","Request timed out":"\u8bf7\u6c42\u8d85\u65f6","Script loaded but date formatting failed":"\u811a\u672c\u5df2\u52a0\u8f7d\uff0c\u4f46\u65e5\u671f\u683c\u5f0f\u5316\u5931\u8d25","No confirmed CSP block. Check connectivity or script integrity.":"\u672a\u786e\u8ba4\u7b56\u7565\u62e6\u622a\uff0c\u8bf7\u68c0\u67e5\u7f51\u7edc\u6216\u811a\u672c\u6821\u9a8c","Remote script unexpectedly executed":"\u8fdc\u7a0b\u811a\u672c\u610f\u5916\u6267\u884c","Script ran in the browser":"\u666e\u901a\u6d4f\u89c8\u5668\u5df2\u6267\u884c\u811a\u672c","Package name or version mismatch":"\u5305\u540d\u6216\u7248\u672c\u4e0d\u5339\u914d","Unexpected API response":"\u63a5\u53e3\u6570\u636e\u683c\u5f0f\u5f02\u5e38"," stars":" \u9897\u661f","Expected \u00b7 CSP blocked the remote script":"\u7b26\u5408\u9884\u671f \u00b7 \u5185\u5bb9\u5b89\u5168\u7b56\u7565\u5df2\u62e6\u622a\u8fdc\u7a0b\u811a\u672c","Connection blocked. Check web permissions.":"\u8054\u7f51\u53d7\u9650\uff0c\u8bf7\u68c0\u67e5\u7f51\u9875\u6743\u9650","Request timed out. Check your connection.":"\u8bf7\u6c42\u8d85\u65f6\uff0c\u8bf7\u68c0\u67e5\u7f51\u7edc","Check permissions, connectivity and CORS.":"\u672a\u8fde\u63a5\uff0c\u8bf7\u68c0\u67e5\u8054\u7f51\u6743\u9650\u3001\u7f51\u7edc\u6216\u8de8\u57df\u9650\u5236","Open in FileBox or serve the folder over HTTP.":"\u8bf7\u5728\u7f50\u5934\u5185\u6253\u5f00\u9879\u76ee\uff0c\u6216\u901a\u8fc7\u672c\u5730 HTTP \u9759\u6001\u670d\u52a1\u8bbf\u95ee\u3002","Local files unavailable. Check folder access.":"\u8fd8\u6ca1\u8bfb\u5230\u9879\u76ee\u8d44\u6e90\uff0c\u8bf7\u68c0\u67e5\u6587\u4ef6\u5939\u6388\u6743\u3002"," passed":" \u901a\u8fc7","Checking\u2026":"\u68c0\u67e5\u4e2d\u2026","Check failed":"\u68c0\u67e5\u5931\u8d25","Stylesheet":"\u5916\u90e8\u6837\u5f0f","CSS not applied":"CSS \u672a\u751f\u6548","Classic script":"\u666e\u901a\u811a\u672c","Script did not run":"\u811a\u672c\u672a\u6267\u884c","ES modules":"\u6a21\u5757\u811a\u672c","SVG icon":"SVG \u56fe\u6807","PNG image":"PNG \u56fe\u7247","Image decoding failed":"\u65e0\u6cd5\u89e3\u7801\u56fe\u7247","Invalid dimensions":"\u56fe\u7247\u5c3a\u5bf8\u65e0\u6548","Dynamic import":"\u52a8\u6001\u5bfc\u5165","Preload pages":"\u9875\u9762\u9884\u8bfb","Page two unavailable":"\u672a\u8bfb\u5230\u7b2c\u4e8c\u9875","Cannot read ":"\u65e0\u6cd5\u8bfb\u53d6 ","Cable car \u00b7 MP4 \u00b7 1280 \u00d7 720":"\u5c71\u95f4\u7f06\u8f66 \u00b7 MP4 \u00b7 1280 \u00d7 720","Playing \u00b7 ":"\u64ad\u653e\u6210\u529f \u00b7 ","Local JSON":"\u672c\u5730 JSON","Invalid sample data":"\u6570\u636e\u4e0d\u5339\u914d","track.json \u00b7 64 samples":"track.json \u00b7 64 \u4e2a\u91c7\u6837\u70b9","MP3 range":"MP3 \u5206\u6bb5","MP4 range":"MP4 \u5206\u6bb5",", expected 206":"\uff0c\u9884\u671f 206","Invalid byte range":"\u5b57\u8282\u8303\u56f4\u4e0d\u5339\u914d","Invalid MP4 header":"MP4 \u6587\u4ef6\u5934\u4e0d\u5339\u914d","Invalid MP3 header":"MP3 \u6587\u4ef6\u5934\u4e0d\u5339\u914d","Not played":"\u672a\u64ad\u653e","No seeks":"\u672a\u62d6\u52a8","Media error. Check ":"\u5a92\u4f53\u52a0\u8f7d\u5931\u8d25\uff0c\u8bf7\u68c0\u67e5 ","Played":"\u5df2\u64ad\u653e","Seek to ":"\u5df2\u8df3\u81f3 "," s":" \u79d2","Finished":"\u5df2\u64ad\u5b8c","Try the native player controls":"\u8bf7\u7528\u7cfb\u7edf\u64ad\u653e\u5668\u91cd\u8bd5","Cannot play audio. Check the MP3 file.":"\u65e0\u6cd5\u64ad\u653e\u97f3\u9891\uff0c\u8bf7\u68c0\u67e5 MP3 \u6587\u4ef6","Ended":"\u64ad\u5b8c","Stereo":"\u53cc\u58f0\u9053","R":"\u53f3","L":"\u5de6","Running \u00b7 ":"\u6267\u884c\u6210\u529f \u00b7 ","Retest":"\u91cd\u6d4b","Retry":"\u91cd\u8bd5"}
+    </script>
     <script>
-      // Keep language selection available without loading a separate script.
-      const language = document.getElementById('language');
-      const languageKey = 'filebox.examples.language';
-      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
-      try {
-        const saved = localStorage.getItem(languageKey);
-        if (saved === 'en' || saved === 'zh') language.value = saved;
-      } catch {
-        /* Storage is optional. */
-      }
-      function applyLanguage() {
-        const locale =
-          language.value === 'auto'
+      // Embedded by scripts/sync-locales.mjs so even standalone pages can switch languages offline.
+      const { t, setMessage } = (() => {
+        const language = document.getElementById('language');
+        const preference = 'filebox.examples.language';
+        const translations = JSON.parse(document.getElementById('messages-zh-Hans').textContent);
+        const labels = new Map();
+        const attributes = [];
+
+        function t(english, values) {
+          const text = document.documentElement.lang === 'zh-CN' && Object.hasOwn(translations, english)
+            ? translations[english] : english;
+          if (!values) return text;
+          return text.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
+        }
+
+        // Retain the message and its arguments, never repeat the action to translate its result.
+        function setMessage(node, english, values) {
+          labels.set(node, { english, values });
+          node.textContent = t(english, values);
+        }
+
+        for (const node of document.querySelectorAll('[data-i18n]')) {
+          labels.set(node, { english: node.textContent.trim().replace(/\s+/g, ' ') });
+        }
+        for (const [name, attr] of [['alt', 'alt'], ['label', 'aria-label']]) {
+          for (const node of document.querySelectorAll('[data-i18n-' + name + ']')) {
+            attributes.push({ node, attr, english: node.getAttribute(attr) });
+          }
+        }
+
+        function applyLanguage() {
+          const locale = language.value === 'auto'
             ? window.FileBox?.env?.language || navigator.language
             : language.value;
-        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
-        for (const node of document.querySelectorAll('[data-en]')) {
-          node.dataset.zh ??= node.textContent;
-          node.textContent = t(node.dataset.zh, node.dataset.en);
+          document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+          for (const [node, { english, values }] of labels) node.textContent = t(english, values);
+          for (const { node, attr, english } of attributes) node.setAttribute(attr, t(english));
+          window.dispatchEvent(new Event('demo:language'));
         }
-        for (const node of document.querySelectorAll('[data-en-alt]')) {
-          node.dataset.zhAlt ??= node.alt;
-          node.alt = t(node.dataset.zhAlt, node.dataset.enAlt);
-        }
-        window.dispatchEvent(new Event('demo:language'));
-      }
-      language.onchange = () => {
+
         try {
-          localStorage.setItem(languageKey, language.value);
+          const saved = localStorage.getItem(preference);
+          if (saved === 'en' || saved === 'zh') language.value = saved;
         } catch {
-          /* Use the selection for this visit. */
+          // Keep following the environment when storage is unavailable.
         }
+        language.onchange = () => {
+          try {
+            localStorage.setItem(preference, language.value);
+          } catch {
+            // Apply the selection for this visit.
+          }
+          applyLanguage();
+        };
+        window.addEventListener('filebox:envchange', applyLanguage);
         applyLanguage();
-      };
-      window.addEventListener('filebox:envchange', applyLanguage);
-      applyLanguage();
+        return { t, setMessage };
+      })();
     </script>
+    <!-- locale:end -->
     <script>
       window.labNetwork = (() => {
         // Keep result labels live without issuing the request again on a language change.
-        function failure(zh, en) {
+        function failure(message) {
           return {
             get message() {
-              return t(zh, en);
+              return t(message);
             },
           };
         }
@@ -369,7 +376,7 @@
             s.src = packageURL + 'dayjs.min.js';
             const timer = setTimeout(() => {
               s.remove();
-              reject(failure('请求超时', 'Request timed out'));
+              reject(failure('Request timed out'));
             }, 12000);
             s.onload = () => {
               clearTimeout(timer);
@@ -379,7 +386,7 @@
                 window.dayjs('2024-02-29').format('YYYYMMDD') !== '20240229'
               ) {
                 reject(
-                  failure('脚本已加载，但日期格式化失败', 'Script loaded but date formatting failed'),
+                  failure('Script loaded but date formatting failed'),
                 );
                 return;
               }
@@ -389,10 +396,7 @@
               clearTimeout(timer);
               s.remove();
               reject(
-                failure(
-                  '未确认策略拦截，请检查网络或脚本校验',
-                  'No confirmed CSP block. Check connectivity or script integrity.',
-                ),
+                failure('No confirmed CSP block. Check connectivity or script integrity.'),
               );
             };
             document.head.append(s);
@@ -422,19 +426,19 @@
             if (key === 'js') {
               await loadDayjs();
               if (window.FileBox?.env)
-                throw failure('远程脚本意外执行', 'Remote script unexpectedly executed');
-              message = () => t('普通浏览器已执行脚本', 'Script ran in the browser');
+                throw failure('Remote script unexpectedly executed');
+              message = () => t('Script ran in the browser');
             } else if (key === 'json') {
               const { data, status } = await request(packageURL + 'package.json');
               if (data.name !== 'dayjs' || data.version !== '1.11.13')
-                throw failure('包名或版本不匹配', 'Package name or version mismatch');
+                throw failure('Package name or version mismatch');
               message = () => status + ' · ' + data.name + ' ' + data.version;
             } else {
               const { data, status } = await request(apiURL);
               if (data.full_name !== 'iamkun/dayjs' || !Number.isInteger(data.stargazers_count))
-                throw failure('接口数据格式异常', 'Unexpected API response');
+                throw failure('Unexpected API response');
               message = () =>
-                status + ' · ' + data.stargazers_count.toLocaleString() + t(' 颗星', ' stars');
+                status + ' · ' + data.stargazers_count.toLocaleString() + t(' stars');
             }
             return {
               state: 'pass',
@@ -451,7 +455,7 @@
                 state: 'pass',
                 policyBlocked: true,
                 get message() {
-                  return t('符合预期 · 内容安全策略已拦截远程脚本', 'Expected · CSP blocked the remote script');
+                  return t('Expected · CSP blocked the remote script');
                 },
                 host,
                 elapsed: ms(start),
@@ -459,14 +463,11 @@
             }
             const message = () =>
               blocked
-                ? t('联网受限，请检查网页权限', 'Connection blocked. Check web permissions.')
+                ? t('Connection blocked. Check web permissions.')
                 : error.name === 'AbortError'
-                  ? t('请求超时，请检查网络', 'Request timed out. Check your connection.')
+                  ? t('Request timed out. Check your connection.')
                   : error instanceof TypeError
-                    ? t(
-                        '未连接，请检查联网权限、网络或跨域限制',
-                        'Check permissions, connectivity and CORS.',
-                      )
+                    ? t('Check permissions, connectivity and CORS.')
                     : error.message;
             return {
               state: 'fail',
@@ -499,14 +500,8 @@
       window.gateError = function () {
         document.getElementById('gateState').textContent =
           location.protocol === 'file:'
-            ? t(
-                '请在罐头内打开项目，或通过本地 HTTP 静态服务访问。',
-                'Open in FileBox or serve the folder over HTTP.',
-              )
-            : t(
-                '还没读到项目资源，请检查文件夹授权。',
-                'Local files unavailable. Check folder access.',
-              );
+            ? t('Open in FileBox or serve the folder over HTTP.')
+            : t('Local files unavailable. Check folder access.');
       };
       window.setTimeout(window.gateError, 3200);
       window.addEventListener('demo:language', () => {

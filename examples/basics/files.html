@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="no-referrer" />
-    <title data-en="Pick and save files">选择与保存</title>
+    <title data-i18n>Pick and save files</title>
 
+    <script type="application/json" id="filebox-permissions">
+      { "auto_save_to_folder": true }
+    </script>
     <style>
       :root {
         --paper: #f3f6f5;
@@ -199,96 +202,116 @@
       <span>
         FileBox
         <b>/</b>
-        <span data-en="Files">文件</span>
+        <span data-i18n>Files</span>
       </span>
-      <select id="language" aria-label="Language / 语言">
-        <option value="auto" data-en="Automatic">自动</option>
-        <option value="zh">简体中文</option>
+      <select id="language" aria-label="Language" data-i18n-label>
+        <option value="auto" data-i18n>Automatic</option>
         <option value="en">English</option>
+        <option value="zh" data-i18n>Simplified Chinese</option>
       </select>
     </nav>
-    <h1 data-en="Pick and save files">选择与保存</h1>
-    <p data-en="Select files, export a list or share the originals through the system sheet.">
-      选择多个文件后，可以导出清单或通过系统分享原文件。
-    </p>
+    <h1 data-i18n>Pick and save files</h1>
+    <p data-i18n>Select files, export a list or share the originals through the system sheet.</p>
     <section>
-      <label for="files" data-en="Choose files">选择文件</label>
+      <label for="files" data-i18n>Choose files</label>
       <input type="file" id="files" multiple />
-      <p data-en="File selection does not grant folder access. Only names, types and sizes are listed. Picking and exporting are local operations.">
-        选择文件不会授予目录读取权限。清单仅列出名称、类型和大小。选取和导出均在本地完成。
-      </p>
+      <p data-i18n>File selection does not grant folder access. Only names, types and sizes are listed. Picking and exporting are local operations.</p>
       <pre id="list"></pre>
       <div class="actions">
-        <button id="save" class="primary" disabled><span data-en="Save list">保存清单</span></button>
-        <button id="share" disabled><span data-en="Share originals">分享原文件</span></button>
+        <button id="save" class="primary" disabled><span data-i18n>Save list</span></button>
+        <button id="share" disabled><span data-i18n>Share originals</span></button>
       </div>
       <output id="status"></output>
     </section>
     <section>
-      <h2 data-en="Create a file">生成文件</h2>
-      <p data-en="Choose a destination or allow automatic saving. After three automatic saves in a rolling 10-second window, FileBox asks again.">
-        选择目录或允许自动保存。连续 10 秒内已自动保存 3 次后，再次保存需确认。
-      </p>
+      <h2 data-i18n>Create a file</h2>
+      <p data-i18n>auto_save_to_folder requests a folder for new downloads. Leave it off to choose a destination each time. FileBox asks again after three automatic saves in 10 seconds.</p>
       <div class="actions">
-        <button id="example"><span data-en="Save sample text">保存示例文本</span></button>
+        <button id="example"><span data-i18n>Save sample text</span></button>
       </div>
     </section>
     <section>
-      <h2 data-en="Download recovery">下载中断恢复</h2>
-      <p data-en="Allow internet access, download the Pexels sample, then briefly disconnect during transfer. Keep this preview open and check the download list when back online.">
-        允许联网后下载 Pexels 示例视频。传输中短暂断网，保持预览开启，恢复联网后查看下载列表。
-      </p>
+      <h2 data-i18n>Download recovery</h2>
+      <p data-i18n>Allow internet access, download the Pexels sample, then briefly disconnect during transfer. Keep this preview open and check the download list when back online.</p>
       <div class="actions">
         <a href="https://videos.pexels.com/video-files/1409899/1409899-hd_1280_720_25fps.mp4" download="sample.mp4">
-          <span data-en="Download sample MP4">下载示例 MP4</span>
+          <span data-i18n>Download sample MP4</span>
         </a>
       </div>
-      <p data-en="For an authorized HTTPS GET without a body or redirect, FileBox may retry once after a temporary network failure. It resumes only with a chosen folder and usable WebKit resume data. Otherwise it starts over.">
-        仍有授权、无请求体且未重定向的 HTTPS GET 下载遇到临时网络故障时，罐头可自动重试一次。已选定目录且 WebKit 提供可用续传数据时才会续传，否则从头下载。
-      </p>
+      <p data-i18n>For an authorized HTTPS GET without a body or redirect, FileBox may retry once after a temporary network failure. It resumes only with a chosen folder and usable WebKit resume data. Otherwise it starts over.</p>
     </section>
-    <script>
-      // Keep language selection available without loading a separate script.
-      const language = document.getElementById('language');
-      const languageKey = 'filebox.examples.language';
-      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
-      try {
-        const saved = localStorage.getItem(languageKey);
-        if (saved === 'en' || saved === 'zh') language.value = saved;
-      } catch {
-        /* Storage is optional. */
-      }
-      function applyLanguage() {
-        const locale =
-          language.value === 'auto'
-            ? window.FileBox?.env?.language || navigator.language
-            : language.value;
-        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
-        for (const node of document.querySelectorAll('[data-en]')) {
-          node.dataset.zh ??= node.textContent;
-          node.textContent = t(node.dataset.zh, node.dataset.en);
-        }
-        window.dispatchEvent(new Event('demo:language'));
-      }
-      language.onchange = () => {
-        try {
-          localStorage.setItem(languageKey, language.value);
-        } catch {
-          /* Use the selection for this visit. */
-        }
-        applyLanguage();
-      };
-      window.addEventListener('filebox:envchange', applyLanguage);
-      applyLanguage();
+    <!-- locale:start -->
+    <!-- Generated from locales/zh-Hans.json and scripts/i18n.js. -->
+    <script type="application/json" id="messages-zh-Hans">
+      {"Automatic":"\u81ea\u52a8","Language":"\u8bed\u8a00","Simplified Chinese":"\u7b80\u4f53\u4e2d\u6587","Pick and save files":"\u9009\u62e9\u4e0e\u4fdd\u5b58","Files":"\u6587\u4ef6","Select files, export a list or share the originals through the system sheet.":"\u9009\u62e9\u591a\u4e2a\u6587\u4ef6\u540e\uff0c\u53ef\u4ee5\u5bfc\u51fa\u6e05\u5355\u6216\u901a\u8fc7\u7cfb\u7edf\u5206\u4eab\u539f\u6587\u4ef6\u3002","Choose files":"\u9009\u62e9\u6587\u4ef6","File selection does not grant folder access. Only names, types and sizes are listed. Picking and exporting are local operations.":"\u9009\u62e9\u6587\u4ef6\u4e0d\u4f1a\u6388\u4e88\u76ee\u5f55\u8bfb\u53d6\u6743\u9650\u3002\u6e05\u5355\u4ec5\u5217\u51fa\u540d\u79f0\u3001\u7c7b\u578b\u548c\u5927\u5c0f\u3002\u9009\u53d6\u548c\u5bfc\u51fa\u5747\u5728\u672c\u5730\u5b8c\u6210\u3002","Save list":"\u4fdd\u5b58\u6e05\u5355","Share originals":"\u5206\u4eab\u539f\u6587\u4ef6","Create a file":"\u751f\u6210\u6587\u4ef6","Save sample text":"\u4fdd\u5b58\u793a\u4f8b\u6587\u672c","Download recovery":"\u4e0b\u8f7d\u4e2d\u65ad\u6062\u590d","Allow internet access, download the Pexels sample, then briefly disconnect during transfer. Keep this preview open and check the download list when back online.":"\u5141\u8bb8\u8054\u7f51\u540e\u4e0b\u8f7d Pexels \u793a\u4f8b\u89c6\u9891\u3002\u4f20\u8f93\u4e2d\u77ed\u6682\u65ad\u7f51\uff0c\u4fdd\u6301\u9884\u89c8\u5f00\u542f\uff0c\u6062\u590d\u8054\u7f51\u540e\u67e5\u770b\u4e0b\u8f7d\u5217\u8868\u3002","Download sample MP4":"\u4e0b\u8f7d\u793a\u4f8b MP4","For an authorized HTTPS GET without a body or redirect, FileBox may retry once after a temporary network failure. It resumes only with a chosen folder and usable WebKit resume data. Otherwise it starts over.":"\u4ecd\u6709\u6388\u6743\u3001\u65e0\u8bf7\u6c42\u4f53\u4e14\u672a\u91cd\u5b9a\u5411\u7684 HTTPS GET \u4e0b\u8f7d\u9047\u5230\u4e34\u65f6\u7f51\u7edc\u6545\u969c\u65f6\uff0c\u7f50\u5934\u53ef\u81ea\u52a8\u91cd\u8bd5\u4e00\u6b21\u3002\u5df2\u9009\u5b9a\u76ee\u5f55\u4e14 WebKit \u63d0\u4f9b\u53ef\u7528\u7eed\u4f20\u6570\u636e\u65f6\u624d\u4f1a\u7eed\u4f20\uff0c\u5426\u5219\u4ece\u5934\u4e0b\u8f7d\u3002","Requested save \u00b7 {name}":"\u5df2\u8bf7\u6c42\u4fdd\u5b58 {name}","Cannot share these files.":"\u4e0d\u652f\u6301\u5206\u4eab\u8fd9\u4e9b\u6587\u4ef6\u3002","Share completed.":"\u5df2\u5b8c\u6210\u5206\u4eab\u3002","Canceled.":"\u5df2\u53d6\u6d88\u3002","Sharing failed \u00b7 {name}":"\u672a\u80fd\u5206\u4eab \u00b7 {name}","auto_save_to_folder requests a folder for new downloads. Leave it off to choose a destination each time. FileBox asks again after three automatic saves in 10 seconds.":"auto_save_to_folder \u7533\u8bf7\u5c06\u65b0\u4e0b\u8f7d\u7684\u6587\u4ef6\u81ea\u52a8\u4fdd\u5b58\u5230\u7528\u6237\u786e\u8ba4\u7684\u76ee\u5f55\u3002\u5173\u95ed\u65f6\u624b\u52a8\u9009\u62e9\u4f4d\u7f6e\u300210 \u79d2\u5185\u5df2\u81ea\u52a8\u4fdd\u5b58 3 \u6b21\u540e\uff0c\u7f50\u5934\u4f1a\u518d\u6b21\u8be2\u95ee\u3002"}
     </script>
     <script>
+      // Embedded by scripts/sync-locales.mjs so even standalone pages can switch languages offline.
+      const { t, setMessage } = (() => {
+        const language = document.getElementById('language');
+        const preference = 'filebox.examples.language';
+        const translations = JSON.parse(document.getElementById('messages-zh-Hans').textContent);
+        const labels = new Map();
+        const attributes = [];
+
+        function t(english, values) {
+          const text = document.documentElement.lang === 'zh-CN' && Object.hasOwn(translations, english)
+            ? translations[english] : english;
+          if (!values) return text;
+          return text.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
+        }
+
+        // Retain the message and its arguments, never repeat the action to translate its result.
+        function setMessage(node, english, values) {
+          labels.set(node, { english, values });
+          node.textContent = t(english, values);
+        }
+
+        for (const node of document.querySelectorAll('[data-i18n]')) {
+          labels.set(node, { english: node.textContent.trim().replace(/\s+/g, ' ') });
+        }
+        for (const [name, attr] of [['alt', 'alt'], ['label', 'aria-label']]) {
+          for (const node of document.querySelectorAll('[data-i18n-' + name + ']')) {
+            attributes.push({ node, attr, english: node.getAttribute(attr) });
+          }
+        }
+
+        function applyLanguage() {
+          const locale = language.value === 'auto'
+            ? window.FileBox?.env?.language || navigator.language
+            : language.value;
+          document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+          for (const [node, { english, values }] of labels) node.textContent = t(english, values);
+          for (const { node, attr, english } of attributes) node.setAttribute(attr, t(english));
+          window.dispatchEvent(new Event('demo:language'));
+        }
+
+        try {
+          const saved = localStorage.getItem(preference);
+          if (saved === 'en' || saved === 'zh') language.value = saved;
+        } catch {
+          // Keep following the environment when storage is unavailable.
+        }
+        language.onchange = () => {
+          try {
+            localStorage.setItem(preference, language.value);
+          } catch {
+            // Apply the selection for this visit.
+          }
+          applyLanguage();
+        };
+        window.addEventListener('filebox:envchange', applyLanguage);
+        applyLanguage();
+        return { t, setMessage };
+      })();
+    </script>
+    <!-- locale:end -->
+    <script>
       const byId = (id) => document.getElementById(id);
-      function statusText(zh, en, error = false) {
+      function statusText(message, error = false, values) {
         const out = byId('status');
         out.classList.toggle('error', error);
-        out.dataset.zh = zh;
-        out.dataset.en = en;
-        out.textContent = t(zh, en);
+        setMessage(out, message, values);
       }
 
       const picker = byId('files');
@@ -298,7 +321,7 @@
       picker.onchange = () => {
         byId('list').textContent = JSON.stringify(metadata(), null, 2);
         byId('share').disabled = byId('save').disabled = picker.files.length === 0;
-        statusText('', '');
+        statusText('');
       };
       function download(blob, name) {
         const link = document.createElement('a');
@@ -309,7 +332,7 @@
         link.remove();
         // Keep the URL alive while FileBox asks for a save destination.
         setTimeout(() => URL.revokeObjectURL(link.href), 120000);
-        statusText('已请求保存 ' + name, 'Requested save · ' + name);
+        statusText('Requested save · {name}', false, { name });
       }
       byId('save').onclick = () =>
         download(
@@ -322,12 +345,12 @@
         const data = { files: Array.from(picker.files) };
         try {
           if (!navigator.share || !navigator.canShare?.(data))
-            return statusText('不支持分享这些文件。', 'Cannot share these files.', true);
+            return statusText('Cannot share these files.', true);
           await navigator.share(data);
-          statusText('已完成分享。', 'Share completed.');
+          statusText('Share completed.');
         } catch (e) {
-          if (e.name === 'AbortError') statusText('已取消。', 'Canceled.');
-          else statusText('未能分享 · ' + e.name, 'Sharing failed · ' + e.name, true);
+          if (e.name === 'AbortError') statusText('Canceled.');
+          else statusText('Sharing failed · {name}', true, { name: e.name });
         }
       };
     </script>

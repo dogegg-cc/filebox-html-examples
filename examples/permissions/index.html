@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="no-referrer" />
-    <title data-en="Permission requests">网页权限申请</title>
+    <title data-i18n>Permission requests</title>
 
     <script type="application/json" id="filebox-permissions">
       {
@@ -73,47 +73,65 @@
         font-size: 14px;
         margin-top: 7px;
       }
-      section {
-        padding: 18px;
+      main,
+      details {
         background: var(--card);
         border-radius: 18px;
         margin-top: 16px;
+        padding-inline: 18px;
       }
-      label {
-        display: block;
-        font-size: 14px;
+      section {
+        padding-block: 18px;
+      }
+      section + section {
+        border-top: 1px solid var(--line);
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 3px 12px;
+      }
+      code {
+        color: var(--sea);
+        font: 13px/1.5 ui-monospace, monospace;
+      }
+      summary {
+        padding-block: 15px;
+        cursor: pointer;
         font-weight: 600;
       }
-      input,
-      select,
-      textarea,
+      details[open] {
+        padding-bottom: 18px;
+      }
+      details p {
+        margin-top: 0;
+      }
+      .fields {
+        display: grid;
+        margin-block: 10px;
+      }
+      .fields label {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        min-height: 40px;
+        cursor: pointer;
+      }
+      .fields input {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        accent-color: var(--sea);
+      }
       button,
-      a {
+      select {
         color: inherit;
         font: inherit;
-        accent-color: var(--sea);
-        max-width: 100%;
       }
-      input,
-      textarea,
-      section select {
-        border: 1px solid var(--line);
-        color: var(--ink);
-        border-radius: 10px;
-        background: var(--paper);
-        padding: 10px;
+      button {
         width: 100%;
-        margin: 6px 0 10px;
-        min-height: 44px;
-        font-size: 16px;
-        font-weight: 400;
-      }
-      textarea {
-        display: block;
-        resize: vertical;
-      }
-      button,
-      a {
+        margin-top: 12px;
         border: 0;
         cursor: pointer;
         text-decoration: none;
@@ -125,27 +143,12 @@
         min-height: 44px;
         padding: 10px 14px;
       }
-      button:active,
-      a:active {
+      button:active {
         opacity: 0.7;
       }
       button:disabled {
         cursor: default;
         opacity: 0.5;
-      }
-      .primary {
-        background: var(--sea);
-        color: var(--card);
-      }
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 12px;
-      }
-      .actions > * {
-        flex: auto;
-        text-align: center;
       }
       output {
         display: block;
@@ -162,6 +165,9 @@
         color: var(--error);
       }
       pre {
+        border-radius: 10px;
+        background: var(--paper);
+        padding: 12px;
         white-space: pre-wrap;
         font:
           13px/1.6 ui-monospace,
@@ -206,105 +212,165 @@
       <span>
         FileBox
         <b>/</b>
-        <span data-en="Permissions">权限</span>
+        <span data-i18n>Permissions</span>
       </span>
-      <select id="language" aria-label="Language / 语言">
-        <option value="auto" data-en="Automatic">自动</option>
-        <option value="zh">简体中文</option>
+      <select id="language" aria-label="Language" data-i18n-label>
+        <option value="auto" data-i18n>Automatic</option>
         <option value="en">English</option>
+        <option value="zh" data-i18n>Simplified Chinese</option>
       </select>
     </nav>
-    <h1 data-en="Permission requests">网页权限申请</h1>
-    <p data-en="Open this folder’s index.html in FileBox. Allow just one permission, then try the three actions. Use the top banner to review the rest. No test runs automatically.">
-      在罐头中打开本目录的 index.html。先只允许一项，再分别测试以下操作。其余权限可从顶部提示条补充授权。测试均由按钮触发。
-    </p>
-    <section>
-      <h2 data-en="Internet access">允许联网</h2>
-      <p data-en="Send a GET request to httpbin.org. Only the HTTP status is displayed. The request contains no local file data.">
-        向 httpbin.org 发送一次 GET 请求，仅显示 HTTP 状态码。请求不携带本地文件内容。
-      </p>
-      <div class="actions">
-        <button id="network"><span data-en="Send request">发送请求</span></button>
-      </div>
-      <output id="networkResult"></output>
-    </section>
-    <section>
-      <h2 data-en="Read project files">允许读取</h2>
-      <p data-en="Keep sample.json beside this file in the permissions folder. Check the console if FileBox returns 404.">
-        将 sample.json 与本页一起保存在 permissions 子目录中。若返回 404，可在控制台查看原因。
-      </p>
-      <div class="actions">
-        <button id="read"><span data-en="Read sample.json">读取 sample.json</span></button>
-      </div>
-      <output id="readResult"></output>
-    </section>
-    <section>
-      <h2 data-en="Save downloads automatically">允许保存</h2>
-      <p data-en="Download a generated text file. Check Downloads for the actual destination. Without an approved folder, FileBox asks where to save it.">
-        下载本页生成的文本文件。在下载列表中核对实际保存位置。未授权自动保存目录时，罐头会询问保存位置。
-      </p>
-      <div class="actions">
-        <button id="save"><span data-en="Save sample text">保存示例文本</span></button>
-      </div>
-      <output id="saveResult"></output>
-    </section>
-    <section>
-      <h2 data-en="Startup declaration">启动声明</h2>
-      <p data-en="This declaration requests permission. It does not show which permissions were granted. Check Page Permissions in FileBox to see the current settings.">
-        以下声明仅用于申请权限。实际授权状态请在罐头的「网页权限」中查看。
-      </p>
+    <h1 data-i18n>Permission requests</h1>
+    <p data-i18n>Start with read access only. Try each action, then grant the other permissions from the top banner. Check actual grants under More → Page Permissions.</p>
+    <main>
+      <section>
+        <header>
+          <h2 data-i18n>Internet access</h2>
+          <code>network</code>
+        </header>
+        <p data-i18n>Allows HTTPS requests and remote resources. This GET sends no local files. Uploads are confirmed separately.</p>
+        <button id="network">GET httpbin.org/get</button>
+        <output id="networkResult"></output>
+      </section>
+      <section>
+        <header>
+          <h2 data-i18n>Read project files</h2>
+          <code>read_project_files</code>
+        </header>
+        <p data-i18n>Reads files in this folder and its subfolders without changing them. Keep sample.json beside index.html.</p>
+        <button id="read" data-i18n>Read sample.json</button>
+        <output id="readResult"></output>
+      </section>
+      <section>
+        <header>
+          <h2 data-i18n>Auto-save files</h2>
+          <code>auto_save_to_folder</code>
+        </header>
+        <p data-i18n>Saves new files to the folder you confirm. The page cannot replace or delete files. Without a grant, choose a folder when saving.</p>
+        <button id="save" data-i18n>Save filebox-example.txt</button>
+        <output id="saveResult"></output>
+      </section>
+    </main>
+    <details>
+      <summary data-i18n>Build a permission declaration</summary>
+      <p data-i18n>Select the fields to include in your HTML head. Each field is an optional boolean, false by default. Editing this sample only changes the code below.</p>
+      <div class="fields" id="fields"></div>
       <pre id="manifest"></pre>
-    </section>
-    <script>
-      // Keep language selection available without loading a separate script.
-      const language = document.getElementById('language');
-      const languageKey = 'filebox.examples.language';
-      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
-      try {
-        const saved = localStorage.getItem(languageKey);
-        if (saved === 'en' || saved === 'zh') language.value = saved;
-      } catch {
-        /* Storage is optional. */
-      }
-      function applyLanguage() {
-        const locale =
-          language.value === 'auto'
-            ? window.FileBox?.env?.language || navigator.language
-            : language.value;
-        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
-        for (const node of document.querySelectorAll('[data-en]')) {
-          node.dataset.zh ??= node.textContent;
-          node.textContent = t(node.dataset.zh, node.dataset.en);
-        }
-        window.dispatchEvent(new Event('demo:language'));
-      }
-      language.onchange = () => {
-        try {
-          localStorage.setItem(languageKey, language.value);
-        } catch {
-          /* Use the selection for this visit. */
-        }
-        applyLanguage();
-      };
-      window.addEventListener('filebox:envchange', applyLanguage);
-      applyLanguage();
+      <button id="copy" data-i18n>Copy declaration</button>
+      <output id="copyResult"></output>
+    </details>
+    <!-- locale:start -->
+    <!-- Generated from locales/zh-Hans.json and scripts/i18n.js. -->
+    <script type="application/json" id="messages-zh-Hans">
+      {"Automatic":"\u81ea\u52a8","Language":"\u8bed\u8a00","Simplified Chinese":"\u7b80\u4f53\u4e2d\u6587","Permission requests":"\u7f51\u9875\u6743\u9650\u7533\u8bf7","Permissions":"\u6743\u9650","Internet access":"\u5141\u8bb8\u8054\u7f51","Read project files":"\u5141\u8bb8\u8bfb\u53d6","Read sample.json":"\u8bfb\u53d6 sample.json","Open in FileBox.":"\u8bf7\u5728\u7f50\u5934\u4e2d\u6253\u5f00\u3002","Sending\u2026":"\u8bf7\u6c42\u4e2d\u2026","Request failed \u00b7 {reason}":"\u8bf7\u6c42\u5931\u8d25 \u00b7 {reason}","Save filebox-example.txt":"\u4fdd\u5b58 filebox-example.txt","Build a permission declaration":"\u751f\u6210\u6743\u9650\u58f0\u660e","Select the fields to include in your HTML head. Each field is an optional boolean, false by default. Editing this sample only changes the code below.":"\u52fe\u9009\u8981\u653e\u5165 HTML head \u7684\u5b57\u6bb5\u3002\u5404\u9879\u5747\u4e3a\u53ef\u9009\u5e03\u5c14\u503c\uff0c\u9ed8\u8ba4 false\u3002\u52fe\u9009\u53ea\u4f1a\u6539\u53d8\u4e0b\u65b9\u4ee3\u7801\uff0c\u4e0d\u5f71\u54cd\u672c\u9875\u6743\u9650\u3002","Copy declaration":"\u590d\u5236\u58f0\u660e","Declaration copied.":"\u5df2\u590d\u5236\u6743\u9650\u58f0\u660e\u3002","Select the code above and copy it manually.":"\u8bf7\u9009\u4e2d\u4e0a\u65b9\u4ee3\u7801\u624b\u52a8\u590d\u5236\u3002","PERMISSION_REQUIRED \u00b7 Allow internet access and tap GET again.":"PERMISSION_REQUIRED \u00b7 \u8bf7\u5141\u8bb8\u8054\u7f51\u540e\u518d\u6b21\u70b9\u51fb GET\u3002","Reading sample.json\u2026":"\u6b63\u5728\u8bfb\u53d6 sample.json\u2026","HTTP 404 \u00b7 Check read access and the location of sample.json in Console \u2192 Network.":"HTTP 404 \u00b7 \u8bf7\u68c0\u67e5\u8bfb\u53d6\u6743\u9650\u548c sample.json \u7684\u4f4d\u7f6e\uff0c\u5177\u4f53\u539f\u56e0\u89c1\u300c\u63a7\u5236\u53f0 \u2192 \u7f51\u7edc\u300d\u3002","Check the format of sample.json.":"\u8bf7\u68c0\u67e5 sample.json \u7684\u683c\u5f0f\u3002","Read failed \u00b7 {reason}":"\u8bfb\u53d6\u5931\u8d25 \u00b7 {reason}","Download requested. Check Downloads for the saved file or cancellation.":"\u5df2\u53d1\u8d77\u4e0b\u8f7d\uff0c\u8bf7\u5728\u4e0b\u8f7d\u5217\u8868\u4e2d\u6838\u5bf9\u6587\u4ef6\u662f\u5426\u4fdd\u5b58\u6216\u5df2\u53d6\u6d88\u3002","Read sample.json from the project folder.":"\u5df2\u8bfb\u53d6\u9879\u76ee\u76ee\u5f55\u4e2d\u7684 sample.json\u3002","Start with read access only. Try each action, then grant the other permissions from the top banner. Check actual grants under More \u2192 Page Permissions.":"\u5148\u53ea\u5141\u8bb8\u8bfb\u53d6\uff0c\u5206\u522b\u6d4b\u8bd5\u4ee5\u4e0b\u64cd\u4f5c\uff0c\u518d\u4ece\u9876\u90e8\u63d0\u793a\u6761\u8865\u5145\u6388\u6743\u3002\u5b9e\u9645\u6388\u6743\u72b6\u6001\u53ef\u5728\u300c\u66f4\u591a \u2192 \u7f51\u9875\u6743\u9650\u300d\u4e2d\u67e5\u770b\u3002","Auto-save files":"\u5141\u8bb8\u4fdd\u5b58","Saves new files to the folder you confirm. The page cannot replace or delete files. Without a grant, choose a folder when saving.":"\u5c06\u65b0\u6587\u4ef6\u4fdd\u5b58\u5230\u4f60\u786e\u8ba4\u7684\u76ee\u5f55\uff0c\u4e0d\u80fd\u8986\u76d6\u6216\u5220\u9664\u5df2\u6709\u6587\u4ef6\u3002\u672a\u6388\u6743\u65f6\uff0c\u4fdd\u5b58\u524d\u4f1a\u8be2\u95ee\u4f4d\u7f6e\u3002","Allows HTTPS requests and remote resources. This GET sends no local files. Uploads are confirmed separately.":"\u53ef\u8bbf\u95ee\u516c\u7f51 HTTPS \u63a5\u53e3\u548c\u8fdc\u7a0b\u8d44\u6e90\u3002\u6d4b\u8bd5\u8bf7\u6c42\u4e0d\u643a\u5e26\u6587\u4ef6\u5185\u5bb9\uff0c\u4e0a\u4f20\u786e\u8ba4\u72ec\u7acb\u5904\u7406\u3002","Reads files in this folder and its subfolders without changing them. Keep sample.json beside index.html.":"\u53ea\u8bfb\u8bbf\u95ee\u5f53\u524d\u76ee\u5f55\u53ca\u5b50\u76ee\u5f55\u4e2d\u7684\u6587\u4ef6\u3002\u8bf7\u628a sample.json \u548c index.html \u653e\u5728\u540c\u4e00\u6587\u4ef6\u5939\u3002"}
     </script>
     <script>
+      // Embedded by scripts/sync-locales.mjs so even standalone pages can switch languages offline.
+      const { t, setMessage } = (() => {
+        const language = document.getElementById('language');
+        const preference = 'filebox.examples.language';
+        const translations = JSON.parse(document.getElementById('messages-zh-Hans').textContent);
+        const labels = new Map();
+        const attributes = [];
+
+        function t(english, values) {
+          const text = document.documentElement.lang === 'zh-CN' && Object.hasOwn(translations, english)
+            ? translations[english] : english;
+          if (!values) return text;
+          return text.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
+        }
+
+        // Retain the message and its arguments, never repeat the action to translate its result.
+        function setMessage(node, english, values) {
+          labels.set(node, { english, values });
+          node.textContent = t(english, values);
+        }
+
+        for (const node of document.querySelectorAll('[data-i18n]')) {
+          labels.set(node, { english: node.textContent.trim().replace(/\s+/g, ' ') });
+        }
+        for (const [name, attr] of [['alt', 'alt'], ['label', 'aria-label']]) {
+          for (const node of document.querySelectorAll('[data-i18n-' + name + ']')) {
+            attributes.push({ node, attr, english: node.getAttribute(attr) });
+          }
+        }
+
+        function applyLanguage() {
+          const locale = language.value === 'auto'
+            ? window.FileBox?.env?.language || navigator.language
+            : language.value;
+          document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+          for (const [node, { english, values }] of labels) node.textContent = t(english, values);
+          for (const { node, attr, english } of attributes) node.setAttribute(attr, t(english));
+          window.dispatchEvent(new Event('demo:language'));
+        }
+
+        try {
+          const saved = localStorage.getItem(preference);
+          if (saved === 'en' || saved === 'zh') language.value = saved;
+        } catch {
+          // Keep following the environment when storage is unavailable.
+        }
+        language.onchange = () => {
+          try {
+            localStorage.setItem(preference, language.value);
+          } catch {
+            // Apply the selection for this visit.
+          }
+          applyLanguage();
+        };
+        window.addEventListener('filebox:envchange', applyLanguage);
+        applyLanguage();
+        return { t, setMessage };
+      })();
+    </script>
+    <!-- locale:end -->
+    <script>
       const byId = (id) => document.getElementById(id);
-      byId('manifest').textContent = byId('filebox-permissions').outerHTML;
-      function report(id, zh, en, error = false) {
+      function report(id, message, error = false, values) {
         const result = byId(id + 'Result');
-        result.dataset.zh = zh;
-        result.dataset.en = en;
-        result.textContent = t(zh, en);
+        setMessage(result, message, values);
         result.classList.toggle('error', error);
       }
+      // Build a separate snippet. The running page always keeps its original startup declaration.
+      const declaration = byId('filebox-permissions');
+      const fields = byId('fields');
+      const snippet = byId('manifest');
+      for (const [key, enabled] of Object.entries(JSON.parse(declaration.textContent))) {
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        const code = document.createElement('code');
+        input.type = 'checkbox';
+        input.name = key;
+        input.checked = enabled;
+        code.textContent = key;
+        label.append(input, code);
+        fields.append(label);
+      }
+      function updateSnippet() {
+        const selected = Array.from(fields.querySelectorAll(':checked'), (input) => [input.name, true]);
+        const script = declaration.cloneNode(false);
+        script.textContent = '\n' + JSON.stringify(Object.fromEntries(selected), null, 2) + '\n';
+        snippet.textContent = script.outerHTML;
+        report('copy', '');
+      }
+      fields.onchange = updateSnippet;
+      updateSnippet();
+      byId('copy').onclick = async () => {
+        const text = snippet.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          if (text === snippet.textContent) report('copy', 'Declaration copied.');
+        } catch {
+          report('copy', 'Select the code above and copy it manually.', true);
+        }
+      };
       byId('network').onclick = async () => {
         if (typeof window.FileBox?.request !== 'function') {
-          return report('network', '请在罐头中打开。', 'Open in FileBox.', true);
+          return report('network', 'Open in FileBox.', true);
         }
         byId('network').disabled = true;
-        report('network', '请求中…', 'Sending…');
+        report('network', 'Sending…');
         try {
           const response = await FileBox.request({
             url: 'https://httpbin.org/get',
@@ -312,22 +378,36 @@
             responseType: 'text',
           });
           const status = 'HTTP ' + response.status;
-          report('network', status, status, !response.ok);
+          report('network', status, !response.ok);
         } catch (error) {
           const reason = error.code || error.name;
-          report('network', '请求失败 · ' + reason, 'Request failed · ' + reason, true);
+          if (reason === 'PERMISSION_REQUIRED') {
+            report('network', 'PERMISSION_REQUIRED · Allow internet access and tap GET again.', true);
+          } else {
+            report('network', 'Request failed · {reason}', true, { reason });
+          }
         } finally {
           byId('network').disabled = false;
         }
       };
       byId('read').onclick = async () => {
+        byId('read').disabled = true;
+        report('read', 'Reading sample.json…');
         try {
           const response = await fetch('./sample.json', { cache: 'no-store' });
-          if (!response.ok) throw new Error('HTTP ' + response.status);
+          // Missing files and missing permission both return 404. Do not infer the grant.
+          if (response.status === 404) {
+            return report('read', 'HTTP 404 · Check read access and the location of sample.json in Console → Network.', true);
+          }
+          if (!response.ok) return report('read', 'HTTP ' + response.status, true);
           const sample = await response.json();
-          report('read', sample.zh, sample.en);
+          if (typeof sample?.message !== 'string') throw new SyntaxError();
+          report('read', sample.message);
         } catch (error) {
-          report('read', '读取失败 · ' + error.message, 'Read failed · ' + error.message, true);
+          if (error.name === 'SyntaxError') report('read', 'Check the format of sample.json.', true);
+          else report('read', 'Read failed · {reason}', true, { reason: error.name });
+        } finally {
+          byId('read').disabled = false;
         }
       };
       byId('save').onclick = () => {
@@ -341,7 +421,7 @@
         link.click();
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 120000);
-        report('save', '已发起下载，请查看下载列表。', 'Download requested. Check Downloads.');
+        report('save', 'Download requested. Check Downloads for the saved file or cancellation.');
       };
     </script>
   </body>

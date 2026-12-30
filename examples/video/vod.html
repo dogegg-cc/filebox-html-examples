@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <title data-en="Video on demand">网络视频播放器</title>
+    <title data-i18n>Video on demand</title>
     <script type="application/json" id="filebox-permissions">
       { "network": true }
     </script>
@@ -487,17 +487,17 @@
         <span>
           FileBox
           <b>/</b>
-          <span data-en="VOD">点播</span>
+          <span data-i18n>VOD</span>
         </span>
-        <select id="language" aria-label="Language / 语言">
-          <option value="auto" data-en="Automatic">自动</option>
-          <option value="zh">简体中文</option>
+        <select id="language" aria-label="Language" data-i18n-label>
+          <option value="auto" data-i18n>Automatic</option>
           <option value="en">English</option>
+          <option value="zh" data-i18n>Simplified Chinese</option>
         </select>
       </nav>
 
       <div class="bar">
-        <h1 data-en="Screening room">放映室</h1>
+        <h1 data-i18n>Screening room</h1>
         <div class="badge" id="env">FileBox</div>
       </div>
       <div class="layout">
@@ -510,12 +510,12 @@
               <div class="kicker num" id="meta"></div>
               <h3 id="title"></h3>
             </div>
-            <button class="watch" id="play"><span data-en="Play">播放</span></button>
+            <button class="watch" id="play"><span data-i18n>Play</span></button>
           </div>
           <p id="notice" hidden></p>
           <div id="collection">
             <div class="section">
-              <h2 id="heading"><span data-en="Episodes">选集</span></h2>
+              <h2 id="heading"><span data-i18n>Episodes</span></h2>
               <small id="count"></small>
             </div>
             <div id="layout" class="segment" style="margin: 0 0 15px"></div>
@@ -525,19 +525,19 @@
         </section>
         <section class="right">
           <div class="section">
-            <h2 data-en="Playback">播放设置</h2>
-            <button id="reset"><span data-en="Reset">重置</span></button>
+            <h2 data-i18n>Playback</h2>
+            <button id="reset"><span data-i18n>Reset</span></button>
           </div>
           <div class="card">
             <div class="quality">
               <div class="row">
-                <span data-en="Initial quality">起始画质</span>
+                <span data-i18n>Initial quality</span>
                 <small class="num" id="pixels"></small>
               </div>
               <div class="segment" id="quality"></div>
             </div>
             <label>
-              <span data-en="Start at">起播位置</span>
+              <span data-i18n>Start at</span>
               <span>
                 <input
                   id="start"
@@ -548,38 +548,36 @@
                   inputmode="decimal"
                   value="0"
                 />
-                <span data-en="s">秒</span>
+                <span data-i18n>s</span>
               </span>
             </label>
             <label>
-              <span data-en="Speed">播放速度</span>
+              <span data-i18n>Speed</span>
               <select id="rate"></select>
             </label>
             <label>
-              <span data-en="Autoplay">自动播放</span>
+              <span data-i18n>Autoplay</span>
               <input id="auto" type="checkbox" checked />
             </label>
             <label>
-              <span data-en="Loop episode">单集循环</span>
+              <span data-i18n>Loop episode</span>
               <input id="loop" type="checkbox" />
             </label>
           </div>
           <div class="section">
-            <h2 data-en="Last session">播放记录</h2>
-            <button id="clear" hidden><span data-en="Clear">清除</span></button>
+            <h2 data-i18n>Last session</h2>
+            <button id="clear" hidden><span data-i18n>Clear</span></button>
           </div>
           <div class="card" id="result">
             <p id="empty">
-              <span data-en="Close the player to see the quality and playback position.">
-                关闭播放器后，这里会显示本次画质和进度。
-              </span>
+              <span data-i18n>Close the player to see the quality and playback position.</span>
             </p>
             <div id="last" hidden>
               <b id="lastName"></b>
               <p id="lastInfo"></p>
-              <button id="resume"><span data-en="Resume">继续播放</span></button>
+              <button id="resume"><span data-i18n>Resume</span></button>
               <details>
-                <summary data-en="View response">查看返回参数</summary>
+                <summary data-i18n>View response</summary>
                 <pre id="raw"></pre>
               </details>
             </div>
@@ -587,45 +585,75 @@
         </section>
       </div>
       <footer>
-        <span data-en="Silent MP4 clips from Pexels. The Apple Bip Bop HLS stream includes test tones.">
-          MP4 风景短片由 Pexels 提供，均为无声视频。HLS 使用 Apple 的 Bip Bop 测试流，含提示音。
-        </span>
+        <span data-i18n>Silent MP4 clips from Pexels. The Apple Bip Bop HLS stream includes test tones.</span>
       </footer>
     </main>
+    <!-- locale:start -->
+    <!-- Generated from locales/zh-Hans.json and scripts/i18n.js. -->
+    <script type="application/json" id="messages-zh-Hans">
+      {"Automatic":"\u81ea\u52a8","Language":"\u8bed\u8a00","Simplified Chinese":"\u7b80\u4f53\u4e2d\u6587","Video on demand":"\u7f51\u7edc\u89c6\u9891\u64ad\u653e\u5668","VOD":"\u70b9\u64ad","Screening room":"\u653e\u6620\u5ba4","Play":"\u64ad\u653e","Episodes":"\u9009\u96c6","Playback":"\u64ad\u653e\u8bbe\u7f6e","Reset":"\u91cd\u7f6e","Initial quality":"\u8d77\u59cb\u753b\u8d28","Start at":"\u8d77\u64ad\u4f4d\u7f6e","s":"\u79d2","Speed":"\u64ad\u653e\u901f\u5ea6","Autoplay":"\u81ea\u52a8\u64ad\u653e","Loop episode":"\u5355\u96c6\u5faa\u73af","Last session":"\u64ad\u653e\u8bb0\u5f55","Clear":"\u6e05\u9664","Close the player to see the quality and playback position.":"\u5173\u95ed\u64ad\u653e\u5668\u540e\uff0c\u8fd9\u91cc\u4f1a\u663e\u793a\u672c\u6b21\u753b\u8d28\u548c\u8fdb\u5ea6\u3002","Resume":"\u7ee7\u7eed\u64ad\u653e","View response":"\u67e5\u770b\u8fd4\u56de\u53c2\u6570","Silent MP4 clips from Pexels. The Apple Bip Bop HLS stream includes test tones.":"MP4 \u98ce\u666f\u77ed\u7247\u7531 Pexels \u63d0\u4f9b\uff0c\u5747\u4e3a\u65e0\u58f0\u89c6\u9891\u3002HLS \u4f7f\u7528 Apple \u7684 Bip Bop \u6d4b\u8bd5\u6d41\uff0c\u542b\u63d0\u793a\u97f3\u3002","Adaptive":"\u81ea\u9002\u5e94","Auto":"\u81ea\u52a8","Playlist":"\u591a\u96c6\u8fde\u64ad","Single":"\u5355\u96c6\u64ad\u653e","HLS":"HLS \u70b9\u64ad","Tidal coast":"\u6f6e\u6c50\u6d77\u5cb8","Sunset fields":"\u65e5\u843d\u539f\u91ce","Starry peaks":"\u96ea\u5c71\u661f\u6cb3","Plays the next episode automatically. Tap the quality button in the player to change resolution.":"\u8fde\u64ad\u4e0b\u4e00\u96c6\uff0c\u70b9\u51fb\u64ad\u653e\u5668\u4e0b\u65b9\u7684\u753b\u8d28\u6309\u94ae\u53ef\u968f\u65f6\u5207\u6362\u3002","Play just the selected clip. Switch quality or loop the clip.":"\u53ea\u52a0\u8f7d\u9009\u4e2d\u7684\u4e00\u96c6\uff0c\u4fdd\u7559\u753b\u8d28\u5207\u6362\u3002\u53ef\u5f00\u542f\u5355\u96c6\u5faa\u73af\u3002","A 30-minute stream with test tones. Seek to check buffering, or select Auto for adaptive playback.":"\u7ea6 30 \u5206\u949f\uff0c\u542b\u63d0\u793a\u97f3\u3002\u62d6\u52a8\u8fdb\u5ea6\u6761\u53ef\u89c2\u5bdf\u7f13\u51b2\uff0c\u9009\u62e9\u81ea\u52a8\u53ef\u6d4b\u8bd5\u81ea\u9002\u5e94\u753b\u8d28\u3002","List":"\u5217\u8868","Grid":"\u7f51\u683c","30 episodes":"30 \u96c6\u7f51\u683c","Three clips repeat across 30 episodes. Tap the grid in the bottom left to switch episodes.":"\u7528\u4e09\u6bb5\u77ed\u7247\u4ea4\u66ff\u6f14\u793a 30 \u96c6\u3002\u64ad\u653e\u540e\uff0c\u70b9\u5de6\u4e0b\u89d2\u7684\u7f51\u683c\u6309\u94ae\u9009\u96c6\u3002","Layout":"\u9009\u96c6\u6837\u5f0f","30 episodes \u00b7 3 clips":"\u5171 30 \u96c6 \u00b7 3 \u6bb5\u7d20\u6750","3 episodes":"\u5171 3 \u96c6","Ep. {number} \u00b7 ":"\u7b2c {number} \u96c6 \u00b7 ","Closed":"\u5df2\u5173\u95ed","Ended":"\u5df2\u64ad\u5b8c","Playback failed":"\u64ad\u653e\u5931\u8d25","Play again":"\u91cd\u65b0\u64ad\u653e","Resume at {time}":"\u4ece {time} \u7ee7\u7eed\u64ad\u653e","Open this file in a version of FileBox with FileBox.video.open.":"\u8bf7\u5728\u652f\u6301 FileBox.video.open \u7684\u6587\u4ef6\u7f50\u5934\u4e2d\u6253\u5f00\u8fd9\u4e2a HTML \u6587\u4ef6\u3002","Enter a start time between 0 and ":"\u8d77\u64ad\u4f4d\u7f6e\u8bf7\u586b\u5199 0 \u81f3 "," seconds.":" \u79d2\u3002","Video unavailable. Try another quality or source.":"\u89c6\u9891\u52a0\u8f7d\u5931\u8d25\uff0c\u53ef\u5207\u6362\u753b\u8d28\u6216\u8bd5\u8bd5\u53e6\u4e00\u4e2a\u89c6\u9891\u6e90\u3002","Allow internet access, then tap Play again.":"\u8bf7\u5141\u8bb8\u8054\u7f51\uff0c\u6388\u6743\u540e\u518d\u70b9\u4e00\u6b21\u64ad\u653e\u3002","Close the current dialog and try again.":"\u8bf7\u5173\u95ed\u5f53\u524d\u5f39\u7a97\u540e\u91cd\u8bd5\u3002","Playback canceled.":"\u672c\u6b21\u64ad\u653e\u5df2\u53d6\u6d88\u3002","Tap Play directly.":"\u8bf7\u76f4\u63a5\u70b9\u51fb\u64ad\u653e\u6309\u94ae\u3002","Invalid playback options.":"\u64ad\u653e\u53c2\u6570\u65e0\u6548\u3002","Playback failed \u00b7 ":"\u64ad\u653e\u5931\u8d25 \u00b7 ","FileBox required":"\u9700\u8981\u6587\u4ef6\u7f50\u5934","Open in FileBox with the network video player.":"\u8bf7\u7528\u5e26\u6709\u7f51\u7edc\u89c6\u9891\u64ad\u653e\u5668\u7684\u6587\u4ef6\u7f50\u5934\u6253\u5f00\u672c\u6587\u4ef6\u3002"}
+    </script>
     <script>
-      // Keep language selection available without loading a separate script.
-      const language = document.getElementById('language');
-      const languageKey = 'filebox.examples.language';
-      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
-      try {
-        const saved = localStorage.getItem(languageKey);
-        if (saved === 'en' || saved === 'zh') language.value = saved;
-      } catch {
-        /* Storage is optional. */
-      }
-      function applyLanguage() {
-        const locale =
-          language.value === 'auto'
+      // Embedded by scripts/sync-locales.mjs so even standalone pages can switch languages offline.
+      const { t, setMessage } = (() => {
+        const language = document.getElementById('language');
+        const preference = 'filebox.examples.language';
+        const translations = JSON.parse(document.getElementById('messages-zh-Hans').textContent);
+        const labels = new Map();
+        const attributes = [];
+
+        function t(english, values) {
+          const text = document.documentElement.lang === 'zh-CN' && Object.hasOwn(translations, english)
+            ? translations[english] : english;
+          if (!values) return text;
+          return text.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
+        }
+
+        // Retain the message and its arguments, never repeat the action to translate its result.
+        function setMessage(node, english, values) {
+          labels.set(node, { english, values });
+          node.textContent = t(english, values);
+        }
+
+        for (const node of document.querySelectorAll('[data-i18n]')) {
+          labels.set(node, { english: node.textContent.trim().replace(/\s+/g, ' ') });
+        }
+        for (const [name, attr] of [['alt', 'alt'], ['label', 'aria-label']]) {
+          for (const node of document.querySelectorAll('[data-i18n-' + name + ']')) {
+            attributes.push({ node, attr, english: node.getAttribute(attr) });
+          }
+        }
+
+        function applyLanguage() {
+          const locale = language.value === 'auto'
             ? window.FileBox?.env?.language || navigator.language
             : language.value;
-        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
-        for (const node of document.querySelectorAll('[data-en]')) {
-          node.dataset.zh ??= node.textContent;
-          node.textContent = t(node.dataset.zh, node.dataset.en);
+          document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+          for (const [node, { english, values }] of labels) node.textContent = t(english, values);
+          for (const { node, attr, english } of attributes) node.setAttribute(attr, t(english));
+          window.dispatchEvent(new Event('demo:language'));
         }
-        window.dispatchEvent(new Event('demo:language'));
-      }
-      language.onchange = () => {
+
         try {
-          localStorage.setItem(languageKey, language.value);
+          const saved = localStorage.getItem(preference);
+          if (saved === 'en' || saved === 'zh') language.value = saved;
         } catch {
-          /* Use the selection for this visit. */
+          // Keep following the environment when storage is unavailable.
         }
+        language.onchange = () => {
+          try {
+            localStorage.setItem(preference, language.value);
+          } catch {
+            // Apply the selection for this visit.
+          }
+          applyLanguage();
+        };
+        window.addEventListener('filebox:envchange', applyLanguage);
         applyLanguage();
-      };
-      window.addEventListener('filebox:envchange', applyLanguage);
-      applyLanguage();
+        return { t, setMessage };
+      })();
     </script>
+    <!-- locale:end -->
     <script>
       'use strict';
       let posters;
@@ -639,17 +667,17 @@
         720: '1280 × 720',
         1080: '1920 × 1080',
         get auto() {
-          return t('自适应', 'Adaptive');
+          return t('Adaptive');
         },
       };
-      const tag = (id) => (id === 'auto' ? t('自动', 'Auto') : id + 'P');
+      const tag = (id) => (id === 'auto' ? t('Auto') : id + 'P');
       const qualityLevels = ['540', '720', '1080'];
-      const types = () => [t('多集连播', 'Playlist'), t('单集播放', 'Single'), t('HLS 点播', 'HLS')];
+      const types = () => [t('Playlist'), t('Single'), t('HLS')];
       const clips = [
         {
           id: 1409899,
           get title() {
-            return t('潮汐海岸', 'Tidal coast');
+            return t('Tidal coast');
           },
           duration: 21.12,
           levels: qualityLevels,
@@ -657,7 +685,7 @@
         {
           id: 856973,
           get title() {
-            return t('日落原野', 'Sunset fields');
+            return t('Sunset fields');
           },
           duration: 13.68,
           levels: qualityLevels,
@@ -665,7 +693,7 @@
         {
           id: 857195,
           get title() {
-            return t('雪山星河', 'Starry peaks');
+            return t('Starry peaks');
           },
           duration: 6.72,
           levels: ['360', '540', '720'],
@@ -680,23 +708,14 @@
         1080: 'gear5/prog_index.m3u8',
       };
       const modes = () => [
-        t(
-          '连播下一集，点击播放器下方的画质按钮可随时切换。',
-          'Plays the next episode automatically. Tap the quality button in the player to change resolution.',
-        ),
-        t(
-          '只加载选中的一集，保留画质切换。可开启单集循环。',
-          'Play just the selected clip. Switch quality or loop the clip.',
-        ),
-        t(
-          '约 30 分钟，含提示音。拖动进度条可观察缓冲，选择自动可测试自适应画质。',
-          'A 30-minute stream with test tones. Seek to check buffering, or select Auto for adaptive playback.',
-        ),
+        t('Plays the next episode automatically. Tap the quality button in the player to change resolution.'),
+        t('Play just the selected clip. Switch quality or loop the clip.'),
+        t('A 30-minute stream with test tones. Seek to check buffering, or select Auto for adaptive playback.'),
       ];
       const layouts = () => [
-        ['list', t('列表', 'List')],
-        ['grid', t('网格', 'Grid')],
-        ['series', t('30 集网格', '30 episodes')],
+        ['list', t('List')],
+        ['grid', t('Grid')],
+        ['series', t('30 episodes')],
       ];
       let layout = 'grid';
       let mode = 0,
@@ -770,15 +789,12 @@
           '   ·   ' +
           clock(Math.round(c.duration));
         $('guide').textContent = series()
-          ? t(
-              '用三段短片交替演示 30 集。播放后，点左下角的网格按钮选集。',
-              'Three clips repeat across 30 episodes. Tap the grid in the bottom left to switch episodes.',
-            )
+          ? t('Three clips repeat across 30 episodes. Tap the grid in the bottom left to switch episodes.')
           : modes()[mode];
-        $('heading').textContent = mode === 0 ? t('选集样式', 'Layout') : t('选集', 'Episodes');
+        $('heading').textContent = mode === 0 ? t('Layout') : t('Episodes');
         $('count').textContent = series()
-          ? t('共 30 集 · 3 段素材', '30 episodes · 3 clips')
-          : t('共 3 集', '3 episodes');
+          ? t('30 episodes · 3 clips')
+          : t('3 episodes');
         $('collection').hidden = mode === 2;
         $('cover').hidden = mode === 2;
         document.querySelector('.wave').hidden = mode !== 2;
@@ -840,7 +856,7 @@
         const { i, r, m } = recent;
         $('lastName').textContent =
           (recent.m === 0 && recent.layout === 'series'
-            ? t('第 ', 'Ep. ') + (r.index + 1) + t(' 集 · ', ' · ')
+            ? t('Ep. {number} · ', { number: r.index + 1 })
             : '') +
           clips[i].title +
           ' · ' +
@@ -853,24 +869,21 @@
           clock(r.duration) +
           ' · ' +
           ({
-            closed: t('已关闭', 'Closed'),
-            ended: t('已播完', 'Ended'),
-            failed: t('播放失败', 'Playback failed'),
+            closed: t('Closed'),
+            ended: t('Ended'),
+            failed: t('Playback failed'),
           }[r.reason] || r.reason);
         $('raw').textContent = JSON.stringify(r, null, 2);
         $('resume').textContent =
           r.ended || r.reason === 'failed'
-            ? t('重新播放', 'Play again')
-            : t('从 ', 'Resume at ') + clock(r.currentTime) + t(' 继续播放', '');
+            ? t('Play again')
+            : t('Resume at {time}', { time: clock(r.currentTime) });
       }
       async function play() {
         if (busy) return;
         if (!supported) {
           labelStatus(
-            t(
-              '请在支持 FileBox.video.open 的文件罐头中打开这个 HTML 文件。',
-              'Open this file in a version of FileBox with FileBox.video.open.',
-            ),
+            t('Open this file in a version of FileBox with FileBox.video.open.'),
           );
           return;
         }
@@ -879,9 +892,9 @@
           start = $('start').valueAsNumber;
         if (!Number.isFinite(start) || start < 0 || start > Number($('start').max)) {
           labelStatus(
-            t('起播位置请填写 0 至 ', 'Enter a start time between 0 and ') +
+            t('Enter a start time between 0 and ') +
               $('start').max +
-              t(' 秒。', ' seconds.'),
+              t(' seconds.'),
           );
           return;
         }
@@ -893,7 +906,7 @@
                 playlist: Array.from({ length: series() ? 30 : 3 }, (_, n) => {
                   const episode = optionsFor(n % 3, level);
                   if (series())
-                    episode.title = t('第 ', 'Ep. ') + (n + 1) + t(' 集 · ', ' · ') + episode.title;
+                    episode.title = t('Ep. {number} · ', { number: n + 1 }) + episode.title;
                   return episode;
                 }),
               }
@@ -922,23 +935,17 @@
           } catch {}
           if (r.reason === 'failed')
             labelStatus(
-              t(
-                '视频加载失败，可切换画质或试试另一个视频源。',
-                'Video unavailable. Try another quality or source.',
-              ),
+              t('Video unavailable. Try another quality or source.'),
             );
         } catch (e) {
           labelStatus(
             {
-              PERMISSION_REQUIRED: t(
-                '请允许联网，授权后再点一次播放。',
-                'Allow internet access, then tap Play again.',
-              ),
-              BUSY: t('请关闭当前弹窗后重试。', 'Close the current dialog and try again.'),
-              CANCELLED: t('本次播放已取消。', 'Playback canceled.'),
-              USER_GESTURE_REQUIRED: t('请直接点击播放按钮。', 'Tap Play directly.'),
-              INVALID_REQUEST: t('播放参数无效。', 'Invalid playback options.'),
-            }[e.code] || t('播放失败 · ', 'Playback failed · ') + (e.code || e.message),
+              PERMISSION_REQUIRED: t('Allow internet access, then tap Play again.'),
+              BUSY: t('Close the current dialog and try again.'),
+              CANCELLED: t('Playback canceled.'),
+              USER_GESTURE_REQUIRED: t('Tap Play directly.'),
+              INVALID_REQUEST: t('Invalid playback options.'),
+            }[e.code] || t('Playback failed · ') + (e.code || e.message),
           );
         } finally {
           busy = false;
@@ -1004,14 +1011,11 @@
         function refreshView() {
           $('env').textContent = supported
             ? 'FileBox ' + (env?.appVersion || '')
-            : t('需要文件罐头', 'FileBox required');
+            : t('FileBox required');
           $('env').classList.toggle('off', !supported);
           if (!supported)
             labelStatus(
-              t(
-                '请用带有网络视频播放器的文件罐头打开本文件。',
-                'Open in FileBox with the network video player.',
-              ),
+              t('Open in FileBox with the network video player.'),
             );
           else labelStatus('');
           Array.from($('episodes').children).forEach((node, i) => {

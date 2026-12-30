@@ -12,7 +12,7 @@ export function wireNetwork(report) {
     if (key === 'js') clearInterval(clock);
     all.disabled = button.disabled = true;
     output.dataset.state = 'running';
-    output.textContent = t('请求中…', 'Requesting…');
+    output.textContent = t('Requesting…');
     report[key] = { state: 'running' };
     try {
       const result = await (initial ? first[key] : run(key));
@@ -21,7 +21,7 @@ export function wireNetwork(report) {
       if (key === 'js' && result.state === 'pass' && !result.policyBlocked) {
         const tick = () => {
           output.textContent =
-            t('执行成功 · ', 'Running · ') + window.dayjs().format('HH:mm:ss') + ' · ' + result.elapsed;
+            t('Running · ') + window.dayjs().format('HH:mm:ss') + ' · ' + result.elapsed;
         };
         tick();
         clock = setInterval(tick, 1000);
@@ -29,7 +29,7 @@ export function wireNetwork(report) {
         output.textContent = result.message + ' · ' + result.elapsed;
       }
     } finally {
-      button.textContent = output.dataset.state === 'pass' ? t('重测', 'Retest') : t('重试', 'Retry');
+      button.textContent = output.dataset.state === 'pass' ? t('Retest') : t('Retry');
       button.disabled = false;
       all.disabled = buttons.some((b) => b.disabled);
     }
@@ -42,12 +42,12 @@ export function wireNetwork(report) {
       if (!result) continue;
       const output = document.getElementById(key + 'Out');
       if (result.state === 'running') {
-        output.textContent = t('请求中…', 'Requesting…');
+        output.textContent = t('Requesting…');
         continue;
       }
       if (key !== 'js' || result.state !== 'pass' || result.policyBlocked)
         output.textContent = result.message + ' · ' + result.elapsed;
-      button.textContent = result.state === 'pass' ? t('重测', 'Retest') : t('重试', 'Retry');
+      button.textContent = result.state === 'pass' ? t('Retest') : t('Retry');
     }
   });
   for (const button of buttons) {

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="no-referrer" />
-    <title data-en="Native HTTP requests">原生网络请求</title>
+    <title data-i18n>Native HTTP requests</title>
 
     <script type="application/json" id="filebox-permissions">
       { "network": true }
@@ -202,46 +202,32 @@
       <span>
         FileBox
         <b>/</b>
-        <span data-en="HTTP">HTTP</span>
+        <span>HTTP</span>
       </span>
-      <select id="language" aria-label="Language / 语言">
-        <option value="auto" data-en="Automatic">自动</option>
-        <option value="zh">简体中文</option>
+      <select id="language" aria-label="Language" data-i18n-label>
+        <option value="auto" data-i18n>Automatic</option>
         <option value="en">English</option>
+        <option value="zh" data-i18n>Simplified Chinese</option>
       </select>
     </nav>
-    <h1 data-en="Native HTTP requests">原生网络请求</h1>
-    <p
-      data-en="Tap Send to test against httpbin.org. Use sample data only. Do not enter personal information or secrets."
-    >
-      点击发送后，示例会向 httpbin.org 发送测试数据。请勿输入个人信息或密钥。
-    </p>
+    <h1 data-i18n>Native HTTP requests</h1>
+    <p data-i18n>Tap Send to test against httpbin.org. Use sample data only. Do not enter personal information or secrets.</p>
     <section>
-      <label for="preset" data-en="Example">请求示例</label>
+      <label for="preset" data-i18n>Example</label>
       <select id="preset">
-        <option value="anything" data-en="Echo parameters">参数回显</option>
-        <option value="gzip" data-en="gzip · JSON response">gzip · JSON 响应</option>
-        <option value="brotli" data-en="Brotli · JSON response">Brotli · JSON 响应</option>
-        <option value="batch" data-en="Request queue · 6 GETs">并发排队 · 6 个 GET 请求</option>
-        <option value="delay/5" data-en="5-second delay">延迟 5 秒</option>
-        <option value="relative-redirect/1" data-en="Redirect">重定向</option>
-        <option value="html" data-en="HTML response">HTML 响应</option>
-        <option value="status/404" data-en="HTTP 404">HTTP 404</option>
+        <option value="anything" data-i18n>Echo parameters</option>
+        <option value="gzip" data-i18n>gzip · JSON response</option>
+        <option value="brotli" data-i18n>Brotli · JSON response</option>
+        <option value="batch" data-i18n>Request queue · 6 GETs</option>
+        <option value="delay/5" data-i18n>5-second delay</option>
+        <option value="relative-redirect/1" data-i18n>Redirect</option>
+        <option value="html" data-i18n>HTML response</option>
+        <option value="status/404">HTTP 404</option>
       </select>
-      <p id="batchNote" hidden
-        data-en="Send six GET requests at once. FileBox runs up to four at a time and queues the rest. Timings include the wait. Cancel stops pending and running requests.">
-        一次提交 6 个 GET 请求，罐头最多同时执行 4 个，其余排队。耗时包含排队时间。点击「取消」可同时取消排队和执行中的请求。
-      </p>
-      <p id="compressionNote" hidden
-        data-en="FileBox decodes gzip and Brotli automatically. Check the JSON for gzipped or brotli. Proxies can change the encoding in transit.">
-        罐头会自动解压 gzip 和 Brotli 响应。请查看 JSON 中的 gzipped 或 brotli 字段。代理可能改变实际传输编码。
-      </p>
-      <p id="textNote" hidden
-        data-en="For HTML, try text first, then json. Invalid JSON raises SyntaxError before the caller receives the status. For HTTP 404, use text to inspect the response."
-      >
-        选择 HTML 响应，先用 text，再切换到 json。正文不是有效 JSON 时，调用方会在取得状态码前收到 SyntaxError。查看 HTTP 404 时请使用 text。
-      </p>
-      <label for="method" data-en="Method">方法</label>
+      <p id="batchNote" hidden data-i18n>Send six GET requests at once. FileBox runs up to four at a time and queues the rest. Timings include the wait. Cancel stops pending and running requests.</p>
+      <p id="compressionNote" hidden data-i18n>FileBox decodes gzip and Brotli automatically. Check the JSON for gzipped or brotli. Proxies can change the encoding in transit.</p>
+      <p id="textNote" hidden data-i18n>For HTML, try text first, then json. Invalid JSON raises SyntaxError before the caller receives the status. For HTTP 404, use text to inspect the response.</p>
+      <label for="method" data-i18n>Method</label>
       <select id="method">
         <option>GET</option>
         <option>HEAD</option>
@@ -252,14 +238,12 @@
         <option>OPTIONS</option>
       </select>
       <div id="query">
-        <label for="sample" data-en="Sample text">测试文字</label>
+        <label for="sample" data-i18n>Sample text</label>
         <input type="text" id="sample" maxlength="120" value="Hello FileBox" />
-        <p data-en="To test page recovery, cancel the startup prompt, edit the sample text, then allow internet access from the banner. Check the text after reload. Tap Send to submit.">
-          测试页面恢复时，先取消启动时的联网申请，修改测试文字，再从顶部提示条允许联网。重载后检查文字是否保留。点击「发送」才会提交。
-        </p>
+        <p data-i18n>To test page recovery, cancel the startup prompt, edit the sample text, then allow internet access from the banner. Check the text after reload. Tap Send to submit.</p>
       </div>
       <div id="payload" hidden>
-        <label for="encoding" data-en="Body">请求体</label>
+        <label for="encoding" data-i18n>Body</label>
         <select id="encoding">
           <option value="json">JSON</option>
           <option value="text">Text</option>
@@ -267,22 +251,20 @@
           <option value="multipart">FormData · demo.txt</option>
         </select>
         <p id="uploadNote" hidden>
-          <span data-en="Only a generated demo.txt is attached. FileBox asks for upload approval.">
-            仅附加现场生成的 demo.txt。罐头会请求上传确认。
-          </span>
+          <span data-i18n>Only a generated demo.txt is attached. FileBox asks for upload approval.</span>
         </p>
       </div>
       <details>
-        <summary data-en="Options">请求配置</summary>
-        <label for="timeout" data-en="Timeout (ms)">超时（毫秒）</label>
+        <summary data-i18n>Options</summary>
+        <label for="timeout" data-i18n>Timeout (ms)</label>
         <input type="number" min="1000" max="30000" step="1" id="timeout" value="15000" />
-        <label for="redirect" data-en="Redirect">重定向</label>
+        <label for="redirect" data-i18n>Redirect</label>
         <select id="redirect">
           <option>follow</option>
           <option>manual</option>
           <option>error</option>
         </select>
-        <label for="responseType" data-en="Response type">响应类型</label>
+        <label for="responseType" data-i18n>Response type</label>
         <select id="responseType">
           <option>json</option>
           <option>text</option>
@@ -292,60 +274,90 @@
       </details>
     </section>
     <section>
-      <h2 data-en="Request options">请求参数</h2>
+      <h2 data-i18n>Request options</h2>
       <pre id="args"></pre>
       <div class="actions">
-        <button class="primary" id="send"><span data-en="Send">发送</span></button>
-        <button id="cancel" disabled><span data-en="Cancel">取消</span></button>
+        <button class="primary" id="send"><span data-i18n>Send</span></button>
+        <button id="cancel" disabled><span data-i18n>Cancel</span></button>
       </div>
       <output id="status"></output>
     </section>
     <section>
-      <h2 data-en="Response">响应</h2>
+      <h2 data-i18n>Response</h2>
       <pre id="response">—</pre>
     </section>
-    <script>
-      // Keep language selection available without loading a separate script.
-      const language = document.getElementById('language');
-      const languageKey = 'filebox.examples.language';
-      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
-      try {
-        const saved = localStorage.getItem(languageKey);
-        if (saved === 'en' || saved === 'zh') language.value = saved;
-      } catch {
-        /* Storage is optional. */
-      }
-      function applyLanguage() {
-        const locale =
-          language.value === 'auto'
-            ? window.FileBox?.env?.language || navigator.language
-            : language.value;
-        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
-        for (const node of document.querySelectorAll('[data-en]')) {
-          node.dataset.zh ??= node.textContent;
-          node.textContent = t(node.dataset.zh, node.dataset.en);
-        }
-        window.dispatchEvent(new Event('demo:language'));
-      }
-      language.onchange = () => {
-        try {
-          localStorage.setItem(languageKey, language.value);
-        } catch {
-          /* Use the selection for this visit. */
-        }
-        applyLanguage();
-      };
-      window.addEventListener('filebox:envchange', applyLanguage);
-      applyLanguage();
+    <!-- locale:start -->
+    <!-- Generated from locales/zh-Hans.json and scripts/i18n.js. -->
+    <script type="application/json" id="messages-zh-Hans">
+      {"Automatic":"\u81ea\u52a8","Language":"\u8bed\u8a00","Simplified Chinese":"\u7b80\u4f53\u4e2d\u6587","Native HTTP requests":"\u539f\u751f\u7f51\u7edc\u8bf7\u6c42","Tap Send to test against httpbin.org. Use sample data only. Do not enter personal information or secrets.":"\u70b9\u51fb\u53d1\u9001\u540e\uff0c\u793a\u4f8b\u4f1a\u5411 httpbin.org \u53d1\u9001\u6d4b\u8bd5\u6570\u636e\u3002\u8bf7\u52ff\u8f93\u5165\u4e2a\u4eba\u4fe1\u606f\u6216\u5bc6\u94a5\u3002","Example":"\u8bf7\u6c42\u793a\u4f8b","Echo parameters":"\u53c2\u6570\u56de\u663e","gzip \u00b7 JSON response":"gzip \u00b7 JSON \u54cd\u5e94","Brotli \u00b7 JSON response":"Brotli \u00b7 JSON \u54cd\u5e94","Request queue \u00b7 6 GETs":"\u5e76\u53d1\u6392\u961f \u00b7 6 \u4e2a GET \u8bf7\u6c42","5-second delay":"\u5ef6\u8fdf 5 \u79d2","Redirect":"\u91cd\u5b9a\u5411","HTML response":"HTML \u54cd\u5e94","Send six GET requests at once. FileBox runs up to four at a time and queues the rest. Timings include the wait. Cancel stops pending and running requests.":"\u4e00\u6b21\u63d0\u4ea4 6 \u4e2a GET \u8bf7\u6c42\uff0c\u7f50\u5934\u6700\u591a\u540c\u65f6\u6267\u884c 4 \u4e2a\uff0c\u5176\u4f59\u6392\u961f\u3002\u8017\u65f6\u5305\u542b\u6392\u961f\u65f6\u95f4\u3002\u70b9\u51fb\u300c\u53d6\u6d88\u300d\u53ef\u540c\u65f6\u53d6\u6d88\u6392\u961f\u548c\u6267\u884c\u4e2d\u7684\u8bf7\u6c42\u3002","FileBox decodes gzip and Brotli automatically. Check the JSON for gzipped or brotli. Proxies can change the encoding in transit.":"\u7f50\u5934\u4f1a\u81ea\u52a8\u89e3\u538b gzip \u548c Brotli \u54cd\u5e94\u3002\u8bf7\u67e5\u770b JSON \u4e2d\u7684 gzipped \u6216 brotli \u5b57\u6bb5\u3002\u4ee3\u7406\u53ef\u80fd\u6539\u53d8\u5b9e\u9645\u4f20\u8f93\u7f16\u7801\u3002","For HTML, try text first, then json. Invalid JSON raises SyntaxError before the caller receives the status. For HTTP 404, use text to inspect the response.":"\u9009\u62e9 HTML \u54cd\u5e94\uff0c\u5148\u7528 text\uff0c\u518d\u5207\u6362\u5230 json\u3002\u6b63\u6587\u4e0d\u662f\u6709\u6548 JSON \u65f6\uff0c\u8c03\u7528\u65b9\u4f1a\u5728\u53d6\u5f97\u72b6\u6001\u7801\u524d\u6536\u5230 SyntaxError\u3002\u67e5\u770b HTTP 404 \u65f6\u8bf7\u4f7f\u7528 text\u3002","Method":"\u65b9\u6cd5","Sample text":"\u6d4b\u8bd5\u6587\u5b57","To test page recovery, cancel the startup prompt, edit the sample text, then allow internet access from the banner. Check the text after reload. Tap Send to submit.":"\u6d4b\u8bd5\u9875\u9762\u6062\u590d\u65f6\uff0c\u5148\u53d6\u6d88\u542f\u52a8\u65f6\u7684\u8054\u7f51\u7533\u8bf7\uff0c\u4fee\u6539\u6d4b\u8bd5\u6587\u5b57\uff0c\u518d\u4ece\u9876\u90e8\u63d0\u793a\u6761\u5141\u8bb8\u8054\u7f51\u3002\u91cd\u8f7d\u540e\u68c0\u67e5\u6587\u5b57\u662f\u5426\u4fdd\u7559\u3002\u70b9\u51fb\u300c\u53d1\u9001\u300d\u624d\u4f1a\u63d0\u4ea4\u3002","Body":"\u8bf7\u6c42\u4f53","Only a generated demo.txt is attached. FileBox asks for upload approval.":"\u4ec5\u9644\u52a0\u73b0\u573a\u751f\u6210\u7684 demo.txt\u3002\u7f50\u5934\u4f1a\u8bf7\u6c42\u4e0a\u4f20\u786e\u8ba4\u3002","Options":"\u8bf7\u6c42\u914d\u7f6e","Timeout (ms)":"\u8d85\u65f6\uff08\u6beb\u79d2\uff09","Response type":"\u54cd\u5e94\u7c7b\u578b","Request options":"\u8bf7\u6c42\u53c2\u6570","Send":"\u53d1\u9001","Cancel":"\u53d6\u6d88","Response":"\u54cd\u5e94","Canceled \u00b7 {count} succeeded":"\u5df2\u53d6\u6d88 \u00b7 \u6210\u529f {count}","{count} succeeded":"\u6210\u529f {count}","Use an integer from 1000 to 30000 ms.":"\u8d85\u65f6\u5e94\u4e3a 1000 \u5230 30000 \u7684\u6574\u6570\u3002","Open in FileBox with native HTTP support.":"\u8bf7\u5728\u652f\u6301\u539f\u751f\u8bf7\u6c42\u7684\u7f50\u5934\u4e2d\u6253\u5f00\u3002","The request changed. Review the parameters and tap Send again.":"\u8bf7\u6c42\u53c2\u6570\u5df2\u66f4\u65b0\u3002\u8bf7\u6838\u5bf9\u540e\u518d\u6b21\u70b9\u51fb\u300c\u53d1\u9001\u300d\u3002","Sending\u2026":"\u8bf7\u6c42\u4e2d\u2026","Canceled.":"\u5df2\u53d6\u6d88\u3002","SyntaxError \u00b7 Invalid JSON. Switch to text and try again.":"SyntaxError \u00b7 \u6b63\u6587\u65e0\u6cd5\u89e3\u6790\u4e3a JSON\u3002\u8bf7\u5207\u6362\u4e3a text \u540e\u91cd\u8bd5\u3002","Allow internet access and send again.":"\u5141\u8bb8\u8054\u7f51\u540e\u8bf7\u91cd\u65b0\u53d1\u9001\u3002","Request failed \u00b7 {reason}":"\u8bf7\u6c42\u5931\u8d25 \u00b7 {reason}"}
     </script>
     <script>
+      // Embedded by scripts/sync-locales.mjs so even standalone pages can switch languages offline.
+      const { t, setMessage } = (() => {
+        const language = document.getElementById('language');
+        const preference = 'filebox.examples.language';
+        const translations = JSON.parse(document.getElementById('messages-zh-Hans').textContent);
+        const labels = new Map();
+        const attributes = [];
+
+        function t(english, values) {
+          const text = document.documentElement.lang === 'zh-CN' && Object.hasOwn(translations, english)
+            ? translations[english] : english;
+          if (!values) return text;
+          return text.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
+        }
+
+        // Retain the message and its arguments, never repeat the action to translate its result.
+        function setMessage(node, english, values) {
+          labels.set(node, { english, values });
+          node.textContent = t(english, values);
+        }
+
+        for (const node of document.querySelectorAll('[data-i18n]')) {
+          labels.set(node, { english: node.textContent.trim().replace(/\s+/g, ' ') });
+        }
+        for (const [name, attr] of [['alt', 'alt'], ['label', 'aria-label']]) {
+          for (const node of document.querySelectorAll('[data-i18n-' + name + ']')) {
+            attributes.push({ node, attr, english: node.getAttribute(attr) });
+          }
+        }
+
+        function applyLanguage() {
+          const locale = language.value === 'auto'
+            ? window.FileBox?.env?.language || navigator.language
+            : language.value;
+          document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+          for (const [node, { english, values }] of labels) node.textContent = t(english, values);
+          for (const { node, attr, english } of attributes) node.setAttribute(attr, t(english));
+          window.dispatchEvent(new Event('demo:language'));
+        }
+
+        try {
+          const saved = localStorage.getItem(preference);
+          if (saved === 'en' || saved === 'zh') language.value = saved;
+        } catch {
+          // Keep following the environment when storage is unavailable.
+        }
+        language.onchange = () => {
+          try {
+            localStorage.setItem(preference, language.value);
+          } catch {
+            // Apply the selection for this visit.
+          }
+          applyLanguage();
+        };
+        window.addEventListener('filebox:envchange', applyLanguage);
+        applyLanguage();
+        return { t, setMessage };
+      })();
+    </script>
+    <!-- locale:end -->
+    <script>
       const byId = (id) => document.getElementById(id);
-      function statusText(zh, en, error = false) {
+      function statusText(message, error = false, values) {
         const out = byId('status');
         out.classList.toggle('error', error);
-        out.dataset.zh = zh;
-        out.dataset.en = en;
-        out.textContent = t(zh, en);
+        setMessage(out, message, values);
       }
 
       const preset = byId('preset'),
@@ -444,41 +456,30 @@
         );
         byId('response').textContent = format(results);
         const count = results.filter((item) => item.ok).length + '/' + entries.length;
-        if (signal.aborted) statusText('已取消 · 成功 ' + count, 'Canceled · ' + count + ' succeeded');
-        else statusText('成功 ' + count, count + ' succeeded', results.some((item) => !item.ok));
+        if (signal.aborted) statusText('Canceled · {count} succeeded', false, { count });
+        else statusText('{count} succeeded', results.some((item) => !item.ok), { count });
       }
       byId('send').onclick = async () => {
         const entries = requests();
         const options = entries[0];
         if (!byId('timeout').checkValidity() || !Number.isInteger(options.timeout))
-          return statusText(
-            '超时应为 1000 到 30000 的整数。',
-            'Use an integer from 1000 to 30000 ms.',
-            true,
-          );
+          return statusText('Use an integer from 1000 to 30000 ms.', true);
         if (
           typeof window.FileBox?.request !== 'function' ||
           (options.body !== undefined && !FileBox.request.supportsBody)
         )
-          return statusText(
-            '请在支持原生请求的罐头中打开。',
-            'Open in FileBox with native HTTP support.',
-            true,
-          );
+          return statusText('Open in FileBox with native HTTP support.', true);
         // FileBox can restore text after page load without firing an input event.
         if (byId('args').textContent !== formatRequests(entries)) {
           preview();
-          return statusText(
-            '请求参数已更新。请核对后再次点击「发送」。',
-            'The request changed. Review the parameters and tap Send again.',
-          );
+          return statusText('The request changed. Review the parameters and tap Send again.');
         }
         active = new AbortController();
         const controls = document.querySelectorAll('section input,section select,#send');
         controls.forEach((el) => (el.disabled = true));
         byId('cancel').disabled = false;
         byId('response').textContent = '—';
-        statusText('请求中…', 'Sending…');
+        statusText('Sending…');
         try {
           if (entries.length > 1) {
             await sendBatch(entries, active.signal);
@@ -487,21 +488,17 @@
           const response = await FileBox.request({ ...options, signal: active.signal });
           // HTTP errors reach this branch only after the response has been decoded.
           const status = 'HTTP ' + response.status;
-          statusText(status, status, !response.ok);
+          statusText(status, !response.ok);
           byId('response').textContent = format(response);
         } catch (error) {
-          if (error.name === 'AbortError') statusText('已取消。', 'Canceled.');
+          if (error.name === 'AbortError') statusText('Canceled.');
           else if (error.name === 'SyntaxError')
-            statusText(
-              'SyntaxError · 正文无法解析为 JSON。请切换为 text 后重试。',
-              'SyntaxError · Invalid JSON. Switch to text and try again.',
-              true,
-            );
+            statusText('SyntaxError · Invalid JSON. Switch to text and try again.', true);
           else if (error.code === 'PERMISSION_REQUIRED')
-            statusText('允许联网后请重新发送。', 'Allow internet access and send again.', true);
+            statusText('Allow internet access and send again.', true);
           else {
             const reason = error.code || error.name;
-            statusText('请求失败 · ' + reason, 'Request failed · ' + reason, true);
+            statusText('Request failed · {reason}', true, { reason });
           }
         } finally {
           active = null;

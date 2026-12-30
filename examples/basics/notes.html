@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="no-referrer" />
-    <title data-en="Quick notes">随手记</title>
+    <title data-i18n>Quick notes</title>
 
     <style>
       :root {
@@ -199,90 +199,112 @@
       <span>
         FileBox
         <b>/</b>
-        <span data-en="Notes">手记</span>
+        <span data-i18n>Notes</span>
       </span>
-      <select id="language" aria-label="Language / 语言">
-        <option value="auto" data-en="Automatic">自动</option>
-        <option value="zh">简体中文</option>
+      <select id="language" aria-label="Language" data-i18n-label>
+        <option value="auto" data-i18n>Automatic</option>
         <option value="en">English</option>
+        <option value="zh" data-i18n>Simplified Chinese</option>
       </select>
     </nav>
-    <h1 data-en="Quick notes">随手记</h1>
-    <p data-en="Save a draft for this entry, use the clipboard or open the system share sheet.">
-      在同一入口保存草稿，或通过剪贴板和系统分享传递文字。
-    </p>
+    <h1 data-i18n>Quick notes</h1>
+    <p data-i18n>Save a draft for this entry, use the clipboard or open the system share sheet.</p>
     <section>
-      <label for="note" data-en="Note">内容</label>
+      <label for="note" data-i18n>Note</label>
       <textarea id="note" maxlength="2048" rows="5">Hello, FileBox!</textarea>
       <div class="actions">
-        <button id="save" class="primary"><span data-en="Save draft">保存草稿</span></button>
-        <button id="load"><span data-en="Load">读取</span></button>
-        <button id="clear"><span data-en="Delete draft">删除草稿</span></button>
+        <button id="save" class="primary"><span data-i18n>Save draft</span></button>
+        <button id="load"><span data-i18n>Load</span></button>
+        <button id="clear"><span data-i18n>Delete draft</span></button>
       </div>
       <output id="status"></output>
     </section>
     <section>
-      <h2 data-en="Back up and restore">备份与恢复</h2>
-      <p data-en="Save a test draft. Under Page Permissions → Page Storage, export JSON. Edit and save the draft again. Restore the backup in the same panel, then tap Load to check the original draft.">
-        保存测试草稿，在「网页权限 → 网页存储」中导出 JSON。修改并再次保存草稿。从同一面板恢复备份，再点击「读取」核对原文。
-      </p>
-      <p data-en="Backups are unencrypted. Restore only trusted files. This replaces all stored values for this entry, including the language choice. Permissions stay unchanged.">
-        备份为明文，请只恢复可信文件。恢复会覆盖本入口的全部存储内容，包括语言选择，已授予的权限保持不变。
-      </p>
+      <h2 data-i18n>Back up and restore</h2>
+      <p data-i18n>Save a test draft. Under Page Permissions → Page Storage, export JSON. Edit and save the draft again. Restore the backup in the same panel, then tap Load to check the original draft.</p>
+      <p data-i18n>Backups are unencrypted. Restore only trusted files. This replaces all stored values for this entry, including the language choice. Permissions stay unchanged.</p>
     </section>
     <section>
-      <h2 data-en="Clipboard and sharing">剪贴板与分享</h2>
-      <p data-en="Paste replaces the editor contents. Copy and Share use only the current text.">
-        粘贴将替换编辑框中的文字。复制和分享只使用当前内容。
-      </p>
+      <h2 data-i18n>Clipboard and sharing</h2>
+      <p data-i18n>Paste replaces the editor contents. Copy and Share use only the current text.</p>
       <div class="actions">
-        <button id="paste"><span data-en="Paste">粘贴</span></button>
-        <button id="copy"><span data-en="Copy">复制</span></button>
-        <button id="share"><span data-en="Share">分享</span></button>
+        <button id="paste"><span data-i18n>Paste</span></button>
+        <button id="copy"><span data-i18n>Copy</span></button>
+        <button id="share"><span data-i18n>Share</span></button>
       </div>
     </section>
-    <script>
-      // Keep language selection available without loading a separate script.
-      const language = document.getElementById('language');
-      const languageKey = 'filebox.examples.language';
-      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
-      try {
-        const saved = localStorage.getItem(languageKey);
-        if (saved === 'en' || saved === 'zh') language.value = saved;
-      } catch {
-        /* Storage is optional. */
-      }
-      function applyLanguage() {
-        const locale =
-          language.value === 'auto'
-            ? window.FileBox?.env?.language || navigator.language
-            : language.value;
-        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
-        for (const node of document.querySelectorAll('[data-en]')) {
-          node.dataset.zh ??= node.textContent;
-          node.textContent = t(node.dataset.zh, node.dataset.en);
-        }
-        window.dispatchEvent(new Event('demo:language'));
-      }
-      language.onchange = () => {
-        try {
-          localStorage.setItem(languageKey, language.value);
-        } catch {
-          /* Use the selection for this visit. */
-        }
-        applyLanguage();
-      };
-      window.addEventListener('filebox:envchange', applyLanguage);
-      applyLanguage();
+    <!-- locale:start -->
+    <!-- Generated from locales/zh-Hans.json and scripts/i18n.js. -->
+    <script type="application/json" id="messages-zh-Hans">
+      {"Automatic":"\u81ea\u52a8","Language":"\u8bed\u8a00","Simplified Chinese":"\u7b80\u4f53\u4e2d\u6587","Quick notes":"\u968f\u624b\u8bb0","Notes":"\u624b\u8bb0","Save a draft for this entry, use the clipboard or open the system share sheet.":"\u5728\u540c\u4e00\u5165\u53e3\u4fdd\u5b58\u8349\u7a3f\uff0c\u6216\u901a\u8fc7\u526a\u8d34\u677f\u548c\u7cfb\u7edf\u5206\u4eab\u4f20\u9012\u6587\u5b57\u3002","Note":"\u5185\u5bb9","Save draft":"\u4fdd\u5b58\u8349\u7a3f","Load":"\u8bfb\u53d6","Delete draft":"\u5220\u9664\u8349\u7a3f","Back up and restore":"\u5907\u4efd\u4e0e\u6062\u590d","Save a test draft. Under Page Permissions \u2192 Page Storage, export JSON. Edit and save the draft again. Restore the backup in the same panel, then tap Load to check the original draft.":"\u4fdd\u5b58\u6d4b\u8bd5\u8349\u7a3f\uff0c\u5728\u300c\u7f51\u9875\u6743\u9650 \u2192 \u7f51\u9875\u5b58\u50a8\u300d\u4e2d\u5bfc\u51fa JSON\u3002\u4fee\u6539\u5e76\u518d\u6b21\u4fdd\u5b58\u8349\u7a3f\u3002\u4ece\u540c\u4e00\u9762\u677f\u6062\u590d\u5907\u4efd\uff0c\u518d\u70b9\u51fb\u300c\u8bfb\u53d6\u300d\u6838\u5bf9\u539f\u6587\u3002","Backups are unencrypted. Restore only trusted files. This replaces all stored values for this entry, including the language choice. Permissions stay unchanged.":"\u5907\u4efd\u4e3a\u660e\u6587\uff0c\u8bf7\u53ea\u6062\u590d\u53ef\u4fe1\u6587\u4ef6\u3002\u6062\u590d\u4f1a\u8986\u76d6\u672c\u5165\u53e3\u7684\u5168\u90e8\u5b58\u50a8\u5185\u5bb9\uff0c\u5305\u62ec\u8bed\u8a00\u9009\u62e9\uff0c\u5df2\u6388\u4e88\u7684\u6743\u9650\u4fdd\u6301\u4e0d\u53d8\u3002","Clipboard and sharing":"\u526a\u8d34\u677f\u4e0e\u5206\u4eab","Paste replaces the editor contents. Copy and Share use only the current text.":"\u7c98\u8d34\u5c06\u66ff\u6362\u7f16\u8f91\u6846\u4e2d\u7684\u6587\u5b57\u3002\u590d\u5236\u548c\u5206\u4eab\u53ea\u4f7f\u7528\u5f53\u524d\u5185\u5bb9\u3002","Paste":"\u7c98\u8d34","Copy":"\u590d\u5236","Share":"\u5206\u4eab","Canceled.":"\u5df2\u53d6\u6d88\u3002","Storage quota exceeded.":"\u7f51\u9875\u5b58\u50a8\u7a7a\u95f4\u4e0d\u8db3\u3002","Action failed \u00b7 {name}":"\u64cd\u4f5c\u672a\u5b8c\u6210 \u00b7 {name}","Written to localStorage. Reopen this file to check persistence.":"\u5df2\u5199\u5165\u7f51\u9875\u5b58\u50a8\u3002\u5173\u95ed\u540e\u91cd\u65b0\u6253\u5f00\u539f\u6587\u4ef6\uff0c\u53ef\u9a8c\u8bc1\u662f\u5426\u4fdd\u7559\u3002","No saved draft.":"\u6ca1\u6709\u5df2\u4fdd\u5b58\u7684\u8349\u7a3f\u3002","Draft loaded.":"\u5df2\u8bfb\u53d6\u8349\u7a3f\u3002","Draft deleted. The editor still contains your text.":"\u5df2\u5220\u9664\u8349\u7a3f\uff0c\u4fdd\u7559\u7f16\u8f91\u6846\u5185\u5bb9\u3002","Paste manually.":"\u8bf7\u624b\u52a8\u7c98\u8d34\u3002","No text on the clipboard.":"\u526a\u8d34\u677f\u4e2d\u6ca1\u6709\u6587\u672c\u3002","Pasted.":"\u5df2\u7c98\u8d34\u3002","Use the Copy command.":"\u8bf7\u9009\u62e9\u590d\u5236\u3002","Copied.":"\u5df2\u590d\u5236\u3002","System sharing is unavailable.":"\u5f53\u524d\u73af\u5883\u4e0d\u652f\u6301\u7cfb\u7edf\u5206\u4eab\u3002","Enter some text first.":"\u8bf7\u5148\u8f93\u5165\u5185\u5bb9\u3002","Share completed.":"\u5df2\u5b8c\u6210\u5206\u4eab\u3002"}
     </script>
     <script>
+      // Embedded by scripts/sync-locales.mjs so even standalone pages can switch languages offline.
+      const { t, setMessage } = (() => {
+        const language = document.getElementById('language');
+        const preference = 'filebox.examples.language';
+        const translations = JSON.parse(document.getElementById('messages-zh-Hans').textContent);
+        const labels = new Map();
+        const attributes = [];
+
+        function t(english, values) {
+          const text = document.documentElement.lang === 'zh-CN' && Object.hasOwn(translations, english)
+            ? translations[english] : english;
+          if (!values) return text;
+          return text.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
+        }
+
+        // Retain the message and its arguments, never repeat the action to translate its result.
+        function setMessage(node, english, values) {
+          labels.set(node, { english, values });
+          node.textContent = t(english, values);
+        }
+
+        for (const node of document.querySelectorAll('[data-i18n]')) {
+          labels.set(node, { english: node.textContent.trim().replace(/\s+/g, ' ') });
+        }
+        for (const [name, attr] of [['alt', 'alt'], ['label', 'aria-label']]) {
+          for (const node of document.querySelectorAll('[data-i18n-' + name + ']')) {
+            attributes.push({ node, attr, english: node.getAttribute(attr) });
+          }
+        }
+
+        function applyLanguage() {
+          const locale = language.value === 'auto'
+            ? window.FileBox?.env?.language || navigator.language
+            : language.value;
+          document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+          for (const [node, { english, values }] of labels) node.textContent = t(english, values);
+          for (const { node, attr, english } of attributes) node.setAttribute(attr, t(english));
+          window.dispatchEvent(new Event('demo:language'));
+        }
+
+        try {
+          const saved = localStorage.getItem(preference);
+          if (saved === 'en' || saved === 'zh') language.value = saved;
+        } catch {
+          // Keep following the environment when storage is unavailable.
+        }
+        language.onchange = () => {
+          try {
+            localStorage.setItem(preference, language.value);
+          } catch {
+            // Apply the selection for this visit.
+          }
+          applyLanguage();
+        };
+        window.addEventListener('filebox:envchange', applyLanguage);
+        applyLanguage();
+        return { t, setMessage };
+      })();
+    </script>
+    <!-- locale:end -->
+    <script>
       const byId = (id) => document.getElementById(id);
-      function statusText(zh, en, error = false) {
+      function statusText(message, error = false, values) {
         const out = byId('status');
         out.classList.toggle('error', error);
-        out.dataset.zh = zh;
-        out.dataset.en = en;
-        out.textContent = t(zh, en);
+        setMessage(out, message, values);
       }
 
       const note = byId('note');
@@ -292,58 +314,52 @@
           try {
             await action();
           } catch (e) {
-            if (e.name === 'AbortError') statusText('已取消。', 'Canceled.');
+            if (e.name === 'AbortError') statusText('Canceled.');
             else if (e.name === 'QuotaExceededError')
-              statusText('网页存储空间不足。', 'Storage quota exceeded.', true);
-            else statusText('操作未完成 · ' + e.name, 'Action failed · ' + e.name, true);
+              statusText('Storage quota exceeded.', true);
+            else statusText('Action failed · {name}', true, { name: e.name });
           }
         };
       }
       onTap('save', () => {
         localStorage.setItem(key, note.value);
-        statusText(
-          '已写入网页存储。关闭后重新打开原文件，可验证是否保留。',
-          'Written to localStorage. Reopen this file to check persistence.',
-        );
+        statusText('Written to localStorage. Reopen this file to check persistence.');
       });
       onTap('load', () => {
         const value = localStorage.getItem(key);
-        if (value === null) return statusText('没有已保存的草稿。', 'No saved draft.');
+        if (value === null) return statusText('No saved draft.');
         note.value = value;
-        statusText('已读取草稿。', 'Draft loaded.');
+        statusText('Draft loaded.');
       });
       onTap('clear', () => {
         // Leave unrelated keys, including the language preference, intact.
         localStorage.removeItem(key);
-        statusText(
-          '已删除草稿，保留编辑框内容。',
-          'Draft deleted. The editor still contains your text.',
-        );
+        statusText('Draft deleted. The editor still contains your text.');
       });
       onTap('paste', async () => {
         if (!navigator.clipboard?.readText) {
           note.focus();
-          return statusText('请手动粘贴。', 'Paste manually.');
+          return statusText('Paste manually.');
         }
         const text = await navigator.clipboard.readText();
-        if (!text) return statusText('剪贴板中没有文本。', 'No text on the clipboard.');
+        if (!text) return statusText('No text on the clipboard.');
         note.value = text;
-        statusText('已粘贴。', 'Pasted.');
+        statusText('Pasted.');
       });
       onTap('copy', async () => {
         if (!navigator.clipboard?.writeText) {
           note.select();
-          return statusText('请选择复制。', 'Use the Copy command.');
+          return statusText('Use the Copy command.');
         }
         await navigator.clipboard.writeText(note.value);
-        statusText('已复制。', 'Copied.');
+        statusText('Copied.');
       });
       onTap('share', async () => {
         if (!navigator.share)
-          return statusText('当前环境不支持系统分享。', 'System sharing is unavailable.', true);
-        if (!note.value.trim()) return statusText('请先输入内容。', 'Enter some text first.');
+          return statusText('System sharing is unavailable.', true);
+        if (!note.value.trim()) return statusText('Enter some text first.');
         await navigator.share({ text: note.value });
-        statusText('已完成分享。', 'Share completed.');
+        statusText('Share completed.');
       });
     </script>
   </body>

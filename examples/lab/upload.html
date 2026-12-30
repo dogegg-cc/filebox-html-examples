@@ -1,10 +1,13 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="referrer" content="no-referrer" />
-    <title data-en="Upload checks">文件上传测试</title>
+    <title data-i18n>Upload checks</title>
+    <script type="application/json" id="filebox-permissions">
+      { "network": true, "read_project_files": true }
+    </script>
     <style>
       :root {
         color-scheme: light dark;
@@ -157,172 +160,181 @@
       <span>
         FileBox
         <b>/</b>
-        <span data-en="Uploads">上传测试</span>
+        <span data-i18n>Uploads</span>
       </span>
-      <select id="language" aria-label="Language / 语言">
-        <option value="auto" data-en="Automatic">自动</option>
-        <option value="zh">简体中文</option>
+      <select id="language" aria-label="Language" data-i18n-label>
+        <option value="auto" data-i18n>Automatic</option>
         <option value="en">English</option>
+        <option value="zh" data-i18n>Simplified Chinese</option>
       </select>
     </nav>
 
     <header>
-      <h1 data-en="Upload checks">文件上传测试</h1>
-      <p
-        data-en="On startup this page reads a fixture and sends a GET to files.example. Only the buttons below initiate test submissions."
-      >
-        启动时读取测试文件，并向 files.example 发起普通 GET。只有点击下方按钮才会发送对应测试请求。
-      </p>
-      <p id="status"><span data-en="Reading local fixture…">正在读取本地样例…</span></p>
+      <h1 data-i18n>Upload checks</h1>
+      <p data-i18n>Open upload.html directly to request internet and project read access together. On startup it reads a fixture and sends a GET to files.example. Only the buttons submit test data. File uploads still require separate confirmation.</p>
+      <p id="status"><span data-i18n>Reading local fixture…</span></p>
     </header>
-    <h2 data-en="JSON bodies · 5 MiB threshold">JSON 请求体 · 5 MiB 分界</h2>
+    <h2 data-i18n>JSON bodies · 5 MiB threshold</h2>
     <section>
       <article>
         <div>
-          <b data-en="Exactly 5 MiB">刚好 5 MiB</b>
-          <p data-en="Plain JSON · no upload prompt expected">普通 JSON · 不应弹出上传确认</p>
+          <b data-i18n>Exactly 5 MiB</b>
+          <p data-i18n>Plain JSON · no upload prompt expected</p>
         </div>
-        <button data-id="exact"><span data-en="Test">测试</span></button>
+        <button data-id="exact"><span data-i18n>Test</span></button>
         <output></output>
       </article>
       <article>
         <div>
-          <b data-en="5 MiB plus 1 byte">5 MiB 多 1 字节</b>
-          <p data-en="Plain text · expect a possible upload warning">
-            仅含普通文本 · 应提示疑似文件上传
-          </p>
+          <b data-i18n>5 MiB plus 1 byte</b>
+          <p data-i18n>Plain text · expect a possible upload warning</p>
         </div>
-        <button data-id="over"><span data-en="Test">测试</span></button>
+        <button data-id="over"><span data-i18n>Test</span></button>
         <output></output>
       </article>
       <article>
         <div>
-          <b data-en="10 MiB as Base64">10 MiB 文件转 Base64</b>
-          <p data-en="About 13.33 MiB of JSON · expect a warning">
-            JSON 约 13.33 MiB · 应提示疑似文件上传
-          </p>
+          <b data-i18n>10 MiB as Base64</b>
+          <p data-i18n>About 13.33 MiB of JSON · expect a warning</p>
         </div>
-        <button data-id="large"><span data-en="Test">测试</span></button>
+        <button data-id="large"><span data-i18n>Test</span></button>
         <output></output>
       </article>
     </section>
-    <h2 data-en="Ordinary requests · no upload prompt">普通接口 · 无需确认上传</h2>
+    <h2 data-i18n>Ordinary requests · no upload prompt</h2>
     <section>
       <article>
         <div>
-          <b data-en="Plain JSON">普通 JSON</b>
-          <p data-en="Synthetic token, signature and encoded fields">模拟令牌、签名和普通编码字段</p>
+          <b data-i18n>Plain JSON</b>
+          <p data-i18n>Synthetic token, signature and encoded fields</p>
         </div>
-        <button data-id="plain"><span data-en="Request">请求</span></button>
+        <button data-id="plain"><span data-i18n>Request</span></button>
         <output></output>
       </article>
     </section>
-    <h2 data-en="File detection · confirm each time">常规识别 · 每次单独确认</h2>
+    <h2 data-i18n>File detection · confirm each time</h2>
     <section>
       <article>
         <div>
-          <b data-en="FormData file">FormData 文件</b>
-          <p data-en="Attach demo.txt">直接附加 demo.txt</p>
+          <b data-i18n>FormData file</b>
+          <p data-i18n>Attach demo.txt</p>
         </div>
-        <button data-id="file"><span data-en="Test">测试</span></button>
+        <button data-id="file"><span data-i18n>Test</span></button>
         <output></output>
       </article>
       <article>
         <div>
-          <b data-en="Base64 · MIME type">Base64 · 类型声明</b>
-          <p data-en="JSON with a text file as a data URL">JSON 包含文本文件的 Data URL</p>
+          <b data-i18n>Base64 · MIME type</b>
+          <p data-i18n>JSON with a text file as a data URL</p>
         </div>
-        <button data-id="url"><span data-en="Test">测试</span></button>
+        <button data-id="url"><span data-i18n>Test</span></button>
         <output></output>
       </article>
       <article>
         <div>
-          <b data-en="Base64 · file signature">Base64 · 文件头</b>
-          <p data-en="XHR with raw PNG data and no filename">通过 XHR 发送纯 PNG 编码，无文件名</p>
+          <b data-i18n>Base64 · file signature</b>
+          <p data-i18n>XHR with raw PNG data and no filename</p>
         </div>
-        <button data-id="image"><span data-en="Test">测试</span></button>
+        <button data-id="image"><span data-i18n>Test</span></button>
         <output></output>
       </article>
       <article>
         <div>
-          <b data-en="Base64 · local match">Base64 · 本地文件匹配</b>
-          <p data-en="Expect upload-sample.txt in the prompt">
-            纯文本编码，确认框应显示 upload-sample.txt
-          </p>
+          <b data-i18n>Base64 · local match</b>
+          <p data-i18n>Expect upload-sample.txt in the prompt</p>
         </div>
-        <button data-id="match" disabled><span data-en="Test">测试</span></button>
+        <button data-id="match" disabled><span data-i18n>Test</span></button>
         <output></output>
       </article>
     </section>
-    <h2 data-en="Non-JSON form · chunk comparison">非 JSON 表单 · 大文件分块比对</h2>
+    <h2 data-i18n>Non-JSON form · chunk comparison</h2>
     <section>
       <article>
         <div>
-          <b data-en="Original 10 MiB file">10 MiB 原文件</b>
-          <p data-en="Base64 form field · expect large-sample.txt">
-            Base64 表单字段 · 应识别 large-sample.txt
-          </p>
+          <b data-i18n>Original 10 MiB file</b>
+          <p data-i18n>Base64 form field · expect large-sample.txt</p>
         </div>
-        <button data-id="form"><span data-en="Test">测试</span></button>
+        <button data-id="form"><span data-i18n>Test</span></button>
         <output></output>
       </article>
       <article>
         <div>
-          <b data-en="Control · last byte changed">对照 · 仅改末字节</b>
-          <p data-en="Same size and first chunk · no upload prompt expected">
-            大小和首块相同 · 不应弹出上传确认
-          </p>
+          <b data-i18n>Control · last byte changed</b>
+          <p data-i18n>Same size and first chunk · no upload prompt expected</p>
         </div>
-        <button data-id="different"><span data-en="Test">测试</span></button>
+        <button data-id="different"><span data-i18n>Test</span></button>
         <output></output>
       </article>
     </section>
-    <h2 data-en="Interpreting results">怎么看结果</h2>
-    <p
-      data-en="Allow internet and folder access. Canceling should stop the request. Repeat after a one-time approval to check for a new prompt."
-    >
-      首次使用请允许联网和读取项目文件夹。点「取消」时应显示未发送。单次允许后再测试同一项，仍应再次确认。
-    </p>
-    <p
-      data-en="files.example is a reserved placeholder with no upload service. Even approved requests are expected to fail. Only synthetic data is used."
-    >
-      files.example
-      是保留的示例域名，没有上传服务。普通请求和允许后的上传都不会收到成功响应。这里只使用测试数据。
-    </p>
+    <h2 data-i18n>Interpreting results</h2>
+    <p data-i18n>Allow internet and folder access. Canceling should stop the request. Repeat after a one-time approval to check for a new prompt.</p>
+    <p data-i18n>files.example is a reserved placeholder with no upload service. Even approved requests are expected to fail. Only synthetic data is used.</p>
+    <!-- locale:start -->
+    <!-- Generated from locales/zh-Hans.json and scripts/i18n.js. -->
+    <script type="application/json" id="messages-zh-Hans">
+      {"Automatic":"\u81ea\u52a8","Language":"\u8bed\u8a00","Simplified Chinese":"\u7b80\u4f53\u4e2d\u6587","Upload checks":"\u6587\u4ef6\u4e0a\u4f20\u6d4b\u8bd5","Uploads":"\u4e0a\u4f20\u6d4b\u8bd5","Reading local fixture\u2026":"\u6b63\u5728\u8bfb\u53d6\u672c\u5730\u6837\u4f8b\u2026","JSON bodies \u00b7 5 MiB threshold":"JSON \u8bf7\u6c42\u4f53 \u00b7 5 MiB \u5206\u754c","Exactly 5 MiB":"\u521a\u597d 5 MiB","Plain JSON \u00b7 no upload prompt expected":"\u666e\u901a JSON \u00b7 \u4e0d\u5e94\u5f39\u51fa\u4e0a\u4f20\u786e\u8ba4","Test":"\u6d4b\u8bd5","5 MiB plus 1 byte":"5 MiB \u591a 1 \u5b57\u8282","Plain text \u00b7 expect a possible upload warning":"\u4ec5\u542b\u666e\u901a\u6587\u672c \u00b7 \u5e94\u63d0\u793a\u7591\u4f3c\u6587\u4ef6\u4e0a\u4f20","10 MiB as Base64":"10 MiB \u6587\u4ef6\u8f6c Base64","About 13.33 MiB of JSON \u00b7 expect a warning":"JSON \u7ea6 13.33 MiB \u00b7 \u5e94\u63d0\u793a\u7591\u4f3c\u6587\u4ef6\u4e0a\u4f20","Ordinary requests \u00b7 no upload prompt":"\u666e\u901a\u63a5\u53e3 \u00b7 \u65e0\u9700\u786e\u8ba4\u4e0a\u4f20","Plain JSON":"\u666e\u901a JSON","Synthetic token, signature and encoded fields":"\u6a21\u62df\u4ee4\u724c\u3001\u7b7e\u540d\u548c\u666e\u901a\u7f16\u7801\u5b57\u6bb5","Request":"\u8bf7\u6c42","File detection \u00b7 confirm each time":"\u5e38\u89c4\u8bc6\u522b \u00b7 \u6bcf\u6b21\u5355\u72ec\u786e\u8ba4","FormData file":"FormData \u6587\u4ef6","Attach demo.txt":"\u76f4\u63a5\u9644\u52a0 demo.txt","Base64 \u00b7 MIME type":"Base64 \u00b7 \u7c7b\u578b\u58f0\u660e","JSON with a text file as a data URL":"JSON \u5305\u542b\u6587\u672c\u6587\u4ef6\u7684 Data URL","Base64 \u00b7 file signature":"Base64 \u00b7 \u6587\u4ef6\u5934","XHR with raw PNG data and no filename":"\u901a\u8fc7 XHR \u53d1\u9001\u7eaf PNG \u7f16\u7801\uff0c\u65e0\u6587\u4ef6\u540d","Base64 \u00b7 local match":"Base64 \u00b7 \u672c\u5730\u6587\u4ef6\u5339\u914d","Expect upload-sample.txt in the prompt":"\u7eaf\u6587\u672c\u7f16\u7801\uff0c\u786e\u8ba4\u6846\u5e94\u663e\u793a upload-sample.txt","Non-JSON form \u00b7 chunk comparison":"\u975e JSON \u8868\u5355 \u00b7 \u5927\u6587\u4ef6\u5206\u5757\u6bd4\u5bf9","Original 10 MiB file":"10 MiB \u539f\u6587\u4ef6","Base64 form field \u00b7 expect large-sample.txt":"Base64 \u8868\u5355\u5b57\u6bb5 \u00b7 \u5e94\u8bc6\u522b large-sample.txt","Control \u00b7 last byte changed":"\u5bf9\u7167 \u00b7 \u4ec5\u6539\u672b\u5b57\u8282","Same size and first chunk \u00b7 no upload prompt expected":"\u5927\u5c0f\u548c\u9996\u5757\u76f8\u540c \u00b7 \u4e0d\u5e94\u5f39\u51fa\u4e0a\u4f20\u786e\u8ba4","Interpreting results":"\u600e\u4e48\u770b\u7ed3\u679c","Allow internet and folder access. Canceling should stop the request. Repeat after a one-time approval to check for a new prompt.":"\u9996\u6b21\u4f7f\u7528\u8bf7\u5141\u8bb8\u8054\u7f51\u548c\u8bfb\u53d6\u9879\u76ee\u6587\u4ef6\u5939\u3002\u70b9\u300c\u53d6\u6d88\u300d\u65f6\u5e94\u663e\u793a\u672a\u53d1\u9001\u3002\u5355\u6b21\u5141\u8bb8\u540e\u518d\u6d4b\u8bd5\u540c\u4e00\u9879\uff0c\u4ecd\u5e94\u518d\u6b21\u786e\u8ba4\u3002","files.example is a reserved placeholder with no upload service. Even approved requests are expected to fail. Only synthetic data is used.":"files.example \u662f\u4fdd\u7559\u7684\u793a\u4f8b\u57df\u540d\uff0c\u6ca1\u6709\u4e0a\u4f20\u670d\u52a1\u3002\u666e\u901a\u8bf7\u6c42\u548c\u5141\u8bb8\u540e\u7684\u4e0a\u4f20\u90fd\u4e0d\u4f1a\u6536\u5230\u6210\u529f\u54cd\u5e94\u3002\u8fd9\u91cc\u53ea\u4f7f\u7528\u6d4b\u8bd5\u6570\u636e\u3002","Local file ready \u00b7 upload-sample.txt":"\u672c\u5730\u6837\u4f8b\u5df2\u8bfb\u53d6 \u00b7 upload-sample.txt","Check folder access and fixture contents.":"\u672a\u8bfb\u5230\u539f\u59cb\u6d4b\u8bd5\u6587\u4ef6\uff0c\u8bf7\u68c0\u67e5\u6587\u4ef6\u5939\u6743\u9650\u548c\u6837\u4f8b\u5185\u5bb9\u3002","Reading 10 MiB fixture\u2026":"\u6b63\u5728\u8bfb\u53d6 10 MiB \u6d4b\u8bd5\u6587\u4ef6\u2026","Read 10,485,761 bytes. Checking\u2026":"\u5df2\u8bfb\u53d6 10,485,761 \u5b57\u8282\uff0c\u6b63\u5728\u68c0\u6d4b\u2026","Waiting for response\u2026":"\u7b49\u5f85\u8bf7\u6c42\u7ed3\u679c\u2026","Response received":"\u6536\u5230\u54cd\u5e94","Cannot read the original large fixture. Check the folder and its permissions.":"\u65e0\u6cd5\u8bfb\u53d6\u539f\u59cb\u5927\u6587\u4ef6\uff0c\u8bf7\u68c0\u67e5\u9879\u76ee\u6587\u4ef6\u5939\u6388\u6743\u548c\u6d4b\u8bd5\u5305\u3002","Canceled or blocked. No data sent.":"\u5df2\u53d6\u6d88\u6216\u88ab\u963b\u6b62\uff0c\u672a\u53d1\u9001\u6570\u636e\u3002","No response from the example host. Check whether the expected prompt appeared.":"\u793a\u4f8b\u7ad9\u70b9\u65e0\u54cd\u5e94\uff0c\u8bf7\u6838\u5bf9\u662f\u5426\u51fa\u73b0\u9884\u671f\u5f39\u7a97\u3002","Open upload.html directly to request internet and project read access together. On startup it reads a fixture and sends a GET to files.example. Only the buttons submit test data. File uploads still require separate confirmation.":"\u76f4\u63a5\u6253\u5f00 upload.html\uff0c\u53ef\u4e00\u6b21\u7533\u8bf7\u8054\u7f51\u548c\u8bfb\u53d6\u9879\u76ee\u6587\u4ef6\u3002\u542f\u52a8\u65f6\u8bfb\u53d6\u6d4b\u8bd5\u6587\u4ef6\uff0c\u5e76\u5411 files.example \u53d1\u9001 GET \u8bf7\u6c42\u3002\u53ea\u6709\u70b9\u51fb\u6309\u94ae\u624d\u4f1a\u63d0\u4ea4\u6d4b\u8bd5\u6570\u636e\u3002\u6587\u4ef6\u4e0a\u4f20\u4ecd\u9700\u5355\u72ec\u786e\u8ba4\u3002"}
+    </script>
     <script>
-      // Keep language selection available without loading a separate script.
-      const language = document.getElementById('language');
-      const languageKey = 'filebox.examples.language';
-      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
-      try {
-        const saved = localStorage.getItem(languageKey);
-        if (saved === 'en' || saved === 'zh') language.value = saved;
-      } catch {
-        /* Storage is optional. */
-      }
-      function applyLanguage() {
-        const locale =
-          language.value === 'auto'
+      // Embedded by scripts/sync-locales.mjs so even standalone pages can switch languages offline.
+      const { t, setMessage } = (() => {
+        const language = document.getElementById('language');
+        const preference = 'filebox.examples.language';
+        const translations = JSON.parse(document.getElementById('messages-zh-Hans').textContent);
+        const labels = new Map();
+        const attributes = [];
+
+        function t(english, values) {
+          const text = document.documentElement.lang === 'zh-CN' && Object.hasOwn(translations, english)
+            ? translations[english] : english;
+          if (!values) return text;
+          return text.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
+        }
+
+        // Retain the message and its arguments, never repeat the action to translate its result.
+        function setMessage(node, english, values) {
+          labels.set(node, { english, values });
+          node.textContent = t(english, values);
+        }
+
+        for (const node of document.querySelectorAll('[data-i18n]')) {
+          labels.set(node, { english: node.textContent.trim().replace(/\s+/g, ' ') });
+        }
+        for (const [name, attr] of [['alt', 'alt'], ['label', 'aria-label']]) {
+          for (const node of document.querySelectorAll('[data-i18n-' + name + ']')) {
+            attributes.push({ node, attr, english: node.getAttribute(attr) });
+          }
+        }
+
+        function applyLanguage() {
+          const locale = language.value === 'auto'
             ? window.FileBox?.env?.language || navigator.language
             : language.value;
-        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
-        for (const node of document.querySelectorAll('[data-en]')) {
-          node.dataset.zh ??= node.textContent;
-          node.textContent = t(node.dataset.zh, node.dataset.en);
+          document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+          for (const [node, { english, values }] of labels) node.textContent = t(english, values);
+          for (const { node, attr, english } of attributes) node.setAttribute(attr, t(english));
+          window.dispatchEvent(new Event('demo:language'));
         }
-        window.dispatchEvent(new Event('demo:language'));
-      }
-      language.onchange = () => {
+
         try {
-          localStorage.setItem(languageKey, language.value);
+          const saved = localStorage.getItem(preference);
+          if (saved === 'en' || saved === 'zh') language.value = saved;
         } catch {
-          /* Use the selection for this visit. */
+          // Keep following the environment when storage is unavailable.
         }
+        language.onchange = () => {
+          try {
+            localStorage.setItem(preference, language.value);
+          } catch {
+            // Apply the selection for this visit.
+          }
+          applyLanguage();
+        };
+        window.addEventListener('filebox:envchange', applyLanguage);
         applyLanguage();
-      };
-      window.addEventListener('filebox:envchange', applyLanguage);
-      applyLanguage();
+        return { t, setMessage };
+      })();
     </script>
+    <!-- locale:end -->
     <script>
       const endpoint = 'https://files.example/';
       const options = { credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer' };
@@ -331,11 +343,8 @@
       const statusLine = document.getElementById('status');
       function reportSample() {
         statusLine.textContent = sample
-          ? t('本地样例已读取 · upload-sample.txt', 'Local file ready · upload-sample.txt')
-          : t(
-              '未读到原始测试文件，请检查文件夹权限和样例内容。',
-              'Check folder access and fixture contents.',
-            );
+          ? t('Local file ready · upload-sample.txt')
+          : t('Check folder access and fixture contents.');
       }
       fetch('data/upload-sample.txt', { cache: 'no-store' })
         .then(async (response) => {
@@ -370,7 +379,7 @@
         });
       }
       async function largeUpload(id, out) {
-        out.textContent = t('正在读取 10 MiB 测试文件…', 'Reading 10 MiB fixture…');
+        setMessage(out, 'Reading 10 MiB fixture…');
         const response = await fetch('data/large-sample.txt', { cache: 'no-store' });
         if (!response.ok) throw new Error('sample');
         let text = await response.text();
@@ -382,7 +391,7 @@
           if (text.slice(i, i + part.length) !== part) throw new Error('sample');
         }
         if (id === 'different') text = text.slice(0, -1) + 'X';
-        out.textContent = t('已读取 10,485,761 字节，正在检测…', 'Read 10,485,761 bytes. Checking…');
+        setMessage(out, 'Read 10,485,761 bytes. Checking…');
         // Compare the JSON size check with content matching in an ordinary form.
         const value = btoa(text);
         text = '';
@@ -438,23 +447,17 @@
               )
             : [button];
           locked.forEach((item) => (item.disabled = true));
-          out.textContent = t('等待请求结果…', 'Waiting for response…');
+          setMessage(out, 'Waiting for response…');
           try {
             await run(button.dataset.id, out);
-            out.textContent = t('收到响应', 'Response received');
+            setMessage(out, 'Response received');
           } catch (error) {
-            out.textContent =
-              error.message === 'sample'
-                ? t(
-                    '无法读取原始大文件，请检查项目文件夹授权和测试包。',
-                    'Cannot read the original large fixture. Check the folder and its permissions.',
-                  )
+            const message = error.message === 'sample'
+                ? 'Cannot read the original large fixture. Check the folder and its permissions.'
                 : error.name === 'AbortError'
-                  ? t('已取消或被阻止，未发送数据。', 'Canceled or blocked. No data sent.')
-                  : t(
-                      '示例站点无响应，请核对是否出现预期弹窗。',
-                      'No response from the example host. Check whether the expected prompt appeared.',
-                    );
+                  ? 'Canceled or blocked. No data sent.'
+                  : 'No response from the example host. Check whether the expected prompt appeared.';
+            setMessage(out, message);
           } finally {
             locked.forEach((item) => (item.disabled = false));
           }

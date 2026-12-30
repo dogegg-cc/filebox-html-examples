@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title data-en="Lake notes · Interactions">山湖手记 · 网页交互测试</title>
+    <title data-i18n>Lake notes · Interactions</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -185,183 +185,191 @@
       <span>
         FileBox
         <b>/</b>
-        <span data-en="Offline">离线工具</span>
+        <span data-i18n>Offline</span>
       </span>
-      <select id="language" aria-label="Language / 语言">
-        <option value="auto" data-en="Automatic">自动</option>
-        <option value="zh">简体中文</option>
+      <select id="language" aria-label="Language" data-i18n-label>
+        <option value="auto" data-i18n>Automatic</option>
         <option value="en">English</option>
+        <option value="zh" data-i18n>Simplified Chinese</option>
       </select>
     </nav>
 
-    <h1 data-en="Lake notes">山湖手记</h1>
-    <p data-en="Search for “Lake” under More, then try Previous and Next.">
-      从右上角「更多」查找“山湖”，试试上一处和下一处。
-    </p>
+    <h1 data-i18n>Lake notes</h1>
+    <p data-i18n>Search for “Lake” under More, then try Previous and Next.</p>
     <figure>
       <a id="picture" download="lake-postcard.png">
-        <img id="cover" width="900" height="374" alt="日落与湖畔" data-en-alt="Lakeside sunset" />
+        <img id="cover" width="900" height="374" alt="Lakeside sunset" data-i18n-alt />
       </a>
       <figcaption>
-        <span data-en="Hold the picture to save, copy or download">长按上图可保存、复制或下载</span>
-        <a href="https://filebox.dogegg.cc/" data-en="Website ↗">官网链接 ↗</a>
+        <span data-i18n>Hold the picture to save, copy or download</span>
+        <a href="https://filebox.dogegg.cc/" data-i18n>Website ↗</a>
       </figcaption>
     </figure>
     <section>
       <h2>
         <b>01</b>
-        <span data-en="Clipboard">剪贴板</span>
+        <span data-i18n>Clipboard</span>
       </h2>
-      <p
-        data-en="Copy replaces the clipboard. Reading shows only the character count. Try denying access first."
-      >
-        写入会替换剪贴板内容。读取只显示字符数，先试取消，再允许。
-      </p>
+      <p data-i18n>Copy replaces the clipboard. Reading shows only the character count. Try denying access first.</p>
       <div>
-        <button id="copy"><span data-en="Copy sample">复制示例文字</span></button>
-        <button id="paste" class="main"><span data-en="Read clipboard">申请读取</span></button>
+        <button id="copy"><span data-i18n>Copy sample</span></button>
+        <button id="paste" class="main"><span data-i18n>Read clipboard</span></button>
       </div>
       <output id="clip"></output>
     </section>
     <section>
       <h2>
         <b>02</b>
-        <span data-en="System sharing">系统分享</span>
+        <span data-i18n>System sharing</span>
       </h2>
-      <p data-en="Open the share sheet. Check the preview and try canceling.">
-        点按调起系统分享面板，检查预览后可以直接取消。
-      </p>
+      <p data-i18n>Open the share sheet. Check the preview and try canceling.</p>
       <div>
-        <button id="share"><span data-en="Text and link">文字与链接</span></button>
-        <button id="shareFile"><span data-en="Share TXT">分享 TXT 文件</span></button>
+        <button id="share"><span data-i18n>Text and link</span></button>
+        <button id="shareFile"><span data-i18n>Share TXT</span></button>
       </div>
       <output id="shared"></output>
     </section>
     <section>
       <h2>
         <b>03</b>
-        <span data-en="Canvas &amp; downloads">画布与下载</span>
+        <span data-i18n>Canvas &amp; downloads</span>
       </h2>
-      <p data-en="Hold the canvas or tap to export. If no folder is set, choose where to save.">
-        长按下方画布，或点按按钮导出。未设下载目录时会提示选择位置。
-      </p>
+      <p data-i18n>Hold the canvas or tap to export. If no folder is set, choose where to save.</p>
       <canvas id="art" width="900" height="374"></canvas>
       <p>
-        <a href="./assets/lake.png" download="original-lake.png" data-en="Original image">本地原图</a>
-        　
-        <a href="./data/upload-sample.txt" download data-en="Local text">本地文本</a>
+        <a href="./assets/lake.png" download="original-lake.png" data-i18n>Original image</a>
+
+        <a href="./data/upload-sample.txt" download data-i18n>Local text</a>
       </p>
       <div>
-        <button id="png"><span data-en="Canvas image">Canvas 图片</span></button>
-        <button id="data"><span data-en="Data URL text">Data URL 文本</span></button>
-        <button id="blob"><span data-en="Blob report">Blob 报告</span></button>
-        <button id="batch"><span data-en="Export 3 copies">连续导出三份</span></button>
+        <button id="png"><span data-i18n>Canvas image</span></button>
+        <button id="data"><span data-i18n>Data URL text</span></button>
+        <button id="blob"><span data-i18n>Blob report</span></button>
+        <button id="batch"><span data-i18n>Export 3 copies</span></button>
       </div>
       <output id="saved"></output>
     </section>
     <section>
       <h2>
         <b>04</b>
-        <span data-en="Web storage">网页存储</span>
+        <span data-i18n>Web storage</span>
       </h2>
-      <p
-        data-en="Save a note and reopen this entry to check persistence. Test limit tries writing 6 MiB of sample data."
-      >
-        保存后关闭并重开同一个入口，检查内容是否保留。超限测试会尝试写入 6 MiB 测试数据。
-      </p>
-      <input id="note" maxlength="150" value="" placeholder="写下测试文字" />
+      <p data-i18n>Save a note and reopen this entry to check persistence. Test limit tries writing 6 MiB of sample data.</p>
+      <input id="note" maxlength="150" value="" placeholder="Enter a note" />
       <div>
-        <button id="write"><span data-en="Save note">保存手记</span></button>
-        <button id="read"><span data-en="Read again">重新读取</span></button>
-        <button id="quota"><span data-en="Test limit">测试超限</span></button>
-        <button id="clear"><span data-en="Clear note">清除手记</span></button>
+        <button id="write"><span data-i18n>Save note</span></button>
+        <button id="read"><span data-i18n>Read again</span></button>
+        <button id="quota"><span data-i18n>Test limit</span></button>
+        <button id="clear"><span data-i18n>Clear note</span></button>
       </div>
       <output id="cache"></output>
     </section>
     <section>
       <h2>
         <b>05</b>
-        <span data-en="Web console">网页控制台</span>
+        <span data-i18n>Web console</span>
       </h2>
-      <p
-        data-en="Trigger the two errors. Under More → Console → Errors, open an exception and tap a linked stack frame to view its source. For the local 404, check the failure reason under Network."
-      >
-        点击「两种脚本异常」，在「更多 → 控制台 → 错误」中打开异常，点击可跳转的调用栈帧查看源码。模拟 404 后，在「网络」中查看本地请求失败的原因。
-      </p>
+      <p data-i18n>Trigger the two errors. Under More → Console → Errors, open an exception and tap a linked stack frame to view its source. For the local 404, check the failure reason under Network.</p>
       <div>
-        <button id="log"><span data-en="Three log levels">三种日志</span></button>
-        <button id="errors"><span data-en="Two errors">两种脚本异常</span></button>
-        <button id="http"><span data-en="Simulate 404">模拟 404</span></button>
-        <button id="limit"><span data-en="Log 220 entries">写入 220 条</span></button>
+        <button id="log"><span data-i18n>Three log levels</span></button>
+        <button id="errors"><span data-i18n>Two errors</span></button>
+        <button id="http"><span data-i18n>Simulate 404</span></button>
+        <button id="limit"><span data-i18n>Log 220 entries</span></button>
       </div>
       <output id="logs"></output>
     </section>
     <section>
       <h2>
         <b>06</b>
-        <span data-en="Dialogs &amp; file picker">对话框与选文件</span>
+        <span data-i18n>Dialogs &amp; file picker</span>
       </h2>
-      <p data-en="Only filenames appear here. No content is read or uploaded.">
-        只在本页显示所选文件名，不读取内容、不上传。
-      </p>
+      <p data-i18n>Only filenames appear here. No content is read or uploaded.</p>
       <div>
-        <button id="confirm"><span data-en="Confirm">确认对话框</span></button>
-        <button id="prompt"><span data-en="Text prompt">文字输入</span></button>
+        <button id="confirm"><span data-i18n>Confirm</span></button>
+        <button id="prompt"><span data-i18n>Text prompt</span></button>
       </div>
       <label class="pick">
-        <span data-en="Select multiple files">选择多个文件</span>
+        <span data-i18n>Select multiple files</span>
         <input type="file" multiple id="files" hidden />
       </label>
       <output id="selected"></output>
     </section>
     <p>
-      <span data-en="End of Lake notes.">山湖手记到此结束。</span>
-      <a href="./index.html" data-en="Network &amp; media">联网与媒体测试</a>
-      　
-      <a href="./upload.html" data-en="Upload checks">上传识别测试</a>
+      <span data-i18n>End of Lake notes.</span>
+      <a href="./index.html" data-i18n>Network &amp; media</a>
+
+      <a href="./upload.html" data-i18n>Upload checks</a>
     </p>
+    <!-- locale:start -->
+    <!-- Generated from locales/zh-Hans.json and scripts/i18n.js. -->
+    <script type="application/json" id="messages-zh-Hans">
+      {"Automatic":"\u81ea\u52a8","Language":"\u8bed\u8a00","Simplified Chinese":"\u7b80\u4f53\u4e2d\u6587","Lakeside sunset":"\u65e5\u843d\u4e0e\u6e56\u7554","Lake notes \u00b7 Interactions":"\u5c71\u6e56\u624b\u8bb0 \u00b7 \u7f51\u9875\u4ea4\u4e92\u6d4b\u8bd5","Offline":"\u79bb\u7ebf\u5de5\u5177","Lake notes":"\u5c71\u6e56\u624b\u8bb0","Search for \u201cLake\u201d under More, then try Previous and Next.":"\u4ece\u53f3\u4e0a\u89d2\u300c\u66f4\u591a\u300d\u67e5\u627e\u201c\u5c71\u6e56\u201d\uff0c\u8bd5\u8bd5\u4e0a\u4e00\u5904\u548c\u4e0b\u4e00\u5904\u3002","Hold the picture to save, copy or download":"\u957f\u6309\u4e0a\u56fe\u53ef\u4fdd\u5b58\u3001\u590d\u5236\u6216\u4e0b\u8f7d","Website \u2197":"\u5b98\u7f51\u94fe\u63a5 \u2197","Clipboard":"\u526a\u8d34\u677f","Copy replaces the clipboard. Reading shows only the character count. Try denying access first.":"\u5199\u5165\u4f1a\u66ff\u6362\u526a\u8d34\u677f\u5185\u5bb9\u3002\u8bfb\u53d6\u53ea\u663e\u793a\u5b57\u7b26\u6570\uff0c\u5148\u8bd5\u53d6\u6d88\uff0c\u518d\u5141\u8bb8\u3002","Copy sample":"\u590d\u5236\u793a\u4f8b\u6587\u5b57","Read clipboard":"\u7533\u8bf7\u8bfb\u53d6","System sharing":"\u7cfb\u7edf\u5206\u4eab","Open the share sheet. Check the preview and try canceling.":"\u70b9\u6309\u8c03\u8d77\u7cfb\u7edf\u5206\u4eab\u9762\u677f\uff0c\u68c0\u67e5\u9884\u89c8\u540e\u53ef\u4ee5\u76f4\u63a5\u53d6\u6d88\u3002","Text and link":"\u6587\u5b57\u4e0e\u94fe\u63a5","Share TXT":"\u5206\u4eab TXT \u6587\u4ef6","Canvas \u0026 downloads":"\u753b\u5e03\u4e0e\u4e0b\u8f7d","Hold the canvas or tap to export. If no folder is set, choose where to save.":"\u957f\u6309\u4e0b\u65b9\u753b\u5e03\uff0c\u6216\u70b9\u6309\u6309\u94ae\u5bfc\u51fa\u3002\u672a\u8bbe\u4e0b\u8f7d\u76ee\u5f55\u65f6\u4f1a\u63d0\u793a\u9009\u62e9\u4f4d\u7f6e\u3002","Original image":"\u672c\u5730\u539f\u56fe","Local text":"\u672c\u5730\u6587\u672c","Canvas image":"Canvas \u56fe\u7247","Data URL text":"Data URL \u6587\u672c","Blob report":"Blob \u62a5\u544a","Export 3 copies":"\u8fde\u7eed\u5bfc\u51fa\u4e09\u4efd","Web storage":"\u7f51\u9875\u5b58\u50a8","Save a note and reopen this entry to check persistence. Test limit tries writing 6 MiB of sample data.":"\u4fdd\u5b58\u540e\u5173\u95ed\u5e76\u91cd\u5f00\u540c\u4e00\u4e2a\u5165\u53e3\uff0c\u68c0\u67e5\u5185\u5bb9\u662f\u5426\u4fdd\u7559\u3002\u8d85\u9650\u6d4b\u8bd5\u4f1a\u5c1d\u8bd5\u5199\u5165 6 MiB \u6d4b\u8bd5\u6570\u636e\u3002","Save note":"\u4fdd\u5b58\u624b\u8bb0","Read again":"\u91cd\u65b0\u8bfb\u53d6","Test limit":"\u6d4b\u8bd5\u8d85\u9650","Clear note":"\u6e05\u9664\u624b\u8bb0","Web console":"\u7f51\u9875\u63a7\u5236\u53f0","Trigger the two errors. Under More \u2192 Console \u2192 Errors, open an exception and tap a linked stack frame to view its source. For the local 404, check the failure reason under Network.":"\u70b9\u51fb\u300c\u4e24\u79cd\u811a\u672c\u5f02\u5e38\u300d\uff0c\u5728\u300c\u66f4\u591a \u2192 \u63a7\u5236\u53f0 \u2192 \u9519\u8bef\u300d\u4e2d\u6253\u5f00\u5f02\u5e38\uff0c\u70b9\u51fb\u53ef\u8df3\u8f6c\u7684\u8c03\u7528\u6808\u5e27\u67e5\u770b\u6e90\u7801\u3002\u6a21\u62df 404 \u540e\uff0c\u5728\u300c\u7f51\u7edc\u300d\u4e2d\u67e5\u770b\u672c\u5730\u8bf7\u6c42\u5931\u8d25\u7684\u539f\u56e0\u3002","Three log levels":"\u4e09\u79cd\u65e5\u5fd7","Two errors":"\u4e24\u79cd\u811a\u672c\u5f02\u5e38","Simulate 404":"\u6a21\u62df 404","Log 220 entries":"\u5199\u5165 220 \u6761","Dialogs \u0026 file picker":"\u5bf9\u8bdd\u6846\u4e0e\u9009\u6587\u4ef6","Only filenames appear here. No content is read or uploaded.":"\u53ea\u5728\u672c\u9875\u663e\u793a\u6240\u9009\u6587\u4ef6\u540d\uff0c\u4e0d\u8bfb\u53d6\u5185\u5bb9\u3001\u4e0d\u4e0a\u4f20\u3002","Confirm":"\u786e\u8ba4\u5bf9\u8bdd\u6846","Text prompt":"\u6587\u5b57\u8f93\u5165","Select multiple files":"\u9009\u62e9\u591a\u4e2a\u6587\u4ef6","End of Lake notes.":"\u5c71\u6e56\u624b\u8bb0\u5230\u6b64\u7ed3\u675f\u3002","Network \u0026 media":"\u8054\u7f51\u4e0e\u5a92\u4f53\u6d4b\u8bd5","Upload checks":"\u4e0a\u4f20\u8bc6\u522b\u6d4b\u8bd5","FileBox \u00b7 Lake notes":"FileBox \u00b7 \u5c71\u6e56\u624b\u8bb0","Canceled":"\u5df2\u53d6\u6d88","Permission denied":"\u672a\u5141\u8bb8\u6b64\u6b21\u64cd\u4f5c","Storage limit reached. Your note is still available.":"\u5df2\u89e6\u53d1\u5b58\u50a8\u4e0a\u9650\uff0c\u539f\u624b\u8bb0\u4ecd\u53ef\u8bfb\u53d6","Action failed":"\u64cd\u4f5c\u672a\u5b8c\u6210","Sharing this content is unavailable":"\u7cfb\u7edf\u4e0d\u652f\u6301\u8fd9\u7c7b\u5206\u4eab","Share sheet completed":"\u5206\u4eab\u9762\u677f\u5df2\u5b8c\u6210","Requested three downloads with the same name. Check downloads.":"\u5df2\u53d1\u8d77 3 \u4e2a\u540c\u540d\u4e0b\u8f7d\uff0c\u8bf7\u67e5\u770b\u4e0b\u8f7d\u5217\u8868\u3002","No note saved for this entry.":"\u5f53\u524d\u5165\u53e3\u8fd8\u6ca1\u6709\u624b\u8bb0\u3002","Written to localStorage. Reopen this entry to verify.":"\u5df2\u5199\u5165\u7f51\u9875\u5b58\u50a8\uff0c\u8bf7\u5173\u95ed\u5e76\u91cd\u5f00\u6b64\u5165\u53e3\u9a8c\u8bc1\u3002","Note removed.":"\u5df2\u79fb\u9664\u6b64\u9875\u7684\u6d4b\u8bd5\u624b\u8bb0\u3002","WebKit accepted the write. Exceeding the persistence limit may only show an in-app warning. The temporary item was removed.":"WebKit \u63a5\u53d7\u4e86\u4e34\u65f6\u5199\u5165\u3002\u8d85\u8fc7\u6301\u4e45\u5316\u9650\u989d\u65f6\uff0c\u7f50\u5934\u53ef\u80fd\u53ea\u5728\u5e94\u7528\u5185\u63d0\u793a\u3002\u5df2\u79fb\u9664\u4e34\u65f6\u9879\u3002","Enter a note":"\u5199\u4e0b\u6d4b\u8bd5\u6587\u5b57","Lake sunset":"\u5c71\u6e56\u65e5\u843d","Interaction test \u00b7 Log":"\u4ea4\u4e92\u6d4b\u8bd5 \u00b7 \u6b63\u5e38","Test warning":"\u6d4b\u8bd5\u8b66\u544a","Test error":"\u6d4b\u8bd5\u9519\u8bef","Wrote three log levels":"\u5df2\u751f\u6210\u4e09\u79cd\u65e5\u5fd7","Example exception":"\u6f14\u793a\u5f02\u5e38","Example rejected promise":"\u6f14\u793a Promise \u62d2\u7edd","Triggered two errors":"\u5df2\u751f\u6210\u4e24\u79cd\u5f02\u5e38","Entry #":"\u8bb0\u5f55 #","Wrote 220 entries. The console keeps up to 200.":"\u5df2\u751f\u6210 220 \u6761\uff0c\u63a7\u5236\u53f0\u6700\u591a\u4fdd\u7559 200 \u6761","Continue?":"\u7ee7\u7eed\u4f53\u9a8c\uff1f","Confirmed":"\u5df2\u786e\u8ba4","Enter test text":"\u8f93\u5165\u4e00\u6bb5\u6d4b\u8bd5\u6587\u5b57","Lake":"\u5c71\u6e56","No files selected":"\u672a\u9009\u62e9\u6587\u4ef6","Offline demo ready":"\u79bb\u7ebf\u4f53\u9a8c\u9875\u5df2\u5c31\u7eea","Writing entry {index}":"\u6b63\u5728\u8f93\u51fa\u7b2c {index} \u6761","Copied \u201c{text}\u201d":"\u5df2\u590d\u5236\u300c{text}\u300d","Read \u201c{text}\u201d":"\u5df2\u8bfb\u5230\u300c{text}\u300d","Read {count} characters":"\u5df2\u8bfb\u53d6 {count} \u4e2a\u5b57\u7b26",", ":"\u3001","Requested {name}. Check the downloads list.":"\u5df2\u8bf7\u6c42\u4fdd\u5b58 {name}\uff0c\u8bf7\u67e5\u770b\u4e0b\u8f7d\u5217\u8868\u3002","Local HTTP {status}":"\u672c\u5730 HTTP {status}"}
+    </script>
     <script>
-      // Keep language selection available without loading a separate script.
-      const language = document.getElementById('language');
-      const languageKey = 'filebox.examples.language';
-      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
-      try {
-        const saved = localStorage.getItem(languageKey);
-        if (saved === 'en' || saved === 'zh') language.value = saved;
-      } catch {
-        /* Storage is optional. */
-      }
-      function applyLanguage() {
-        const locale =
-          language.value === 'auto'
+      // Embedded by scripts/sync-locales.mjs so even standalone pages can switch languages offline.
+      const { t, setMessage } = (() => {
+        const language = document.getElementById('language');
+        const preference = 'filebox.examples.language';
+        const translations = JSON.parse(document.getElementById('messages-zh-Hans').textContent);
+        const labels = new Map();
+        const attributes = [];
+
+        function t(english, values) {
+          const text = document.documentElement.lang === 'zh-CN' && Object.hasOwn(translations, english)
+            ? translations[english] : english;
+          if (!values) return text;
+          return text.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
+        }
+
+        // Retain the message and its arguments, never repeat the action to translate its result.
+        function setMessage(node, english, values) {
+          labels.set(node, { english, values });
+          node.textContent = t(english, values);
+        }
+
+        for (const node of document.querySelectorAll('[data-i18n]')) {
+          labels.set(node, { english: node.textContent.trim().replace(/\s+/g, ' ') });
+        }
+        for (const [name, attr] of [['alt', 'alt'], ['label', 'aria-label']]) {
+          for (const node of document.querySelectorAll('[data-i18n-' + name + ']')) {
+            attributes.push({ node, attr, english: node.getAttribute(attr) });
+          }
+        }
+
+        function applyLanguage() {
+          const locale = language.value === 'auto'
             ? window.FileBox?.env?.language || navigator.language
             : language.value;
-        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
-        for (const node of document.querySelectorAll('[data-en]')) {
-          node.dataset.zh ??= node.textContent;
-          node.textContent = t(node.dataset.zh, node.dataset.en);
+          document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+          for (const [node, { english, values }] of labels) node.textContent = t(english, values);
+          for (const { node, attr, english } of attributes) node.setAttribute(attr, t(english));
+          window.dispatchEvent(new Event('demo:language'));
         }
-        for (const node of document.querySelectorAll('[data-en-alt]')) {
-          node.dataset.zhAlt ??= node.alt;
-          node.alt = t(node.dataset.zhAlt, node.dataset.enAlt);
-        }
-        window.dispatchEvent(new Event('demo:language'));
-      }
-      language.onchange = () => {
+
         try {
-          localStorage.setItem(languageKey, language.value);
+          const saved = localStorage.getItem(preference);
+          if (saved === 'en' || saved === 'zh') language.value = saved;
         } catch {
-          /* Use the selection for this visit. */
+          // Keep following the environment when storage is unavailable.
         }
+        language.onchange = () => {
+          try {
+            localStorage.setItem(preference, language.value);
+          } catch {
+            // Apply the selection for this visit.
+          }
+          applyLanguage();
+        };
+        window.addEventListener('filebox:envchange', applyLanguage);
         applyLanguage();
-      };
-      window.addEventListener('filebox:envchange', applyLanguage);
-      applyLanguage();
+        return { t, setMessage };
+      })();
     </script>
+    <!-- locale:end -->
     <script>
       'use strict';
       const $ = (id) => document.getElementById(id),
-        words = () => t('FileBox · 山湖手记', 'FileBox · Lake notes'),
+        words = () => t('FileBox · Lake notes'),
         key = 'fb.lab.tools.note';
       const c = $('art'),
         g = c.getContext('2d');
@@ -469,9 +477,14 @@
       landscape(false);
       $('cover').src = $('picture').href = c.toDataURL();
       landscape(true);
-      function show(id, text, error = false) {
+      function message(english, values) {
+        return { english, values };
+      }
+      function show(id, result, error = false) {
         const out = $(id);
-        out.textContent = text;
+        // A value supplied by the user must stay literal across language changes.
+        if (typeof result === 'string') setMessage(out, '{text}', { text: result });
+        else setMessage(out, result.english, result.values);
         out.toggleAttribute('data-error', error);
       }
       function on(id, out, work) {
@@ -481,29 +494,26 @@
             if (result) show(out, result);
           } catch (e) {
             const denied = {
-              AbortError: t('已取消', 'Canceled'),
-              NotAllowedError: t('未允许此次操作', 'Permission denied'),
-              QuotaExceededError: t(
-                '已触发存储上限，原手记仍可读取',
-                'Storage limit reached. Your note is still available.',
-              ),
+              AbortError: t('Canceled'),
+              NotAllowedError: t('Permission denied'),
+              QuotaExceededError: t('Storage limit reached. Your note is still available.'),
             };
-            show(out, (denied[e.name] || t('操作未完成', 'Action failed')) + ' · ' + e.name, true);
+            show(out, (denied[e.name] || t('Action failed')) + ' · ' + e.name, true);
           }
         });
       }
       on('copy', 'clip', async () => {
         await navigator.clipboard.writeText(words());
-        return t('已复制「', 'Copied “') + words() + t('」', '”');
+        return message('Copied “{text}”', { text: words() });
       });
       on('paste', 'clip', async () => {
         const value = await navigator.clipboard.readText();
-        return t('已读取 ', 'Read ') + Array.from(value).length + t(' 个字符', ' characters');
+        return message('Read {count} characters', { count: Array.from(value).length });
       });
       function share(payload) {
         if (!navigator.share || navigator.canShare?.(payload) === false)
-          return t('系统不支持这类分享', 'Sharing this content is unavailable');
-        return navigator.share(payload).then(() => t('分享面板已完成', 'Share sheet completed'));
+          return message('Sharing this content is unavailable');
+        return navigator.share(payload).then(() => message('Share sheet completed'));
       }
       on('share', 'shared', () => share({ text: words(), url: 'https://filebox.dogegg.cc/' }));
       on('shareFile', 'shared', () =>
@@ -517,11 +527,7 @@
         a.click();
         a.remove();
         if (url.startsWith('blob:')) setTimeout(() => URL.revokeObjectURL(url), 120000);
-        return (
-          t('已请求保存 ', 'Requested ') +
-          name +
-          t('，请查看底部下载列表。', '. Check the downloads list.')
-        );
+        return message('Requested {name}. Check the downloads list.', { name });
       }
       on('png', 'saved', () => save('sunset.png', c.toDataURL('image/png')));
       on('data', 'saved', () =>
@@ -540,41 +546,35 @@
       on('blob', 'saved', report);
       on('batch', 'saved', () => {
         for (let i = 0; i < 3; i++) report();
-        return t(
-          '已发起 3 个同名下载，请查看下载列表。',
-          'Requested three downloads with the same name. Check downloads.',
-        );
+        return message('Requested three downloads with the same name. Check downloads.');
       });
       function read() {
         const v = localStorage.getItem(key);
         if (v !== null) $('note').value = v;
         return v === null
-          ? t('当前入口还没有手记。', 'No note saved for this entry.')
-          : t('已读到「', 'Read “') + v + t('」', '”');
+          ? message('No note saved for this entry.')
+          : message('Read “{text}”', { text: v });
       }
       on('write', 'cache', () => {
         localStorage.setItem(key, $('note').value);
-        return t('已写入网页存储，请关闭并重开此入口验证。', 'Written to localStorage. Reopen this entry to verify.');
+        return message('Written to localStorage. Reopen this entry to verify.');
       });
       on('read', 'cache', read);
       on('clear', 'cache', () => {
         localStorage.removeItem(key);
         $('note').value = '';
-        return t('已移除此页的测试手记。', 'Note removed.');
+        return message('Note removed.');
       });
       on('quota', 'cache', async () => {
         const testKey = key + '.test.' + Date.now();
         localStorage.setItem(testKey, 'x'.repeat(6 * 1024 * 1024));
         await new Promise((done) => setTimeout(done, 800));
         localStorage.removeItem(testKey);
-        return t(
-          'WebKit 接受了临时写入。超过持久化限额时，罐头可能只在应用内提示。已移除临时项。',
-          'WebKit accepted the write. Exceeding the persistence limit may only show an in-app warning. The temporary item was removed.',
-        );
+        return message('WebKit accepted the write. Exceeding the persistence limit may only show an in-app warning. The temporary item was removed.');
       });
       function updateNote() {
-        $('note').placeholder = t('写下测试文字', 'Enter a note');
-        $('note').defaultValue = t('山湖日落', 'Lake sunset');
+        $('note').placeholder = t('Enter a note');
+        $('note').defaultValue = t('Lake sunset');
       }
       updateNote();
       window.addEventListener('demo:language', updateNote);
@@ -584,52 +584,49 @@
         show('cache', e.name, true);
       }
       on('log', 'logs', () => {
-        console.log(t('交互测试 · 正常', 'Interaction test · Log'));
-        console.warn(t('测试警告', 'Test warning'));
-        console.error(t('测试错误', 'Test error'));
-        return t('已生成三种日志', 'Wrote three log levels');
+        console.log(t('Interaction test · Log'));
+        console.warn(t('Test warning'));
+        console.error(t('Test error'));
+        return message('Wrote three log levels');
       });
       on('errors', 'logs', () => {
         setTimeout(() => {
-          throw new Error(t('演示异常', 'Example exception'));
+          throw new Error(t('Example exception'));
         }, 10);
-        Promise.reject(Error(t('演示 Promise 拒绝', 'Example rejected promise')));
-        return t('已生成两种异常', 'Triggered two errors');
+        Promise.reject(Error(t('Example rejected promise')));
+        return message('Triggered two errors');
       });
       on('http', 'logs', async () => {
         const response = await fetch('./data/missing-example.json');
-        return t('本地 HTTP ', 'Local HTTP ') + response.status;
+        return message('Local HTTP {status}', { status: response.status });
       });
       on('limit', 'logs', async () => {
         for (let i = 0; i < 220; i++) {
           if (i % 40 === 0) {
-            show('logs', t('正在输出第 ', 'Writing entry ') + (i + 1) + t(' 条', ''));
+            show('logs', message('Writing entry {index}', { index: i + 1 }));
             await new Promise((done) => setTimeout(done, 1100));
           }
-          console.log(t('记录 #', 'Entry #') + (i + 1));
+          console.log(t('Entry #') + (i + 1));
         }
-        return t(
-          '已生成 220 条，控制台最多保留 200 条',
-          'Wrote 220 entries. The console keeps up to 200.',
-        );
+        return message('Wrote 220 entries. The console keeps up to 200.');
       });
       on('confirm', 'selected', () =>
-        confirm(t('继续体验？', 'Continue?')) ? t('已确认', 'Confirmed') : t('已取消', 'Canceled'),
+        confirm(t('Continue?')) ? message('Confirmed') : message('Canceled'),
       );
       on(
         'prompt',
         'selected',
         () =>
-          prompt(t('输入一段测试文字', 'Enter test text'), t('山湖', 'Lake')) ??
-          t('已取消', 'Canceled'),
+          prompt(t('Enter test text'), t('Lake')) ??
+          message('Canceled'),
       );
       $('files').onchange = (e) =>
         show(
           'selected',
-          Array.from(e.target.files, (f) => f.name).join(t('、', ', ')) ||
-            t('未选择文件', 'No files selected'),
+          Array.from(e.target.files, (f) => f.name).join(t(', ')) ||
+            message('No files selected'),
         );
-      console.info(t('离线体验页已就绪', 'Offline demo ready'));
+      console.info(t('Offline demo ready'));
     </script>
   </body>
 </html>

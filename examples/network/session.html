@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="no-referrer" />
-    <title data-en="Temporary session">临时会话</title>
+    <title data-i18n>Temporary session</title>
     <script type="application/json" id="filebox-permissions">
       { "network": true }
     </script>
@@ -201,97 +201,113 @@
       <span>
         FileBox
         <b>/</b>
-        <span data-en="Session">会话</span>
+        <span data-i18n>Session</span>
       </span>
-      <select id="language" aria-label="Language / 语言">
-        <option value="auto" data-en="Automatic">自动</option>
-        <option value="zh">简体中文</option>
+      <select id="language" aria-label="Language" data-i18n-label>
+        <option value="auto" data-i18n>Automatic</option>
         <option value="en">English</option>
+        <option value="zh" data-i18n>Simplified Chinese</option>
       </select>
     </nav>
-    <h1 data-en="Temporary session">临时会话</h1>
-    <p data-en="Use a sample cookie on httpbin.org to see how two requests share a session.">
-      在 httpbin.org 上使用一个示例 Cookie，观察两次请求如何共享会话。
-    </p>
+    <h1 data-i18n>Temporary session</h1>
+    <p data-i18n>Use a sample cookie on httpbin.org to see how two requests share a session.</p>
     <section>
-      <h2 data-en="Internet access">联网预申请</h2>
-      <p
-        data-en="Without a saved grant, FileBox prompts before the first script runs. Cancel to start offline and use the banner to grant access later. Access is not limited to httpbin.org. Tap Get reference to send a request."
-      >
-        未记住联网授权时，罐头会在首个脚本运行前询问。取消后页面离线启动，仍可从顶部提示条授权。联网范围不限于 httpbin.org。点击「获取引用」才会发送请求。
-      </p>
+      <h2 data-i18n>Internet access</h2>
+      <p data-i18n>Without a saved grant, FileBox prompts before the first script runs. Cancel to start offline and use the banner to grant access later. Access is not limited to httpbin.org. Tap Get reference to send a request.</p>
       <pre id="manifest"></pre>
     </section>
     <section>
       <h2>1 · Set-Cookie</h2>
-      <p
-        data-en="Stop at the redirect and keep the response URL and the temporary reference for the filebox cookie."
-      >
-        手动处理重定向，读取响应地址和 filebox 示例 Cookie 的临时引用。
-      </p>
+      <p data-i18n>Stop at the redirect and keep the response URL and the temporary reference for the filebox cookie.</p>
       <pre>GET /cookies/set/filebox/demo</pre>
       <div class="actions">
-        <button id="start" class="primary"><span data-en="Get reference">获取引用</span></button>
+        <button id="start" class="primary"><span data-i18n>Get reference</span></button>
       </div>
       <pre id="first"></pre>
     </section>
     <section>
       <h2>2 · Cookie + Referer</h2>
-      <p
-        data-en="Pass the reference and the previous response URL to FileBox. Compare the result with a request without the reference. Only the last 32 ordinary responses in this document supply valid references."
-      >
-        将引用和上次响应的 URL 交给罐头，比较携带与省略引用的结果。仅当前文档最近 32 次普通请求的响应引用有效。
-      </p>
+      <p data-i18n>Pass the reference and the previous response URL to FileBox. Compare the result with a request without the reference. Only the last 32 ordinary responses in this document supply valid references.</p>
       <pre>GET /cookies</pre>
       <div class="actions">
-        <button id="reuse" disabled><span data-en="With reference">使用引用</span></button>
-        <button id="omit"><span data-en="Without reference">不带引用</span></button>
+        <button id="reuse" disabled><span data-i18n>With reference</span></button>
+        <button id="omit"><span data-i18n>Without reference</span></button>
       </div>
       <pre id="second"></pre>
     </section>
     <output id="status"></output>
-    <script>
-      // Keep language selection available without loading a separate script.
-      const language = document.getElementById('language');
-      const languageKey = 'filebox.examples.language';
-      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
-      try {
-        const saved = localStorage.getItem(languageKey);
-        if (saved === 'en' || saved === 'zh') language.value = saved;
-      } catch {
-        /* Storage is optional. */
-      }
-      function applyLanguage() {
-        const locale =
-          language.value === 'auto'
-            ? window.FileBox?.env?.language || navigator.language
-            : language.value;
-        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
-        for (const node of document.querySelectorAll('[data-en]')) {
-          node.dataset.zh ??= node.textContent;
-          node.textContent = t(node.dataset.zh, node.dataset.en);
-        }
-        window.dispatchEvent(new Event('demo:language'));
-      }
-      language.onchange = () => {
-        try {
-          localStorage.setItem(languageKey, language.value);
-        } catch {
-          /* Use the selection for this visit. */
-        }
-        applyLanguage();
-      };
-      window.addEventListener('filebox:envchange', applyLanguage);
-      applyLanguage();
+    <!-- locale:start -->
+    <!-- Generated from locales/zh-Hans.json and scripts/i18n.js. -->
+    <script type="application/json" id="messages-zh-Hans">
+      {"Automatic":"\u81ea\u52a8","Language":"\u8bed\u8a00","Simplified Chinese":"\u7b80\u4f53\u4e2d\u6587","Temporary session":"\u4e34\u65f6\u4f1a\u8bdd","Session":"\u4f1a\u8bdd","Use a sample cookie on httpbin.org to see how two requests share a session.":"\u5728 httpbin.org \u4e0a\u4f7f\u7528\u4e00\u4e2a\u793a\u4f8b Cookie\uff0c\u89c2\u5bdf\u4e24\u6b21\u8bf7\u6c42\u5982\u4f55\u5171\u4eab\u4f1a\u8bdd\u3002","Internet access":"\u8054\u7f51\u9884\u7533\u8bf7","Without a saved grant, FileBox prompts before the first script runs. Cancel to start offline and use the banner to grant access later. Access is not limited to httpbin.org. Tap Get reference to send a request.":"\u672a\u8bb0\u4f4f\u8054\u7f51\u6388\u6743\u65f6\uff0c\u7f50\u5934\u4f1a\u5728\u9996\u4e2a\u811a\u672c\u8fd0\u884c\u524d\u8be2\u95ee\u3002\u53d6\u6d88\u540e\u9875\u9762\u79bb\u7ebf\u542f\u52a8\uff0c\u4ecd\u53ef\u4ece\u9876\u90e8\u63d0\u793a\u6761\u6388\u6743\u3002\u8054\u7f51\u8303\u56f4\u4e0d\u9650\u4e8e httpbin.org\u3002\u70b9\u51fb\u300c\u83b7\u53d6\u5f15\u7528\u300d\u624d\u4f1a\u53d1\u9001\u8bf7\u6c42\u3002","Stop at the redirect and keep the response URL and the temporary reference for the filebox cookie.":"\u624b\u52a8\u5904\u7406\u91cd\u5b9a\u5411\uff0c\u8bfb\u53d6\u54cd\u5e94\u5730\u5740\u548c filebox \u793a\u4f8b Cookie \u7684\u4e34\u65f6\u5f15\u7528\u3002","Get reference":"\u83b7\u53d6\u5f15\u7528","Pass the reference and the previous response URL to FileBox. Compare the result with a request without the reference. Only the last 32 ordinary responses in this document supply valid references.":"\u5c06\u5f15\u7528\u548c\u4e0a\u6b21\u54cd\u5e94\u7684 URL \u4ea4\u7ed9\u7f50\u5934\uff0c\u6bd4\u8f83\u643a\u5e26\u4e0e\u7701\u7565\u5f15\u7528\u7684\u7ed3\u679c\u3002\u4ec5\u5f53\u524d\u6587\u6863\u6700\u8fd1 32 \u6b21\u666e\u901a\u8bf7\u6c42\u7684\u54cd\u5e94\u5f15\u7528\u6709\u6548\u3002","With reference":"\u4f7f\u7528\u5f15\u7528","Without reference":"\u4e0d\u5e26\u5f15\u7528","Open in FileBox.":"\u8bf7\u5728\u7f50\u5934\u4e2d\u6253\u5f00\u3002","Sending\u2026":"\u8bf7\u6c42\u4e2d\u2026","Sample cookie unavailable. Try again later.":"\u672a\u6536\u5230\u793a\u4f8b Cookie\uff0c\u8bf7\u7a0d\u540e\u91cd\u8bd5\u3002","Reference ready.":"\u5f15\u7528\u5df2\u5c31\u7eea\u3002","Allow internet access and tap again.":"\u5141\u8bb8\u8054\u7f51\u540e\u8bf7\u91cd\u65b0\u70b9\u51fb\u3002","Get a new reference.":"\u8bf7\u91cd\u65b0\u83b7\u53d6\u5f15\u7528\u3002","Request failed. Try again \u00b7 {code}":"\u8bf7\u6c42\u5931\u8d25\uff0c\u8bf7\u91cd\u8bd5 \u00b7 {code}"}
     </script>
     <script>
+      // Embedded by scripts/sync-locales.mjs so even standalone pages can switch languages offline.
+      const { t, setMessage } = (() => {
+        const language = document.getElementById('language');
+        const preference = 'filebox.examples.language';
+        const translations = JSON.parse(document.getElementById('messages-zh-Hans').textContent);
+        const labels = new Map();
+        const attributes = [];
+
+        function t(english, values) {
+          const text = document.documentElement.lang === 'zh-CN' && Object.hasOwn(translations, english)
+            ? translations[english] : english;
+          if (!values) return text;
+          return text.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
+        }
+
+        // Retain the message and its arguments, never repeat the action to translate its result.
+        function setMessage(node, english, values) {
+          labels.set(node, { english, values });
+          node.textContent = t(english, values);
+        }
+
+        for (const node of document.querySelectorAll('[data-i18n]')) {
+          labels.set(node, { english: node.textContent.trim().replace(/\s+/g, ' ') });
+        }
+        for (const [name, attr] of [['alt', 'alt'], ['label', 'aria-label']]) {
+          for (const node of document.querySelectorAll('[data-i18n-' + name + ']')) {
+            attributes.push({ node, attr, english: node.getAttribute(attr) });
+          }
+        }
+
+        function applyLanguage() {
+          const locale = language.value === 'auto'
+            ? window.FileBox?.env?.language || navigator.language
+            : language.value;
+          document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+          for (const [node, { english, values }] of labels) node.textContent = t(english, values);
+          for (const { node, attr, english } of attributes) node.setAttribute(attr, t(english));
+          window.dispatchEvent(new Event('demo:language'));
+        }
+
+        try {
+          const saved = localStorage.getItem(preference);
+          if (saved === 'en' || saved === 'zh') language.value = saved;
+        } catch {
+          // Keep following the environment when storage is unavailable.
+        }
+        language.onchange = () => {
+          try {
+            localStorage.setItem(preference, language.value);
+          } catch {
+            // Apply the selection for this visit.
+          }
+          applyLanguage();
+        };
+        window.addEventListener('filebox:envchange', applyLanguage);
+        applyLanguage();
+        return { t, setMessage };
+      })();
+    </script>
+    <!-- locale:end -->
+    <script>
       const byId = (id) => document.getElementById(id);
-      function statusText(zh, en, error = false) {
+      function statusText(message, error = false, values) {
         const out = byId('status');
         out.classList.toggle('error', error);
-        out.dataset.zh = zh;
-        out.dataset.en = en;
-        out.textContent = t(zh, en);
+        setMessage(out, message, values);
       }
 
       // Display the actual declaration so the example stays in sync with the preflight.
@@ -300,10 +316,10 @@
       let previous;
       async function run(step) {
         if (typeof window.FileBox?.request !== 'function')
-          return statusText('请在罐头中打开。', 'Open in FileBox.', true);
+          return statusText('Open in FileBox.', true);
         const buttons = document.querySelectorAll('button');
         buttons.forEach((b) => (b.disabled = true));
-        statusText('请求中…', 'Sending…');
+        statusText('Sending…');
         try {
           byId('second').textContent = '';
           if (step === 'start') {
@@ -316,7 +332,7 @@
             // This step expects a manual redirect, so a 3xx status is intentional.
             if (![301, 302, 303, 307, 308].includes(first.status)) {
               const message = 'HTTP ' + first.status;
-              return statusText(message, message, true);
+              return statusText(message, true);
             }
             const cookies = first.cookies.filter((cookie) => cookie.name === 'filebox');
             byId('first').textContent = JSON.stringify(
@@ -325,14 +341,10 @@
               2,
             );
             if (!cookies.length)
-              return statusText(
-                '未收到示例 Cookie，请稍后重试。',
-                'Sample cookie unavailable. Try again later.',
-                true,
-              );
+              return statusText('Sample cookie unavailable. Try again later.', true);
             // Do not persist opaque references or replay unrelated cookies.
             previous = { referrer: first.url, cookies };
-            statusText('引用已就绪。', 'Reference ready.');
+            statusText('Reference ready.');
           } else {
             const response = await FileBox.request({
               url: origin + '/cookies',
@@ -345,17 +357,17 @@
                 ? JSON.stringify(JSON.parse(response.body), null, 2)
                 : response.body;
             const summary = 'HTTP ' + response.status;
-            statusText(summary, summary, !response.ok);
+            statusText(summary, !response.ok);
           }
         } catch (error) {
           if (error.code === 'PERMISSION_REQUIRED')
-            return statusText('允许联网后请重新点击。', 'Allow internet access and tap again.', true);
+            return statusText('Allow internet access and tap again.', true);
           if (error.code === 'INVALID_REQUEST' && step === 'reuse') {
             previous = undefined;
-            return statusText('请重新获取引用。', 'Get a new reference.', true);
+            return statusText('Get a new reference.', true);
           }
           const code = error.code || error.name;
-          statusText('请求失败，请重试 · ' + code, 'Request failed. Try again · ' + code, true);
+          statusText('Request failed. Try again · {code}', true, { code });
         } finally {
           buttons.forEach((b) => (b.disabled = false));
           byId('reuse').disabled = !previous;

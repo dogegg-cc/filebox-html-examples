@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="no-referrer" />
-    <title data-en="App environment">应用环境</title>
+    <title data-i18n>App environment</title>
 
     <style>
       :root {
@@ -221,72 +221,98 @@
       <span>
         FileBox
         <b>/</b>
-        <span data-en="Environment">环境</span>
+        <span data-i18n>Environment</span>
       </span>
-      <select id="language" aria-label="Language / 语言">
-        <option value="auto" data-en="Automatic">自动</option>
-        <option value="zh">简体中文</option>
+      <select id="language" aria-label="Language" data-i18n-label>
+        <option value="auto" data-i18n>Automatic</option>
         <option value="en">English</option>
+        <option value="zh" data-i18n>Simplified Chinese</option>
       </select>
     </nav>
-    <h1 data-en="App environment">应用环境</h1>
-    <p data-en="Change the app language or appearance to see updates on this page.">
-      切换罐头的语言或外观，观察当前页面收到的更新。
-    </p>
+    <h1 data-i18n>App environment</h1>
+    <p data-i18n>Change the app language or appearance to see updates on this page.</p>
     <section>
       <h2>FileBox.env</h2>
       <pre id="snapshot"></pre>
       <output id="status"></output>
     </section>
     <section>
-      <h2 data-en="Available APIs">可用接口</h2>
+      <h2 data-i18n>Available APIs</h2>
       <dl id="features"></dl>
-      <p data-en="Detection shows which APIs exist. Some actions still need permission.">
-        以当前页面实际提供的接口为准。具体操作可能需要授权。
-      </p>
+      <p data-i18n>Detection shows which APIs exist. Some actions still need permission.</p>
     </section>
-    <script>
-      // Keep language selection available without loading a separate script.
-      const language = document.getElementById('language');
-      const languageKey = 'filebox.examples.language';
-      const t = (zh, en) => (document.documentElement.lang === 'en' ? en : zh);
-      try {
-        const saved = localStorage.getItem(languageKey);
-        if (saved === 'en' || saved === 'zh') language.value = saved;
-      } catch {
-        /* Storage is optional. */
-      }
-      function applyLanguage() {
-        const locale =
-          language.value === 'auto'
-            ? window.FileBox?.env?.language || navigator.language
-            : language.value;
-        document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
-        for (const node of document.querySelectorAll('[data-en]')) {
-          node.dataset.zh ??= node.textContent;
-          node.textContent = t(node.dataset.zh, node.dataset.en);
-        }
-        window.dispatchEvent(new Event('demo:language'));
-      }
-      language.onchange = () => {
-        try {
-          localStorage.setItem(languageKey, language.value);
-        } catch {
-          /* Use the selection for this visit. */
-        }
-        applyLanguage();
-      };
-      window.addEventListener('filebox:envchange', applyLanguage);
-      applyLanguage();
+    <!-- locale:start -->
+    <!-- Generated from locales/zh-Hans.json and scripts/i18n.js. -->
+    <script type="application/json" id="messages-zh-Hans">
+      {"Automatic":"\u81ea\u52a8","Language":"\u8bed\u8a00","Simplified Chinese":"\u7b80\u4f53\u4e2d\u6587","App environment":"\u5e94\u7528\u73af\u5883","Environment":"\u73af\u5883","Change the app language or appearance to see updates on this page.":"\u5207\u6362\u7f50\u5934\u7684\u8bed\u8a00\u6216\u5916\u89c2\uff0c\u89c2\u5bdf\u5f53\u524d\u9875\u9762\u6536\u5230\u7684\u66f4\u65b0\u3002","Available APIs":"\u53ef\u7528\u63a5\u53e3","Detection shows which APIs exist. Some actions still need permission.":"\u4ee5\u5f53\u524d\u9875\u9762\u5b9e\u9645\u63d0\u4f9b\u7684\u63a5\u53e3\u4e3a\u51c6\u3002\u5177\u4f53\u64cd\u4f5c\u53ef\u80fd\u9700\u8981\u6388\u6743\u3002","Environment updates \u00b7 {updates}":"\u5df2\u6536\u5230 {updates} \u6b21\u73af\u5883\u66f4\u65b0","Browser preview. Open in FileBox to see the app version.":"\u6d4f\u89c8\u5668\u9884\u89c8\uff0c\u6253\u5f00\u7f50\u5934\u53ef\u67e5\u770b App \u7248\u672c\u3002","Available":"\u53ef\u7528","Unavailable":"\u4e0d\u53ef\u7528"}
     </script>
     <script>
+      // Embedded by scripts/sync-locales.mjs so even standalone pages can switch languages offline.
+      const { t, setMessage } = (() => {
+        const language = document.getElementById('language');
+        const preference = 'filebox.examples.language';
+        const translations = JSON.parse(document.getElementById('messages-zh-Hans').textContent);
+        const labels = new Map();
+        const attributes = [];
+
+        function t(english, values) {
+          const text = document.documentElement.lang === 'zh-CN' && Object.hasOwn(translations, english)
+            ? translations[english] : english;
+          if (!values) return text;
+          return text.replace(/\{(\w+)\}/g, (match, key) => Object.hasOwn(values, key) ? values[key] : match);
+        }
+
+        // Retain the message and its arguments, never repeat the action to translate its result.
+        function setMessage(node, english, values) {
+          labels.set(node, { english, values });
+          node.textContent = t(english, values);
+        }
+
+        for (const node of document.querySelectorAll('[data-i18n]')) {
+          labels.set(node, { english: node.textContent.trim().replace(/\s+/g, ' ') });
+        }
+        for (const [name, attr] of [['alt', 'alt'], ['label', 'aria-label']]) {
+          for (const node of document.querySelectorAll('[data-i18n-' + name + ']')) {
+            attributes.push({ node, attr, english: node.getAttribute(attr) });
+          }
+        }
+
+        function applyLanguage() {
+          const locale = language.value === 'auto'
+            ? window.FileBox?.env?.language || navigator.language
+            : language.value;
+          document.documentElement.lang = /^zh/i.test(locale) ? 'zh-CN' : 'en';
+          for (const [node, { english, values }] of labels) node.textContent = t(english, values);
+          for (const { node, attr, english } of attributes) node.setAttribute(attr, t(english));
+          window.dispatchEvent(new Event('demo:language'));
+        }
+
+        try {
+          const saved = localStorage.getItem(preference);
+          if (saved === 'en' || saved === 'zh') language.value = saved;
+        } catch {
+          // Keep following the environment when storage is unavailable.
+        }
+        language.onchange = () => {
+          try {
+            localStorage.setItem(preference, language.value);
+          } catch {
+            // Apply the selection for this visit.
+          }
+          applyLanguage();
+        };
+        window.addEventListener('filebox:envchange', applyLanguage);
+        applyLanguage();
+        return { t, setMessage };
+      })();
+    </script>
+    <!-- locale:end -->
+    <script>
       const byId = (id) => document.getElementById(id);
-      function statusText(zh, en, error = false) {
+      function statusText(message, error = false, values) {
         const out = byId('status');
         out.classList.toggle('error', error);
-        out.dataset.zh = zh;
-        out.dataset.en = en;
-        out.textContent = t(zh, en);
+        setMessage(out, message, values);
       }
 
       const features = {
@@ -308,12 +334,9 @@
           null,
           2,
         );
-        if (env) statusText('已收到 ' + updates + ' 次环境更新', 'Environment updates · ' + updates);
+        if (env) statusText('Environment updates · {updates}', false, { updates });
         else
-          statusText(
-            '浏览器预览，打开罐头可查看 App 版本。',
-            'Browser preview. Open in FileBox to see the app version.',
-          );
+          statusText('Browser preview. Open in FileBox to see the app version.');
         byId('features').replaceChildren();
         for (const [name, check] of Object.entries(features)) {
           const api = document.createElement('dt');
@@ -325,7 +348,7 @@
             /* Some origins block storage access. */
           }
           api.textContent = name;
-          state.textContent = supported ? t('可用', 'Available') : t('不可用', 'Unavailable');
+          state.textContent = supported ? t('Available') : t('Unavailable');
           byId('features').append(api, state);
         }
       }
