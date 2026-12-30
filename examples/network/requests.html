@@ -7,6 +7,9 @@
     <meta name="referrer" content="no-referrer" />
     <title data-en="Native HTTP requests">原生网络请求</title>
 
+    <script type="application/json" id="filebox-permissions">
+      { "network": true }
+    </script>
     <style>
       :root {
         --paper: #f3f6f5;
@@ -217,12 +220,23 @@
       <label for="preset" data-en="Example">请求示例</label>
       <select id="preset">
         <option value="anything" data-en="Echo parameters">参数回显</option>
+        <option value="gzip" data-en="gzip · JSON response">gzip · JSON 响应</option>
+        <option value="brotli" data-en="Brotli · JSON response">Brotli · JSON 响应</option>
+        <option value="batch" data-en="Request queue · 6 GETs">并发排队 · 6 个 GET 请求</option>
         <option value="delay/5" data-en="5-second delay">延迟 5 秒</option>
         <option value="relative-redirect/1" data-en="Redirect">重定向</option>
         <option value="html" data-en="HTML response">HTML 响应</option>
         <option value="status/404" data-en="HTTP 404">HTTP 404</option>
       </select>
-      <p
+      <p id="batchNote" hidden
+        data-en="Send six GET requests at once. FileBox runs up to four at a time and queues the rest. Timings include the wait. Cancel stops pending and running requests.">
+        一次提交 6 个 GET 请求，罐头最多同时执行 4 个，其余排队。耗时包含排队时间。点击「取消」可同时取消排队和执行中的请求。
+      </p>
+      <p id="compressionNote" hidden
+        data-en="FileBox decodes gzip and Brotli automatically. Check the JSON for gzipped or brotli. Proxies can change the encoding in transit.">
+        罐头会自动解压 gzip 和 Brotli 响应。请查看 JSON 中的 gzipped 或 brotli 字段。代理可能改变实际传输编码。
+      </p>
+      <p id="textNote" hidden
         data-en="For HTML, try text first, then json. Invalid JSON raises SyntaxError before the caller receives the status. For HTTP 404, use text to inspect the response."
       >
         选择 HTML 响应，先用 text，再切换到 json。正文不是有效 JSON 时，调用方会在取得状态码前收到 SyntaxError。查看 HTTP 404 时请使用 text。
@@ -239,7 +253,10 @@
       </select>
       <div id="query">
         <label for="sample" data-en="Sample text">测试文字</label>
-        <input type="text" id="sample" maxlength="120" autocomplete="off" value="Hello FileBox" />
+        <input type="text" id="sample" maxlength="120" value="Hello FileBox" />
+        <p data-en="To test page recovery, cancel the startup prompt, edit the sample text, then allow internet access from the banner. Check the text after reload. Tap Send to submit.">
+          测试页面恢复时，先取消启动时的联网申请，修改测试文字，再从顶部提示条允许联网。重载后检查文字是否保留。点击「发送」才会提交。
+        </p>
       </div>
       <div id="payload" hidden>
         <label for="encoding" data-en="Body">请求体</label>
@@ -338,7 +355,7 @@
       function requestOptions() {
         const echo = preset.value === 'anything';
         const options = {
-          url: 'https://httpbin.org/' + preset.value,
+          url: 'https://httpbin.org/' + (preset.value === 'batch' ? 'delay/1' : preset.value),
           method: echo ? method.value : 'GET',
           responseType: byId('responseType').value,
           headers: { 'X-Example': 'FileBox' },
@@ -376,9 +393,21 @@
           2,
         );
       }
-      function preview() {
+      function requests() {
         const options = requestOptions();
-        byId('args').textContent = format(options);
+        if (preset.value !== 'batch') return [options];
+        return Array.from({ length: 6 }, (_, i) => ({ ...options, params: { slot: i + 1 } }));
+      }
+      function formatRequests(entries) {
+        return format(entries.length > 1 ? entries : entries[0]);
+      }
+      function preview() {
+        const entries = requests();
+        const options = entries[0];
+        byId('args').textContent = formatRequests(entries);
+        byId('batchNote').hidden = preset.value !== 'batch';
+        byId('compressionNote').hidden = !['gzip', 'brotli'].includes(preset.value);
+        byId('textNote').hidden = !['html', 'status/404'].includes(preset.value);
         byId('query').hidden = preset.value !== 'anything';
         byId('payload').hidden = options.body === undefined;
         byId('uploadNote').hidden = !(options.body instanceof FormData);
@@ -386,6 +415,7 @@
       }
       function refresh() {
         if (preset.value !== 'anything') method.value = 'GET';
+        if (['gzip', 'brotli', 'batch'].includes(preset.value)) byId('responseType').value = 'json';
         // Check the status first for endpoints that may return HTML or an empty body.
         if (['relative-redirect/1', 'html', 'status/404'].includes(preset.value) || method.value === 'OPTIONS')
           byId('responseType').value = 'text';
@@ -396,8 +426,30 @@
       }
       preset.onchange = method.onchange = refresh;
       byId('cancel').onclick = () => active?.abort();
+      async function sendBatch(entries, signal) {
+        // Submit together so the native queue controls concurrency. Keep partial results on cancel.
+        const start = performance.now();
+        const elapsed = () => Math.round(performance.now() - start);
+        const results = await Promise.all(
+          entries.map(async (entry) => {
+            const { slot } = entry.params;
+            try {
+              const { status, ok } = await FileBox.request({ ...entry, signal });
+              return { slot, status, ok, ms: elapsed() };
+            } catch (error) {
+              const reason = error.name === 'AbortError' ? error.name : error.code || error.name;
+              return { slot, error: reason, ms: elapsed() };
+            }
+          }),
+        );
+        byId('response').textContent = format(results);
+        const count = results.filter((item) => item.ok).length + '/' + entries.length;
+        if (signal.aborted) statusText('已取消 · 成功 ' + count, 'Canceled · ' + count + ' succeeded');
+        else statusText('成功 ' + count, count + ' succeeded', results.some((item) => !item.ok));
+      }
       byId('send').onclick = async () => {
-        const options = requestOptions();
+        const entries = requests();
+        const options = entries[0];
         if (!byId('timeout').checkValidity() || !Number.isInteger(options.timeout))
           return statusText(
             '超时应为 1000 到 30000 的整数。',
@@ -413,6 +465,14 @@
             'Open in FileBox with native HTTP support.',
             true,
           );
+        // FileBox can restore text after page load without firing an input event.
+        if (byId('args').textContent !== formatRequests(entries)) {
+          preview();
+          return statusText(
+            '请求参数已更新。请核对后再次点击「发送」。',
+            'The request changed. Review the parameters and tap Send again.',
+          );
+        }
         active = new AbortController();
         const controls = document.querySelectorAll('section input,section select,#send');
         controls.forEach((el) => (el.disabled = true));
@@ -420,6 +480,10 @@
         byId('response').textContent = '—';
         statusText('请求中…', 'Sending…');
         try {
+          if (entries.length > 1) {
+            await sendBatch(entries, active.signal);
+            return;
+          }
           const response = await FileBox.request({ ...options, signal: active.signal });
           // HTTP errors reach this branch only after the response has been decoded.
           const status = 'HTTP ' + response.status;

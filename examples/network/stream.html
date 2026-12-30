@@ -256,8 +256,8 @@
         <a id="save" download="sample.mp4"><span data-en="Save MP4">保存 MP4</span></a>
         <button id="release"><span data-en="Stop playback">停止播放</span></button>
       </div>
-      <p data-en="Only the last 32 URLs in this document are retained. Reloading, closing or revoking internet access invalidates them. Generate a new URL after expiry.">
-        当前文档仅保留最近注册的 32 个地址。刷新、关闭或撤销联网会使地址失效。失效后请重新生成。
+      <p data-en="Registration is independent of the regular request queue. Only the last 32 URLs in this document are retained. Reloading, closing or revoking internet access invalidates them. Generate a new URL after expiry.">
+        临时地址注册独立于普通请求队列。当前文档仅保留最近注册的 32 个地址。刷新、关闭或撤销联网会使地址失效。失效后请重新生成。
       </p>
     </section>
     <script>
@@ -339,8 +339,8 @@
           byId('player').hidden = false;
           statusText('地址已生成，请点击播放或保存。', 'URL ready. Play or save the clip.');
         } catch (error) {
-          if (error.code === 'BUSY')
-            return statusText('请等待其他请求结束后重试。', 'Wait for other requests to finish.', true);
+          if (error.code === 'PERMISSION_REQUIRED')
+            return statusText('请允许联网后重新生成。', 'Allow internet access and create the URL again.', true);
           const code = error.code || error.name;
           statusText('无法生成地址 · ' + code, 'Cannot create URL · ' + code, true);
         } finally {

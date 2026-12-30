@@ -214,8 +214,8 @@
     <section>
       <label for="files" data-en="Choose files">选择文件</label>
       <input type="file" id="files" multiple />
-      <p data-en="File selection does not grant folder access. Only names, types and sizes are listed. No network requests are made.">
-        选择文件不会授予目录读取权限。本页仅列出名称、类型和大小，不发起网络请求。
+      <p data-en="File selection does not grant folder access. Only names, types and sizes are listed. Picking and exporting are local operations.">
+        选择文件不会授予目录读取权限。清单仅列出名称、类型和大小。选取和导出均在本地完成。
       </p>
       <pre id="list"></pre>
       <div class="actions">
@@ -232,6 +232,20 @@
       <div class="actions">
         <button id="example"><span data-en="Save sample text">保存示例文本</span></button>
       </div>
+    </section>
+    <section>
+      <h2 data-en="Download recovery">下载中断恢复</h2>
+      <p data-en="Allow internet access, download the Pexels sample, then briefly disconnect during transfer. Keep this preview open and check the download list when back online.">
+        允许联网后下载 Pexels 示例视频。传输中短暂断网，保持预览开启，恢复联网后查看下载列表。
+      </p>
+      <div class="actions">
+        <a href="https://videos.pexels.com/video-files/1409899/1409899-hd_1280_720_25fps.mp4" download="sample.mp4">
+          <span data-en="Download sample MP4">下载示例 MP4</span>
+        </a>
+      </div>
+      <p data-en="For an authorized HTTPS GET without a body or redirect, FileBox may retry once after a temporary network failure. It resumes only with a chosen folder and usable WebKit resume data. Otherwise it starts over.">
+        仍有授权、无请求体且未重定向的 HTTPS GET 下载遇到临时网络故障时，罐头可自动重试一次。已选定目录且 WebKit 提供可用续传数据时才会续传，否则从头下载。
+      </p>
     </section>
     <script>
       // Keep language selection available without loading a separate script.

@@ -284,9 +284,9 @@
         <span data-en="Web console">网页控制台</span>
       </h2>
       <p
-        data-en="Open the console under More. Errors are intentional. The 404 test uses the local server."
+        data-en="Trigger the two errors. Under More → Console → Errors, open an exception and tap a linked stack frame to view its source. For the local 404, check the failure reason under Network."
       >
-        从「更多」打开控制台。以下错误是故意触发的，404 请求只访问本地服务。
+        点击「两种脚本异常」，在「更多 → 控制台 → 错误」中打开异常，点击可跳转的调用栈帧查看源码。模拟 404 后，在「网络」中查看本地请求失败的原因。
       </p>
       <div>
         <button id="log"><span data-en="Three log levels">三种日志</span></button>
@@ -597,7 +597,7 @@
         return t('已生成两种异常', 'Triggered two errors');
       });
       on('http', 'logs', async () => {
-        const response = await fetch('/api/no-resource');
+        const response = await fetch('./data/missing-example.json');
         return t('本地 HTTP ', 'Local HTTP ') + response.status;
       });
       on('limit', 'logs', async () => {
